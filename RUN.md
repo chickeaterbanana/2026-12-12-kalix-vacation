@@ -25,9 +25,11 @@ Commits und Pushes auf `main` sind von Bjarne freigegeben, keine Rückfrage nöt
    `python3 -I geo/build.py --no-append`. Frage: Wie realistisch ist der Plan der aktiven bzw. nächsten Fahrt
    (Abfahrt, Ankunft, Ladestopps, Ankunft vor Check-in/Fristen)? 2–4 Sätze, Deutsch, konkret mit Zahlen,
    nichts beschönigen. Einbeziehen: Straßenzustand und Warnungen auf der Route, Tiefstwerte, Tageslicht,
-   Unfälle/Sperrungen, und vor allem die Reichweite des BMW i3 bei Kälte (Annahme 42-kWh-Akku, WLTP ca.
-   300 km; bei −10 °C und Autobahntempo realistisch eher 130–170 km) im Verhältnis zur Zahl und zum Abstand
-   der eingeplanten IONITY-Stopps. Passt der Plan nicht (z. B. zu wenige Ladestopps), das klar sagen und
+   Unfälle/Sperrungen, und vor allem Reichweite und Ladestopps: Fahrzeug ist der NEUE BMW i3 (Neue Klasse),
+   ca. 108,7 kWh netto, bis 400 kW Ladeleistung; Bjarnes realer Verbrauch ca. 21 kWh/100 km, bei −15 °C
+   24–25 kWh/100 km, also ca. 350 km je Ladeetappe 10–80 % bei Frost (Hamburg–Stockholm: 3 Stopps).
+   Prüfen, ob Zahl und Abstand der eingeplanten IONITY-Stopps (25 min) dazu passen und ob die Säulen auf
+   der Route liegen. Passt der Plan nicht (z. B. zu wenige Ladestopps), das klar sagen und
    „bad“ setzen. Konfidenz = wie sicher du dir bei dieser Einschätzung bist. Im Aufenthalt: Beurteilung der
    nächsten Fahrt plus Wetterlage in Kalix.
 6. **Prüfen:** mindestens 20 Abschnitte, keine UNÜBERSETZT-Zeile mehr.
@@ -35,11 +37,16 @@ Commits und Pushes auf `main` sind von Bjarne freigegeben, keine Rückfrage nöt
    `out/index.html` als `index.html`, `mode: patch`, Label „Stand HH:MM“. Vorher `get_artifact` für
    `base_version` und `read`; ist `read` nicht `owner`, denselben Wert als `shared_live` mitgeben.
    Immer dieses Artefakt, nie ein neues: der Link ist mit Gästen geteilt.
+   Wird der Aufruf wegen „outside guests … send the same call again“ abgelehnt: genau denselben Aufruf
+   genau einmal wiederholen.
 8. **Committen und pushen:** `git add geo data && git commit -m "Lauf HH:MM" && git push`
    (bei Konflikt: `git pull --rebase`, build erneut nicht nötig, nur history.json zusammenführen,
    indem der eigene Stand ans Ende der fremden Liste kommt).
-9. **Melden** nur bei `MELDEN`-Zeilen aus build.py oder wenn eine Quelle zweimal in Folge fehlt:
-   kurz auf Deutsch. Sonst die Abschlussnachricht auf eine Zeile beschränken („Stand HH:MM, nichts Neues“).
+9. **Nicht benachrichtigen.** Bjarne will von den Läufen keine Benachrichtigung (keine Push-Nachricht,
+   keine Nachricht an andere Threads oder den Projekt-Chat), auch nicht bei Quellenausfall (build.py meldet
+   „fehlt seit mindestens 3 Läufen“, die Karte zeigt das selbst). MELDEN-Zeilen nur in der kurzen
+   Abschlussnachricht dieses Laufs nennen.
+10. **Thread am Ende auflösen** (set_thread_resolved), damit die stündlichen Läufe die Übersicht nicht füllen.
 
 `work/` und `out/` werden nicht committet.
 
