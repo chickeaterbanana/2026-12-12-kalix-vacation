@@ -287,6 +287,18 @@ snap = {
 if fails:
     snap['stale'] = fails
 
+# ---------- Beurteilung (von Claude je Lauf in work/assessment.json geschrieben) ----------
+try:
+    _a = json.load(open(W('assessment.json'), encoding='utf-8'))
+    if _a.get('text'):
+        snap['assessment'] = {'text': str(_a['text'])[:1500], 'conf': str(_a.get('conf', ''))[:60],
+                              'level': _a.get('level') if _a.get('level') in ('ok', 'warn', 'bad') else 'warn'}
+        print('ok Beurteilung übernommen:', snap['assessment']['conf'])
+except FileNotFoundError:
+    print('HINWEIS keine work/assessment.json – Karte ohne Beurteilung')
+except Exception as e:
+    print('HINWEIS work/assessment.json unlesbar:', e)
+
 # ---------- Meldungen ----------
 if prev:
     hot = re.compile(r'Olycka|Avstängning|Hinder|Bärgning|Djur')

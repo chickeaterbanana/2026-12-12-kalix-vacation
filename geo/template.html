@@ -31,6 +31,7 @@ header p{margin:8px 0 0;color:var(--mute);max-width:70ch}
 <style>
 .banner{margin:12px 0 0;padding:10px 14px;border-left:4px solid var(--s2);background:#0f2f52;font-size:15px}
 .banner.ok{border-color:var(--ok)}
+.assess{margin:12px 0 0;padding:10px 14px;border-left:4px solid var(--s1);background:#0f2f52;font-size:15px}.assess.ok{border-color:var(--ok)}.assess.bad{border-color:var(--s3)}.assess b{display:block;margin-bottom:2px}.assess small{color:var(--mute)}
 .legnav{font-size:14px;color:var(--mute);margin-top:4px}
 .legnav b{color:#fff;font-weight:600}
 #stay table{max-width:900px}
@@ -49,6 +50,7 @@ header p{margin:8px 0 0;color:var(--mute);max-width:70ch}
     <div><b id="fInc">–</b><span id="fIncL">Unfälle/Sperrungen auf der Route</span></div>
   </div>
   <div class="banner" id="banner" hidden></div>
+  <div class="assess" id="assess" hidden></div>
 </header>
 <section class="wrap" id="stay" hidden>
   <h2 id="stayH">Wetter in Kalix, nächste 72 Stunden</h2>
@@ -300,6 +302,7 @@ setSnap(SN);
  if((lastB.alerts||[]).length)msg.push('Neu seit dem vorherigen Lauf: '+lastB.alerts.join(' · ')+'.');
  if(stale.length)msg.push(`Beim letzten Lauf fehlten: ${stale.join(', ')} (älterer Stand wird gezeigt).`);
  if(msg.length){B.hidden=false;B.textContent=msg.join(' ')}}
+{const la=D.snaps[D.snaps.length-1],a=la.assessment,E=$('assess');if(a&&a.text){E.hidden=false;E.className='assess '+(a.level||'');E.innerHTML=`<b>Wie realistisch ist der Plan?${a.conf?' – Konfidenz: '+esc(a.conf):''}</b>${esc(a.text)}<br><small>Einschätzung von Claude, Stand ${esc(lbl(la))}</small>`}}
 }
 </script>
 </body>

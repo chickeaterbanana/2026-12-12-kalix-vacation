@@ -19,6 +19,17 @@ Commits und Pushes auf `main` sind von Bjarne freigegeben, keine Rückfrage nöt
 5. **Übersetzen:** Für jede Zeile `UNÜBERSETZT <id>` in `geo/translations.json` einen Eintrag
    `"<id>": {"ev", "area", "what", "affect"}` sachlich auf Deutsch anlegen (Originaltext in
    `work/in_warnings.json`, warningAreas[].id), dann `python3 -I geo/build.py --no-append`.
+5b. **Ehrliche Beurteilung (jeder Lauf):** Nach dem Bauen `out/index.html`-Daten bzw. `data/history.json`
+   (letzter Stand) und `geo/config.json` ansehen und `work/assessment.json` schreiben:
+   `{"text": "...", "conf": "hoch|mittel|niedrig (NN %)", "level": "ok|warn|bad"}`, dann
+   `python3 -I geo/build.py --no-append`. Frage: Wie realistisch ist der Plan der aktiven bzw. nächsten Fahrt
+   (Abfahrt, Ankunft, Ladestopps, Ankunft vor Check-in/Fristen)? 2–4 Sätze, Deutsch, konkret mit Zahlen,
+   nichts beschönigen. Einbeziehen: Straßenzustand und Warnungen auf der Route, Tiefstwerte, Tageslicht,
+   Unfälle/Sperrungen, und vor allem die Reichweite des BMW i3 bei Kälte (Annahme 42-kWh-Akku, WLTP ca.
+   300 km; bei −10 °C und Autobahntempo realistisch eher 130–170 km) im Verhältnis zur Zahl und zum Abstand
+   der eingeplanten IONITY-Stopps. Passt der Plan nicht (z. B. zu wenige Ladestopps), das klar sagen und
+   „bad“ setzen. Konfidenz = wie sicher du dir bei dieser Einschätzung bist. Im Aufenthalt: Beurteilung der
+   nächsten Fahrt plus Wetterlage in Kalix.
 6. **Prüfen:** mindestens 20 Abschnitte, keine UNÜBERSETZT-Zeile mehr.
 7. **Veröffentlichen:** `publish_files` auf Slug `388b1a4f-58dd-42ea-8401-c13741122a5a`, Datei
    `out/index.html` als `index.html`, `mode: patch`, Label „Stand HH:MM“. Vorher `get_artifact` für
