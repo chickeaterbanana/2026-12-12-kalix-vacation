@@ -37,6 +37,6 @@ def active(now=None, cfg=None):
         leg['nextDepart'] = nx.get('depart') if nx else None
     else:
         start = dt.datetime.fromisoformat(leg['depart'])
-        if start < now - dt.timedelta(hours=14):  # Abfahrt lange vorbei -> ab jetzt rechnen
+        if start < now - dt.timedelta(hours=20):  # Abfahrt lange vorbei -> ab jetzt rechnen
             start = nxt_hour
     return leg, start

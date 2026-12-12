@@ -36,7 +36,7 @@ HIST_P = os.path.join(ROOT, 'data', 'history.json')
 hist = json.load(open(HIST_P))
 for _s in hist:
     _s.setdefault('route', 'north')
-same = [s for s in hist if s['route'] == ROUTE]
+same = [s for s in (hist if APPEND else hist[:-1]) if s['route'] == ROUTE]  # --no-append: eigenen Stand nicht als Vorgänger nehmen
 prev = same[-1] if same else None
 LINE, LK = ST['line'], ST['lk']
 
@@ -383,6 +383,8 @@ page_snaps = [dict(s) for s in hist if s.get('route', 'north') == ROUTE]
 for s in page_snaps[:-1]:
     if NOW - pt(s) > dt.timedelta(hours=24):
         s['wx'] = None
+    # Warnungs-Geometrien abseits der Route nur im neuesten Stand (Seitengröße)
+    s['warns'] = [w if w.get('route') else dict(w, geom=None) for w in s['warns']]
 D['snaps'] = page_snaps
 os.makedirs(os.path.join(ROOT, 'out'), exist_ok=True)
 page = open(G('template.html'), encoding='utf-8').read().replace('__DATA__', json.dumps(D, separators=(',', ':'), ensure_ascii=False), 1)
