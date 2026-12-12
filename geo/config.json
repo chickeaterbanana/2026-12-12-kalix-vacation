@@ -1,1 +1,63 @@
-{"start":"2026-12-13T05:00"}
+{
+ "_doc": "Reiseabschnitte. Der aktive Abschnitt ergibt sich aus der Uhrzeit (erster mit until >= jetzt). Zeiten schwedische Ortszeit. route = Dateisatz (north: static/pts/sections.json, south: *_south.json). dir = Fahrtrichtung entlang der Routen-km (1 = aufsteigend, -1 = absteigend). mode stay = Aufenthalt: Karte zeigt die Route als Vorschau auf den naechsten Abschnitt (next), Startzeit = dessen depart, wenn er innerhalb von previewH Stunden beginnt, sonst die naechste volle Stunde.",
+ "legs": [
+  {
+   "id": "hin",
+   "route": "north",
+   "dir": 1,
+   "title": "Hinfahrt Stockholm → Kalix",
+   "from": "Stockholm",
+   "to": "Kalix",
+   "depart": "2026-12-13T05:00",
+   "until": "2026-12-13T23:59",
+   "charge": [
+    "Sundsvall",
+    "Umeå",
+    "Skellefteå"
+   ]
+  },
+  {
+   "id": "kalix",
+   "route": "north",
+   "dir": -1,
+   "mode": "stay",
+   "title": "Aufenthalt in Kalix",
+   "place": "Kalix",
+   "from": "Kalix",
+   "to": "Stockholm",
+   "next": "rueck1",
+   "until": "2026-12-23T23:59"
+  },
+  {
+   "id": "rueck1",
+   "route": "north",
+   "dir": -1,
+   "title": "Rückfahrt Kalix → Stockholm",
+   "from": "Kalix",
+   "to": "Stockholm",
+   "depart": "2026-12-24T05:00",
+   "until": "2026-12-25T23:59",
+   "charge": [
+    "Sundsvall",
+    "Umeå",
+    "Skellefteå"
+   ]
+  },
+  {
+   "id": "rueck2",
+   "route": "south",
+   "dir": 1,
+   "title": "Rückfahrt Stockholm → Hasloh",
+   "from": "Stockholm",
+   "to": "Hasloh",
+   "depart": "2026-12-26T09:00",
+   "until": "2026-12-27T23:59",
+   "charge": 3
+  }
+ ],
+ "previewH": 72,
+ "rangeKm": 350,
+ "chargeMin": 25,
+ "_rangeKm": "Neuer i3 (108,7 kWh): ~350 km von 80 auf 10 % bei -15 °C; Ladestopp 10-80 % ~20-25 min an IONITY",
+ "_charge": "charge: Liste von Ortsnamen aus static*.json (IONITY-Standorte) oder Zahl n = n Stopps gleichmäßig verteilt (Ort laut IONITY-App wählen). Nutzerwunsch 12.12.: mit 3 Stopps je Etappe planen."
+}

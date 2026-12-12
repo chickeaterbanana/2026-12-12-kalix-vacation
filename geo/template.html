@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>E4 Stockholm–Kalix</title>
+<title>E4-Reisekarte Stockholm–Kalix–Hamburg</title>
 <meta name="claude:search" content="Interaktive Straßenzustandskarte der E4 von Stockholm nach Kalix für eine Winterfahrt. Zeigt Straßenzustand je Abschnitt, Wetterwarnungen, Unfälle und die Wetterprognose zur voraussichtlichen Durchfahrtszeit. Startzeit und Durchschnittstempo lassen sich einstellen. Dunkle Karte im Stil eines Seekarten-Atlas.">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;600&display=swap" rel="stylesheet">
@@ -28,18 +28,33 @@ header p{margin:8px 0 0;color:var(--mute);max-width:70ch}
 .figs b{display:block;font-size:30px;font-weight:300;line-height:1.1}
 .figs span{font-size:13px;color:var(--mute)}
 </style>
+<style>
+.banner{margin:12px 0 0;padding:10px 14px;border-left:4px solid var(--s2);background:#0f2f52;font-size:15px}
+.banner.ok{border-color:var(--ok)}
+.legnav{font-size:14px;color:var(--mute);margin-top:4px}
+.legnav b{color:#fff;font-weight:600}
+#stay table{max-width:900px}
+.plug{width:20px;height:20px;border-radius:50%;background:#5fe0a6;border:2px solid #fff;color:#0a2540;font:700 12px/16px sans-serif;text-align:center}
+</style>
 <header class="wrap">
+  <div class="legnav" id="legnav"></div>
   <h1 id="head">E4 Stockholm–Kalix</h1>
   <p id="sub">Straßenzustand, Warnungen und Wetter zur voraussichtlichen Durchfahrtszeit.</p>
   <div class="figs">
     <div><b id="fSec">–</b><span>Abschnitte mit Glätte/Schnee</span></div>
     <div><b id="fWarn">–</b><span id="fWarnL">SMHI-Warnungen auf der Route</span></div>
     <div><b id="fMin">–</b><span>Tiefstwert zur Durchfahrt</span></div>
-    <div><b id="fArr">–</b><span>Ankunft Kalix (ohne Pausen)</span></div>
+    <div><b id="fArr">–</b><span id="fArrL">Ankunft (inkl. Laden)</span></div>
     <div><b id="fDay">–</b><span>Fahrzeit bei Tageslicht</span></div>
     <div><b id="fInc">–</b><span id="fIncL">Unfälle/Sperrungen auf der Route</span></div>
   </div>
+  <div class="banner" id="banner" hidden></div>
 </header>
+<section class="wrap" id="stay" hidden>
+  <h2 id="stayH">Wetter in Kalix, nächste 72 Stunden</h2>
+  <p class="mute" id="stayP"></p>
+  <table class="stack"><thead><tr><th>Zeit</th><th>Temperatur</th><th>Wetter</th><th>Neuschnee</th><th>Böen</th></tr></thead><tbody id="stayRows"></tbody></table>
+</section>
 
 <style>
 .ctl{display:flex;flex-wrap:wrap;gap:12px 28px;align-items:center;padding:12px 0}
@@ -85,7 +100,7 @@ input[type=range]{accent-color:var(--sky);width:180px;height:44px}
   </div>
   <div class="ctl">
     <label for="st">Start<input id="st" type="range" min="180" max="660" step="15"><output id="stO"></output></label>
-    <label for="sp">Ø-Tempo<input id="sp" type="range" min="45" max="90" step="5" value="70"><output id="spO"></output></label>
+    <label for="sp">Ø-Tempo<input id="sp" type="range" min="45" max="90" step="5" value="80"><output id="spO"></output></label>
     <div class="lay">
       <label><input type="checkbox" id="lV" checked> Straßenzustand</label>
       <label><input type="checkbox" id="lW" checked> Warnungen</label>
@@ -102,6 +117,7 @@ input[type=range]{accent-color:var(--sky);width:180px;height:44px}
     <span><i style="background:var(--s3)"></i>Sehr schwierig</span>
     <span><i style="background:#6b86a3"></i>Keine Meldung</span>
     <span><i style="background:rgba(255,209,102,.35);height:12px"></i>SMHI-Warngebiet</span>
+    <span><i style="background:#5fe0a6;width:12px;height:12px;border-radius:50%"></i>Ladestopp</span>
   </div>
 </section>
 
@@ -156,11 +172,17 @@ const fmt=min=>{const d=new Date(min*6e4);return pad(d.getUTCHours())+':'+pad(d.
 const fmtD=min=>{const d=new Date(min*6e4);return d.getUTCDate()+'.12. '+fmt(min)};
 const startDay=parseN(D.start.slice(0,10)+'T00:00');
 const st=$('st'),sp=$('sp');
-st.value=parseN(D.start)-startDay;
-const eta=km=>startDay+ +st.value+km/ +sp.value*60;
+{const s0=parseN(D.start)-startDay;st.min=Math.max(0,s0-240);st.max=s0+360;st.value=s0;}
+const LEG=D.leg||{dir:1,from:'Stockholm',to:'Kalix',title:'E4 Stockholm → Kalix'};
+const DIR=LEG.dir||1,CH=(D.charge||[]),CHM=D.chargeMin||0;
+const dist=k=>DIR>0?k:D.routeKm-k;
+const chBefore=k=>CH.filter(c=>dist(c.k)<dist(k)-0.5).length;
+const eta=km=>startDay+ +st.value+dist(km)/ +sp.value*60+chBefore(km)*CHM;
+const endK=DIR>0?D.routeKm:0;
 const kmTo=k=>k;
 const wxAt=(w,min)=>{const i=Math.round((min-parseN(w.t0))/60);const j=Math.max(0,Math.min(w.T.length-1,i));return{T:w.T[j],S:w.S[j],P:w.P[j],G:w.G[j],C:w.C[j],clamped:i!==j}};
-const nearWx=k=>cur().wx.reduce((a,b)=>Math.abs(b.km-k)<Math.abs(a.km-k)?b:a);
+const wxOf=sn=>sn.wx||D.snaps[D.snaps.length-1].wx;
+const nearWx=k=>wxOf(cur()).reduce((a,b)=>Math.abs(b.km-k)<Math.abs(a.km-k)?b:a);
 const light=(w,min)=>{const day=new Date(min*6e4).toISOString().slice(0,10);const i=w.sr.findIndex(s=>s.startsWith(day));if(i<0)return null;return min>=parseN(w.sr[i])&&min<=parseN(w.ss[i])};
 const code=c=>c>=71&&c<=77||c===85||c===86?'Schnee':c>=51&&c<=67?'Niesel/Regen':c>=80?'Schauer':c===45||c===48?'Nebel':c<=1?'klar':'bewölkt';
 const wxTxt=(w,min)=>{const x=wxAt(w,min);return `${x.T.toFixed(0)} °C · ${code(x.C)}${x.S>0?' '+x.S.toFixed(1)+' cm/h':''} · Böen ${Math.round(x.G)} km/h`+(light(w,min)===false?' · dunkel':'')};
@@ -179,6 +201,7 @@ const wEnd=(w,o)=>w.end?new Date(w.end).toLocaleString('de-DE',{timeZone:'Europe
 const LC={RED:'#ff5c8a',ORANGE:'#ff9f45',YELLOW:'#ffd166'};
 const at=k=>route[idx(k)];
 for(const p of D.places){const m=L.circleMarker(at(p.k),{radius:p.big?3.5:2,color:'#fff',weight:1,fillColor:'#fff',fillOpacity:1,interactive:false}).addTo(gP);if(p.big)m.bindTooltip(esc(p.n),{permanent:true,direction:'left',className:'lbl',offset:[-6,0]})}
+for(const c of CH)L.marker(at(c.k),{zIndexOffset:500,icon:L.divIcon({className:'',html:'<div class="plug">⚡</div>',iconSize:[20,20],iconAnchor:[10,10]})}).bindPopup(()=>`<b>Ladestopp ${esc(c.n||'')}</b><br>${c.n?'IONITY':'IONITY in der Nähe laut App'} · km ${Math.round(dist(c.k))} ab ${esc(LEG.from)}<br>Ankunft ca. ${fmt(eta(c.k))}, weiter ca. ${fmt(eta(c.k)+CHM)}`).addTo(gP);
 const gI=L.layerGroup().addTo(map);
 let secs=[],secLines=[],wxM=[];
 const isHot=i=>/Olycka|Avstängning|Hinder|Bärgning/.test(i.type+' '+(i.detail||''));
@@ -191,7 +214,7 @@ function drawSnap(){
   secLines=secs.map(s=>L.polyline(seg(s.k1,s.k2),{color:SEVHEX[s.sv],weight:6}).addTo(gV));
   for(const w of sn.warns){if(!w.geom)continue;const col=LC[w.lvl]||'#ffd166';L.geoJSON(w.geom,{style:{color:col,weight:w.route?2:1,fillColor:col,fillOpacity:w.route?.25:.08,dashArray:'4 4'}}).bindPopup(`<b>${esc(w.lvlDe)}: ${esc(w.ev)}</b><br>${esc(w.area)}<br>${esc(w.what)}<br><small>bis ${esc(wEnd(w))} · <a href="${esc(w.url)}" target="_blank" rel="noopener">SMHI ↗</a></small>`).addTo(gW)}
   for(const i of sn.incidents){const hot=isHot(i);L.marker(i.lat?[i.lat,i.lon]:at(i.k),{zIndexOffset:hot?1000:0,icon:L.divIcon({className:'',html:`<div class="inc${hot?'':' rw'}">${hot?'!':'B'}</div>`,iconSize:[22,22],iconAnchor:[11,11]})}).bindPopup(`<b>${esc(incType(i))}</b><br>${esc(de(i.text))}${i.sub?'<br><small>'+esc(de(i.sub))+'</small>':''}<br><small>km ${Math.round(i.k)} · Durchfahrt ca. ${fmt(eta(i.k))}</small>`).addTo(gI)}
-  wxM=sn.wx.map(w=>L.circleMarker([w.lat,w.lon],{radius:7,weight:1.5,color:'#fff',fillOpacity:.95}).addTo(gX));
+  wxM=wxOf(sn).map(w=>L.circleMarker([w.lat,w.lon],{radius:7,weight:1.5,color:'#fff',fillOpacity:.95}).addTo(gX));
 }
 map.fitBounds(L.latLngBounds(route),{padding:[20,20]});
 [['lV',gV],['lW',gW],['lX',gX]].forEach(([id,g])=>$(id).addEventListener('change',e=>e.target.checked?g.addTo(map):map.removeLayer(g)));
@@ -201,25 +224,29 @@ function draw(){
   $('stO').textContent=fmt(startDay+ +st.value)+' Uhr';$('spO').textContent=sp.value+' km/h';
   let minT=99,minAt='',dayKm=0,dk=0;
   const sn=cur();
-  sn.wx.forEach((w,i)=>{const t=eta(w.km),x=wxAt(w,t);if(x.T<minT){minT=x.T;minAt=fmt(t)}
-    wxM[i].setStyle({fillColor:x.S>0.2?'#ff5c8a':tcol(x.T)}).bindPopup(`<b>km ${Math.round(w.km)} · ${fmt(t)} Uhr</b><br>${esc(wxTxt(w,t))}${x.clamped?'<br><small>außerhalb der Prognose</small>':''}`);
-    const nx=sn.wx[i+1];if(nx){const seg=nx.km-w.km;if(light(w,t))dayKm+=seg;dk+=seg}});
+  const WX=DIR>0?wxOf(sn):[...wxOf(sn)].reverse();
+  WX.forEach((w,i)=>{const t=eta(w.km),x=wxAt(w,t);if(x.T<minT){minT=x.T;minAt=fmt(t)}
+    wxM[DIR>0?i:WX.length-1-i].setStyle({fillColor:x.S>0.2?'#ff5c8a':tcol(x.T)}).bindPopup(`<b>km ${Math.round(w.km)} · ${fmt(t)} Uhr</b><br>${esc(wxTxt(w,t))}${x.clamped?'<br><small>außerhalb der Prognose</small>':''}`);
+    const nx=WX[i+1];if(nx){const seg=Math.abs(nx.km-w.km);if(light(w,t))dayKm+=seg;dk+=seg}});
   secLines.forEach((l,i)=>{const s=secs[i],w=nearWx(s.k1),t=eta(s.k1);l.bindPopup(`<b>${esc(s.name)}</b><br>${esc(de(s.status))}: ${esc(de(s.cond))} <small>(seit ${esc(s.since)})</small>${s.act?'<br><small>'+esc(de(s.act))+'</small>':''}<br>Durchfahrt ca. ${fmt(t)} · ${esc(wxTxt(w,t))}`)});
   const bad=secs.filter(s=>s.sv>0).length;
   $('fSec').textContent=bad+' / '+secs.length;
   const RW=sn.warns.filter(w=>w.route);$('fWarn').textContent=RW.length;$('fWarnL').textContent=`SMHI-Warnungen auf der Route (${sn.warns.length} aktiv in Schweden)`;const hotN=sn.incidents.filter(isHot).length;$('fInc').textContent=hotN;$('fIncL').textContent=`Unfälle/Sperrungen auf der Route (+${sn.incidents.length-hotN} Baustellen)`;
   $('fMin').textContent=Math.round(minT)+' °C';
-  const arr=eta(D.routeKm);$('fArr').textContent=fmt(arr);
+  const arr=eta(endK);$('fArr').textContent=fmt(arr);$('fArrL').textContent=`Ankunft ${LEG.to} (inkl. ${CH.length} × ${CHM} min Laden)`;
   const spd=+sp.value;$('fDay').textContent=(dayKm/spd).toFixed(1).replace('.',',')+' h';
   const w0=sn.warns.find(w=>w.route);
-  $('head').textContent=bad?`E4 bis Kalix: ${bad} von ${secs.length} Abschnitten mit Glätte oder Schnee`:'E4 bis Kalix: überwiegend normaler Straßenzustand';
-  $('sub').textContent=(w0?`SMHI warnt: ${w0.ev} – ${w0.area} bis ${wEnd(w0)}. `:'Keine SMHI-Warnung auf der Route. ')+`Start ${fmt(startDay+ +st.value)}, Ø ${spd} km/h → Kalix ca. ${fmt(arr)} ohne Lade-/Pausenzeiten. Kältester Punkt ca. ${Math.round(minT)} °C um ${minAt}.`;
+  const RT=`${LEG.from}–${LEG.to}`;
+  $('head').textContent=bad?`${RT}: ${bad} von ${secs.length} Abschnitten mit Glätte oder Schnee`:`${RT}: überwiegend normaler Straßenzustand`;
+  const chTxt=CH.length?` inkl. ${CH.length} Ladestopps (${CH.map(c=>(c.n||'km '+Math.round(dist(c.k)))+' '+fmt(eta(c.k)-0)).join(', ')})`:'';
+  $('sub').textContent=(w0?`SMHI warnt: ${w0.ev} – ${w0.area} bis ${wEnd(w0)}. `:'Keine SMHI-Warnung auf der Route. ')+`Start ${fmtD(startDay+ +st.value)}, Ø ${spd} km/h → ${LEG.to} ca. ${fmt(arr)}${chTxt}. Kältester Punkt ca. ${Math.round(minT)} °C um ${minAt}.`;
   // Streifen
   const tot=D.routeKm;let html='',pos=0;
   for(const s of secs){if(s.k1>pos)html+=`<div style="width:${(s.k1-pos)/tot*100}%;background:#6b86a3"></div>`;html+=`<div title="${esc(s.name)}" style="width:${(s.k2-s.k1)/tot*100}%;background:${SEV[s.sv]}"></div>`;pos=Math.max(pos,s.k2)}
   if(pos<tot)html+=`<div style="width:${(tot-pos)/tot*100}%;background:#6b86a3"></div>`;
   $('strip').innerHTML=html;
-  $('ticks').innerHTML=D.places.filter(p=>['Stockholm','Gävle','Sundsvall','Umeå','Luleå','Kalix'].includes(p.n)).map((p,i)=>`<span style="left:${Math.min(92,Math.max(8,p.k/tot*100))}%;top:${i%2?18:0}px">${esc(p.n)} ${fmt(eta(p.k))}</span>`).join('');
+  const TK=D.places.filter(p=>p.big),step=Math.max(1,Math.ceil(TK.length/6));
+  $('ticks').innerHTML=TK.filter((p,i)=>i%step===0||i===TK.length-1).map((p,i)=>`<span style="left:${Math.min(92,Math.max(8,p.k/tot*100))}%;top:${i%2?18:0}px">${esc(p.n)} ${fmt(eta(p.k))}</span>`).join('');
   const pv=ref()?Object.fromEntries(prepSecs(ref()).map(s=>[s.name,s.sv])):{};
   $('rows').innerHTML=secs.map(s=>{const w=nearWx(s.k1),t=eta(s.k1),ch=pv[s.name]===undefined?'':s.sv>pv[s.name]?' <span class="up">▲ schlechter</span>':s.sv<pv[s.name]?' <span class="dn">▼ besser</span>':'';return `<tr><td>${esc(s.name)}${ch}</td><td>${fmt(t)}</td><td><span class="dot" style="background:${SEV[s.sv]}"></span>${esc(de(s.status))} – ${esc(de(s.cond))} <small>(seit ${esc(s.since)})</small></td><td>${esc(wxTxt(w,t))}</td><td><small>${esc(de(s.act))}</small></td></tr>`}).join('');
 }
@@ -235,7 +262,7 @@ $('warns').innerHTML=
  `<h3>Trafikverket – Hinweise je Abschnitt (${hint.length})</h3>`+(hint.length?hint.map(s=>`<div class="w ${s.sv>=3?'RED':s.sv==2?'ORANGE':''}"><b>${esc(s.name)}: ${esc(de(s.warn||s.status))}</b><p>${esc(de(s.status))} – ${esc(de(s.cond))} (seit ${esc(s.since)})${s.act?' · '+esc(de(s.act)):''}</p><p>Quelle: ${src(TVURL,'Trafikverket via Vägkollen')}</p></div>`).join(''):'<p class="mute">Keine.</p>')+
  `<h3>SMHI – weitere aktive Warnungen in Schweden (${OW.length})</h3>`+(OW.length?OW.map(wCard).join(''):'<p class="mute">Keine.</p>');
 const built=new Date(sn.built).toLocaleString('de-DE',{timeZone:'Europe/Stockholm',weekday:'short',day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'});
-$('foot').innerHTML=`Stand: ${esc(built)} Uhr (schwedische Zeit). Straßenzustand: Trafikverket über <a href="https://vagkollen.se/vaglag/e4">vagkollen.se</a>${sn.vaglagStamp?' (Meldestand '+esc(sn.vaglagStamp)+')':''}. Warnungen: <a href="https://www.smhi.se/vader/prognoser-och-varningar/varningar-och-meddelanden">SMHI</a>. Wetter: <a href="https://www.smhi.se/vader">SMHI</a>-Punktprognose, stündlich an ${sn.wx.length} Punkten (Neuschnee ≈ 1 cm je mm Niederschlag). Route: OSRM, ${D.routeKm} km. Durchfahrtszeiten sind rechnerisch (konstantes Ø-Tempo, ohne Pausen/Laden). „Keine Meldung“ heißt nicht frei. Vor Abfahrt <a href="https://www.trafikverket.se/trafikinformation/vag/">Trafikverket</a> prüfen. Gespeicherte Stände: ${D.snaps.length}.`;
+$('foot').innerHTML=`Stand: ${esc(built)} Uhr (schwedische Zeit). Straßenzustand: Trafikverket über <a href="https://vagkollen.se/vaglag/e4">vagkollen.se</a>${sn.vaglagStamp?' (Meldestand '+esc(sn.vaglagStamp)+')':''}. Warnungen: <a href="https://www.smhi.se/vader/prognoser-och-varningar/varningar-och-meddelanden">SMHI</a>. Wetter: <a href="https://www.smhi.se/vader">SMHI</a>-Punktprognose, stündlich an ${wxOf(sn).length} Punkten${sn.wx?'':' (für ältere Stände wird die neueste Prognose gezeigt)'} (Neuschnee ≈ 1 cm je mm Niederschlag). Route: OSRM, ${D.routeKm} km. Durchfahrtszeiten sind rechnerisch (konstantes Ø-Tempo, ${CH.length} Ladestopps à ${CHM} min an IONITY, sonst ohne Pausen). „Keine Meldung“ heißt nicht frei. Vor Abfahrt <a href="https://www.trafikverket.se/trafikinformation/vag/">Trafikverket</a> prüfen. Gespeicherte Stände: ${D.snaps.length}.`;
 }
 
 const lbl=sn=>new Date(sn.built).toLocaleString('de-DE',{timeZone:'Europe/Stockholm',weekday:'short',hour:'2-digit',minute:'2-digit'})+' Uhr';
@@ -258,6 +285,17 @@ S.addEventListener('change',e=>setSnap(e.target.value));R.addEventListener('inpu
 $('trend').addEventListener('click',e=>{const b=e.target.closest('button');if(b)setSnap(b.dataset.i)});
 st.addEventListener('input',draw);sp.addEventListener('input',draw);
 setSnap(SN);
+{const ls=D.legs||[];$('legnav').innerHTML=ls.map(l=>l.id===LEG.id?`<b>${esc(l.title)}</b>`:esc(l.title)).join(' · ');
+ if(LEG.mode==='stay'){$('stay').hidden=false;if(!LEG.preview)map.setView(at(DIR>0?0:D.routeKm),8);
+  $('stayP').textContent=LEG.preview?`Karte und Tabelle zeigen schon die ${LEG.nextTitle} mit Abfahrt ${fmtD(parseN(LEG.nextDepart))} Uhr.`:`Die Route unten ist die ${LEG.nextTitle||'Rückfahrt'}; Durchfahrtszeiten ab der nächsten vollen Stunde. Ab 72 h vor Abfahrt rechnet die Karte mit der echten Abfahrtszeit.`;
+  const last=D.snaps[D.snaps.length-1],wp=(last.wx||[]).reduce((a,b)=>!a||Math.abs(b.km-(LEG.dir>0?0:D.routeKm))<Math.abs(a.km-(LEG.dir>0?0:D.routeKm))?b:a,null);
+  if(wp){const nowL=parseN(new Date().toLocaleString('sv-SE',{timeZone:'Europe/Stockholm'}).replace(' ','T').slice(0,16)),h0=Math.ceil(nowL/60)*60;let rows='';for(let h=0;h<72;h+=3){const loc=h0+h*60,x=wxAt(wp,loc);if(x.clamped)break;
+    rows+=`<tr><td>${fmtD(loc)}</td><td>${x.T.toFixed(0)} °C</td><td>${code(x.C)}${light(wp,loc)===false?' · dunkel':''}</td><td>${x.S>0?x.S.toFixed(1)+' cm/h':'–'}</td><td>${Math.round(x.G)} km/h</td></tr>`}
+   $('stayRows').innerHTML=rows||'<tr><td colspan="5">Keine Prognose verfügbar.</td></tr>';}}
+ const lastB=D.snaps[D.snaps.length-1],ageH=(Date.now()-Date.parse(lastB.built))/36e5,B=$('banner'),stale=lastB.stale||[];
+ const msg=[];if(ageH>1.5)msg.push(`Letzter erfolgreicher Lauf vor ${ageH.toFixed(1).replace('.',',')} h – die Daten können veraltet sein.`);
+ if(stale.length)msg.push(`Beim letzten Lauf fehlten: ${stale.join(', ')} (älterer Stand wird gezeigt).`);
+ if(msg.length){B.hidden=false;B.textContent=msg.join(' ')}}
 }
 </script>
 </body>

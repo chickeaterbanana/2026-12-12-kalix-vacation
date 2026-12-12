@@ -20,14 +20,24 @@ G = lambda *p: os.path.join(ROOT, 'geo', *p)
 W = lambda *p: os.path.join(ROOT, 'work', *p)
 TZ = ZoneInfo('Europe/Stockholm')
 NOW = dt.datetime.now(dt.timezone.utc)
+if os.environ.get('KALIX_NOW'):  # nur zum Testen: KALIX_NOW=2026-12-21T10:00 (Ortszeit)
+    NOW = dt.datetime.fromisoformat(os.environ['KALIX_NOW']).replace(tzinfo=TZ).astimezone(dt.timezone.utc)
 APPEND = '--no-append' not in sys.argv
 
-ST = json.load(open(G('static.json')))
-CFG = json.load(open(G('config.json')))
-ST['start'] = CFG['start']
+import importlib.util
+_spec = importlib.util.spec_from_file_location('legs', G('legs.py'))
+LEGS = importlib.util.module_from_spec(_spec); _spec.loader.exec_module(LEGS)
+CFG = LEGS.load_cfg()
+LEG, START = LEGS.active(NOW, CFG)
+ROUTE = LEG['route']
+ST = json.load(open(LEGS.route_file(ROUTE, 'static')))
+ST['start'] = START.strftime('%Y-%m-%dT%H:%M')
 HIST_P = os.path.join(ROOT, 'data', 'history.json')
 hist = json.load(open(HIST_P))
-prev = hist[-1] if hist else None
+for _s in hist:
+    _s.setdefault('route', 'north')
+same = [s for s in hist if s['route'] == ROUTE]
+prev = same[-1] if same else None
 LINE, LK = ST['line'], ST['lk']
 
 # ---------- Geometrie ----------
@@ -112,9 +122,12 @@ def build_warns():
     return out
 
 # ---------- vagkollen ----------
-KEEP = re.compile(r'Stockholm|Arlanda|Knivsta|Uppsala|Björklinge|Hyttön|Gävle|Axmartavlan|Söderhamn|Enånger|Hudiksvall|Gnarp|Sundsvall|Härnösand|Gallsäter|Docksta|Örnsköldsvik|Husum|Umeå|Lövånger|Skellefteå|Jävre|Piteå|Rosvik|Luleå|Töre|Kalix')
-DROP = re.compile(r'Haparanda|Södertälje|Johanneshov|Hjulsta|flygplats')
-SECK = json.load(open(G('sections.json')))
+KEEP_N = re.compile(r'Stockholm|Arlanda|Knivsta|Uppsala|Björklinge|Hyttön|Gävle|Axmartavlan|Söderhamn|Enånger|Hudiksvall|Gnarp|Sundsvall|Härnösand|Gallsäter|Docksta|Örnsköldsvik|Husum|Umeå|Lövånger|Skellefteå|Jävre|Piteå|Rosvik|Luleå|Töre|Kalix')
+DROP_N = re.compile(r'Haparanda|Södertälje|Johanneshov|Hjulsta|flygplats')
+KEEP_S = re.compile(r'Södertälje|Nyköping|Norrköping|Linköping|Mjölby|Gränna|Jönköping|Värnamo|Ljungby|Markaryd|Örkelljunga|Helsingborg|Strängnäs|Järna|Ödeshög|Skillingaryd|Hyltebruk|Åstorp|Stockholm')
+DROP_S = re.compile(r'Haparanda|Umeå|Sundsvall|Gävle|Uppsala|Arlanda|Kalix|Luleå|flygplats|Hjulsta')
+KEEP, DROP = (KEEP_S, DROP_S) if ROUTE == 'south' else (KEEP_N, DROP_N)
+SECK = json.load(open(LEGS.route_file(ROUTE, 'sections')))
 PLACEK = {p['n']: p['k'] for p in ST['places']}
 
 def txt(s):
@@ -207,8 +220,11 @@ def build_wx():
     except Exception:
         return None
     start = dt.datetime.fromisoformat(ST['start'])
-    t0 = start.replace(hour=0, minute=0)
-    hours = int((start - t0).total_seconds() // 3600) + 30
+    now_l = NOW.astimezone(TZ).replace(tzinfo=None)
+    t0 = min(start, now_l).replace(hour=0, minute=0, second=0, microsecond=0)
+    end = max(start + dt.timedelta(hours=30), now_l + dt.timedelta(hours=72))
+    end = min(end, now_l + dt.timedelta(hours=240))
+    hours = int((end - t0).total_seconds() // 3600) + 1
     out = []
     for p in raw:
         by = {}
@@ -243,16 +259,20 @@ def build_wx():
 # ---------- Stand bauen ----------
 warns, vag, wx = build_warns(), build_vag(), build_wx()
 fails = [n for n, v in (('Warnungen', warns), ('vagkollen', vag), ('Wetter', wx)) if v is None]
-if vag is not None and len(vag['secs']) < 20:
+MINSEC = 20 if ROUTE == 'north' else 5
+if vag is not None and len(vag['secs']) < MINSEC:
     print('FEHLER vagkollen: nur', len(vag['secs']), 'Abschnitte, alter Stand bleibt')
     fails.append('vagkollen'); vag = None
 for f in fails:
     print('FEHLER', f, '- alter Stand bleibt')
 if prev is None and fails:
-    sys.exit('FEHLER: keine Historie und Quelle fehlt')
+    if wx is None:
+        sys.exit('FEHLER: keine Historie für diese Route und kein Wetter')
+    prev = {'vaglagStamp': None, 'secs': [], 'incidents': [], 'warns': [], 'wx': wx}
 
 snap = {
     'built': NOW.strftime('%Y-%m-%dT%H:%M+00:00'),
+    'route': ROUTE, 'leg': LEG['id'], 'start': ST['start'],
     'vaglagStamp': vag['stamp'] if vag else prev['vaglagStamp'],
     'secs': vag['secs'] if vag else prev['secs'],
     'incidents': vag['incidents'] if vag else prev['incidents'],
@@ -281,9 +301,13 @@ if prev:
             print(f"MELDEN Abschnitt neu sehr schwierig: {s['name']}")
 for i in untranslated:
     print('UNÜBERSETZT', i)
+for f in fails:
+    last = [s for s in same[-2:]]
+    if len(last) == 2 and all(f in s.get('stale', []) for s in last):
+        print(f'MELDEN Quelle {f} fehlt seit mindestens 3 Läufen in Folge – Karte zeigt älteren Stand')
 
 # ---------- Historie + Ausdünnung ----------
-if APPEND:
+if APPEND or not hist:
     hist.append(snap)
 else:
     hist[-1] = snap
@@ -324,7 +348,24 @@ for d in os.listdir(rawroot) if os.path.isdir(rawroot) else []:
 
 # ---------- Seite ----------
 D = dict(ST)
-D['snaps'] = hist
+D['leg'] = LEG
+D['legs'] = [{k: l.get(k) for k in ('id', 'title', 'depart', 'until', 'mode')} for l in CFG['legs']]
+D['rangeKm'], D['chargeMin'] = CFG.get('rangeKm', 250), CFG.get('chargeMin', 45)
+# Ladestopps auflösen: Ortsnamen -> Routen-km; Zahl n -> n Stopps gleichmäßig über die Fahrstrecke
+_ch = LEG.get('charge', [])
+_dir = LEG.get('dir', 1)
+if isinstance(_ch, int):
+    _rk = ST['routeKm']
+    _d = [_rk * (i + 1) / (_ch + 1) for i in range(_ch)]
+    D['charge'] = [{'n': None, 'k': round(d if _dir > 0 else _rk - d, 1)} for d in _d]
+else:
+    D['charge'] = [{'n': n, 'k': PLACEK[n]} for n in _ch if n in PLACEK]
+page_snaps = [dict(s) for s in hist if s.get('route', 'north') == ROUTE]
+# Seite schlank halten: Wetter nur für Stände der letzten 24 h mitgeben (Repo behält alles)
+for s in page_snaps[:-1]:
+    if NOW - pt(s) > dt.timedelta(hours=24):
+        s['wx'] = None
+D['snaps'] = page_snaps
 os.makedirs(os.path.join(ROOT, 'out'), exist_ok=True)
 page = open(G('template.html'), encoding='utf-8').read().replace('__DATA__', json.dumps(D, separators=(',', ':'), ensure_ascii=False), 1)
 open(os.path.join(ROOT, 'out', 'index.html'), 'w', encoding='utf-8').write(page)
