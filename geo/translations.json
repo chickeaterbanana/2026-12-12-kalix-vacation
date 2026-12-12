@@ -1,0 +1,50 @@
+{
+ "10893": {
+  "ev": "Schneefall",
+  "area": "Nördlichstes Uppland und östliches Gästrikland (E4 Uppsala–Gävle)",
+  "what": "Am Samstag kräftige Schneefallstreifen, die große Mengen bringen können. Es schneit über längere Zeit; in diesem Zeitraum wird es intensiver mit 10–20 cm, örtlich 30 cm Neuschnee.",
+  "affect": "Längere Fahrzeiten durch Glätte – mehr Zeit einplanen, Tempo an Straßenzustand und Sicht anpassen. Schnee auf der Fahrbahn, Unfälle oder liegengebliebene Fahrzeuge können das Durchkommen erschweren. Verspätungen oder Ausfälle im ÖPNV möglich."
+ },
+ "10886": {
+  "ev": "Starkwind 14–17 m/s (See)",
+  "area": "Mittlere Ostsee",
+  "what": "Um Nord 14–17 m/s. In der Nacht zu Sonntag abnehmend.",
+  "affect": "Seewetterbericht genau verfolgen, Besatzung und Schiff auf starken Wind und Seegang vorbereiten. Böen sind oft deutlich stärker als der Mittelwind."
+ },
+ "10888": {
+  "ev": "Starkwind 14–17 m/s (See)",
+  "area": "Südöstliche Ostsee",
+  "what": "Nordwest bis Nord 14–17 m/s. Sonntagmorgen abnehmend.",
+  "affect": "Seewetterbericht genau verfolgen, Besatzung und Schiff auf starken Wind und Seegang vorbereiten. Böen sind oft deutlich stärker als der Mittelwind."
+ },
+ "10900": {
+  "ev": "Starkwind 14–17 m/s (See)",
+  "area": "Nördlicher Bottnischer Meerbusen (Bottensee)",
+  "what": "Nord 14–17 m/s. Spät am Samstagabend abnehmend.",
+  "affect": "Seewetterbericht genau verfolgen, Besatzung und Schiff auf starken Wind und Seegang vorbereiten. Böen sind oft deutlich stärker als der Mittelwind."
+ },
+ "10901": {
+  "ev": "Starkwind 14–17 m/s (See)",
+  "area": "Südlicher Bottnischer Meerbusen (Bottensee)",
+  "what": "Samstagnachmittag Nord 14–17 m/s. Samstagabend abnehmend.",
+  "affect": "Seewetterbericht genau verfolgen, Besatzung und Schiff auf starken Wind und Seegang vorbereiten. Böen sind oft deutlich stärker als der Mittelwind."
+ },
+ "10902": {
+  "ev": "Starkwind 14–17 m/s (See)",
+  "area": "Nördliche Ostsee",
+  "what": "Samstagnachmittag Nordwest 14–17 m/s. Samstagabend abnehmend.",
+  "affect": "Seewetterbericht genau verfolgen, Besatzung und Schiff auf starken Wind und Seegang vorbereiten. Böen sind oft deutlich stärker als der Mittelwind."
+ },
+ "10898": {
+  "ev": "Schneefall mit Wind",
+  "area": "Gotland",
+  "what": "Der Nordwind bringt langsam ziehende Schneefallstreifen. Örtlich insgesamt 5–15 cm mit großen lokalen Unterschieden, dazu frische bis starke Böen.",
+  "affect": "Längere Fahrzeiten durch Schneeverwehungen, Glätte, schlechte Sicht und aufgewirbelten Schnee hinter Fahrzeugen. Schnee auf der Fahrbahn, Unfälle oder liegengebliebene Fahrzeuge können das Durchkommen erschweren. Bei Temperaturen um 0 °C Störungen in Strom- und Telefonnetzen mit Freileitungen möglich."
+ },
+ "10899": {
+  "ev": "Mäßige Vereisung auf See",
+  "area": "Bottenwiek",
+  "what": "Im westlichen Teil Risiko mäßiger Vereisung von Schiffen.",
+  "affect": "Gefrierende Gischt kann die Stabilität von Schiffen beeinträchtigen; rutschige Decks, Geländer und Leitern; vereiste Sicherheitsausrüstung."
+ }
+}

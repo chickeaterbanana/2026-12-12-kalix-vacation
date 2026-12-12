@@ -1,0 +1,106 @@
+{
+"Piteå - Jävre": [
+826.5,
+848.13
+],
+"Kalix - Töre": [
+943.42,
+969.04
+],
+"Töre - Luleå": [
+894.0,
+943.42
+],
+"Luleå - Rosvik": [
+867.65,
+894.0
+],
+"Rosvik - Piteå": [
+848.13,
+867.65
+],
+"Jävre - Skellefteå": [
+768.56,
+826.5
+],
+"Skellefteå - Lövånger": [
+719.95,
+768.56
+],
+"Lövånger - Umeå": [
+631.14,
+719.95
+],
+"Umeå - Husum": [
+550.06,
+631.14
+],
+"Husum - Örnsköldsvik": [
+524.32,
+550.06
+],
+"Örnsköldsvik - Docksta": [
+485.96,
+524.32
+],
+"Docksta - Gallsäter": [
+463.09,
+485.96
+],
+"Gallsäter - Härnösand": [
+424.02,
+463.09
+],
+"Härnösand - Sundsvall": [
+374.91,
+424.02
+],
+"Sundsvall Trafikplats Skönsmon - Gnarp": [
+333.71,
+374.91
+],
+"Gnarp - Hudiksvall": [
+293.57,
+333.71
+],
+"Hudiksvall - Enånger": [
+271.6,
+293.57
+],
+"Enånger - Söderhamn": [
+243.99,
+271.6
+],
+"Söderhamn - Axmartavlan": [
+205.41,
+243.99
+],
+"Axmartavlan - Gävle": [
+168.05,
+205.41
+],
+"Gävle - Hyttön": [
+146.01,
+168.05
+],
+"Hyttön - Björklinge": [
+86.25,
+146.01
+],
+"Björklinge - Uppsala": [
+68.69,
+86.25
+],
+"Uppsala - Knivsta": [
+50.55,
+68.69
+],
+"Knivsta - Arlanda": [
+39.91,
+50.55
+],
+"Arlanda - Stockholm": [
+0.0,
+39.91
+]
+}

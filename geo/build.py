@@ -1,0 +1,333 @@
+#!/usr/bin/env python3
+"""Baut aus work/in_* einen neuen Stand, hängt ihn an data/history.json an,
+dünnt die Historie aus und schreibt out/index.html.
+
+Aufruf (aus dem Repo-Wurzelordner): python3 -I geo/build.py [--no-append]
+
+Ausdünnung (Wunsch Bjarne): Stände der letzten 48 h bleiben stündlich,
+ältere nur einer je 8-h-Block (00–08, 08–16, 16–24 Uhr schwedische Zeit).
+Dasselbe gilt für die Rohdaten-Ordner unter data/raw/.
+
+Ausgaben auf stdout:
+  UNÜBERSETZT <id>   Warnung ohne deutschen Text -> geo/translations.json ergänzen, neu bauen (--no-append)
+  MELDEN <text>      relevante Änderung gegenüber dem vorherigen Stand
+"""
+import datetime as dt, html, json, math, os, re, shutil, sys
+from zoneinfo import ZoneInfo
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+G = lambda *p: os.path.join(ROOT, 'geo', *p)
+W = lambda *p: os.path.join(ROOT, 'work', *p)
+TZ = ZoneInfo('Europe/Stockholm')
+NOW = dt.datetime.now(dt.timezone.utc)
+APPEND = '--no-append' not in sys.argv
+
+ST = json.load(open(G('static.json')))
+CFG = json.load(open(G('config.json')))
+ST['start'] = CFG['start']
+HIST_P = os.path.join(ROOT, 'data', 'history.json')
+hist = json.load(open(HIST_P))
+prev = hist[-1] if hist else None
+LINE, LK = ST['line'], ST['lk']
+
+# ---------- Geometrie ----------
+def hav(a, b):
+    R = 6371.0
+    la1, lo1, la2, lo2 = map(math.radians, (a[0], a[1], b[0], b[1]))
+    h = math.sin((la2 - la1) / 2) ** 2 + math.cos(la1) * math.cos(la2) * math.sin((lo2 - lo1) / 2) ** 2
+    return 2 * R * math.asin(math.sqrt(h))
+
+def nearest_k(lat, lon):
+    best, bi = 1e9, 0
+    for i in range(0, len(LINE), 2):
+        d = hav((lat, lon), LINE[i])
+        if d < best:
+            best, bi = d, i
+    return LK[bi], best
+
+def in_ring(x, y, ring):
+    c = False
+    j = len(ring) - 1
+    for i in range(len(ring)):
+        xi, yi = ring[i][0], ring[i][1]
+        xj, yj = ring[j][0], ring[j][1]
+        if (yi > y) != (yj > y) and x < (xj - xi) * (y - yi) / (yj - yi + 1e-12) + xi:
+            c = not c
+        j = i
+    return c
+
+def in_geom(lat, lon, g):
+    polys = g['coordinates'] if g['type'] == 'MultiPolygon' else [g['coordinates']] if g['type'] == 'Polygon' else []
+    for p in polys:
+        if p and in_ring(lon, lat, p[0]) and not any(in_ring(lon, lat, h) for h in p[1:]):
+            return True
+    return False
+
+def round_geom(o):
+    if isinstance(o, list):
+        return [round_geom(x) for x in o]
+    if isinstance(o, float):
+        return round(o, 4)
+    return o
+
+# ---------- Warnungen ----------
+LV = {'YELLOW': 'Gelb', 'ORANGE': 'Orange', 'RED': 'Rot'}
+TR = json.load(open(G('translations.json')))
+untranslated = []
+
+def build_warns():
+    try:
+        raw = json.load(open(W('in_warnings.json')))
+    except Exception:
+        return None
+    out = []
+    for ev in raw:
+        for a in ev.get('warningAreas', []):
+            lvl = (a.get('warningLevel') or {}).get('code')
+            if lvl not in LV:
+                continue
+            desc = {d['title'].get('code'): d['text'].get('sv', '') for d in a.get('descriptions', [])}
+            geom = (a.get('area') or {}).get('geometry')
+            t = TR.get(str(a['id']))
+            w = {
+                'id': a['id'], 'lvl': lvl, 'lvlDe': LV[lvl],
+                'ev': t['ev'] if t else ev['event'].get('sv', ''),
+                'area': t['area'] if t else a.get('areaName', {}).get('sv', ''),
+                'what': t['what'] if t else desc.get('INCIDENT', ''),
+                'affect': t['affect'] if t else desc.get('AFFECT', ''),
+                'de': bool(t),
+                'start': a.get('approximateStart'), 'end': a.get('approximateEnd'),
+                'route': False,
+                'url': 'https://www.smhi.se/vader/prognoser-och-varningar/varningar-och-meddelanden',
+                'geom': round_geom(geom) if geom else None,
+            }
+            if not t:
+                untranslated.append(a['id'])
+            if geom:
+                ks = [LK[i] for i in range(0, len(LINE), 3) if in_geom(LINE[i][0], LINE[i][1], geom)]
+                if ks:
+                    w.update(route=True, kFrom=round(min(ks), 2), kTo=round(max(ks), 2))
+            out.append(w)
+    out.sort(key=lambda w: (not w['route'], -['YELLOW', 'ORANGE', 'RED'].index(w['lvl'])))
+    return out
+
+# ---------- vagkollen ----------
+KEEP = re.compile(r'Stockholm|Arlanda|Knivsta|Uppsala|Björklinge|Hyttön|Gävle|Axmartavlan|Söderhamn|Enånger|Hudiksvall|Gnarp|Sundsvall|Härnösand|Gallsäter|Docksta|Örnsköldsvik|Husum|Umeå|Lövånger|Skellefteå|Jävre|Piteå|Rosvik|Luleå|Töre|Kalix')
+DROP = re.compile(r'Haparanda|Södertälje|Johanneshov|Hjulsta|flygplats')
+SECK = json.load(open(G('sections.json')))
+PLACEK = {p['n']: p['k'] for p in ST['places']}
+
+def txt(s):
+    return html.unescape(re.sub(r'<[^>]+>', ' ', s)).replace('\xa0', ' ').strip()
+
+def sec_k(name):
+    if name in SECK:
+        return SECK[name]
+    ks = [k for n, k in PLACEK.items() if n in name]
+    return [min(ks), max(ks)] if len(ks) >= 2 else None
+
+def build_vag():
+    try:
+        h = open(W('in_vagkollen.html'), encoding='utf-8').read()
+    except Exception:
+        return None
+    plain = re.sub(r'\s+', ' ', txt(h))
+    stamp = re.search(r'\(kl (\d\d:\d\d)\)', plain)
+    secs, seen = [], set()
+    for m in re.finditer(r'<span class="vx-txt"><b>(.*?)</b><span>(.*?) · sedan (\d\d:\d\d)</span><span class="vx-status"[^>]*>(.*?)</span>', h):
+        name, cond, since, status = txt(m.group(1)), txt(m.group(2)), m.group(3), txt(m.group(4))
+        if not KEEP.search(name) or DROP.search(name) or name in seen:
+            continue
+        k = sec_k(name)
+        if not k:
+            print('HINWEIS Abschnitt ohne km:', name)
+            continue
+        seen.add(name)
+        tail = h[m.end(): m.end() + 6000]
+        det = re.search(r'<div class="vx-det".*?</dl>', tail, re.S)
+        facts = {}
+        if det:
+            for a, b in re.findall(r'<dt>(.*?)</dt>\s*<dd>(.*?)</dd>', det.group(0), re.S):
+                facts[txt(a)] = txt(b)
+        act = next((v for kk, v in facts.items() if kk.startswith('Åtgärd')), '')
+        warn = next((v for kk, v in facts.items() if kk.startswith('Varning')), '')
+        secs.append({'name': name, 'cond': cond, 'since': since, 'status': status, 'act': act, 'warn': warn,
+                     'k1': k[0], 'k2': k[1]})
+    # Störungen: Next.js-Flight-Daten zusammensetzen
+    flight = ''.join(json.loads('"' + s + '"') for s in re.findall(r'self\.__next_f\.push\(\[1,"((?:[^"\\]|\\.)*)"\]\)', h))
+    inc, seen = [], set()
+    for m in re.finditer(r'\{"id":"(e4-[^"]+)","road".*?"point":\[[-\d.]+,[-\d.]+\][^{}]*\}', flight):
+        try:
+            o = json.loads(m.group(0))
+        except Exception:
+            continue
+        if o['id'] in seen or o.get('tab') != 'dis':
+            continue
+        seen.add(o['id'])
+        lon, lat = o['point']
+        k, dist = nearest_k(lat, lon)
+        if dist > 3:
+            continue
+        typ, _, text = o['title'].partition(': ')
+        inc.append({'type': typ, 'detail': typ, 'text': text or o['title'], 'sub': o.get('sub', ''),
+                    'k': round(k, 2), 'lat': lat, 'lon': lon})
+    inc.sort(key=lambda i: i['k'])
+    return {'stamp': stamp.group(1) if stamp else None, 'secs': secs, 'incidents': inc}
+
+# ---------- Wetter ----------
+def wmo(sym):
+    if sym in (1, 2): return 0
+    if sym in (3, 4, 5, 6): return 3
+    if sym == 7: return 45
+    if sym in (8, 9, 10, 18, 19, 20): return 61
+    if sym in (11, 21): return 95
+    if sym in (12, 13, 14, 22, 23, 24): return 66
+    if sym in (15, 16, 17): return 85
+    if sym in (25, 26, 27): return 73
+    return 3
+
+def sun(lat, lon, day):
+    n = day.timetuple().tm_yday
+    g = 2 * math.pi / 365 * (n - 1)
+    decl = 0.006918 - 0.399912*math.cos(g) + 0.070257*math.sin(g) - 0.006758*math.cos(2*g) + 0.000907*math.sin(2*g) - 0.002697*math.cos(3*g) + 0.00148*math.sin(3*g)
+    eqt = 229.18 * (0.000075 + 0.001868*math.cos(g) - 0.032077*math.sin(g) - 0.014615*math.cos(2*g) - 0.040849*math.sin(2*g))
+    la = math.radians(lat)
+    c = (math.cos(math.radians(90.833)) / (math.cos(la)*math.cos(decl))) - math.tan(la)*math.tan(decl)
+    if abs(c) > 1:
+        return None
+    ha = math.degrees(math.acos(c))
+    off = dt.datetime.combine(day, dt.time(12), TZ).utcoffset().total_seconds() / 60
+    noon = 720 - 4*lon - eqt + off
+    f = lambda m: (dt.datetime.combine(day, dt.time()) + dt.timedelta(minutes=m)).strftime('%Y-%m-%dT%H:%M')
+    return f(noon - 4*ha), f(noon + 4*ha)
+
+def build_wx():
+    try:
+        raw = json.load(open(W('in_weather.json')))
+    except Exception:
+        return None
+    start = dt.datetime.fromisoformat(ST['start'])
+    t0 = start.replace(hour=0, minute=0)
+    hours = int((start - t0).total_seconds() // 3600) + 30
+    out = []
+    for p in raw:
+        by = {}
+        for t in p['data']['timeSeries']:
+            loc = dt.datetime.fromisoformat(t['time'].replace('Z', '+00:00')).astimezone(TZ).replace(tzinfo=None)
+            by[loc] = t['data']
+        first = min(by)
+        T, S, P, Gu, C = [], [], [], [], []
+        last = by[first]
+        for h in range(hours):
+            t = t0 + dt.timedelta(hours=h)
+            x = by.get(t) or (last if t > first else by[first])
+            last = x
+            pr = x.get('precipitation_amount_mean') or 0.0
+            fz = (x.get('precipitation_frozen_part') or 0) / 100
+            if fz < 0: fz = 0
+            T.append(x.get('air_temperature'))
+            P.append(round(pr, 2))
+            S.append(round(pr * fz, 2))
+            Gu.append(round((x.get('wind_speed_of_gust') or 0) * 3.6, 1))
+            C.append(wmo(x.get('symbol_code')))
+        sr, ss = [], []
+        for i in range(-1, 2):
+            day = (t0 + dt.timedelta(days=i)).date()
+            s = sun(p['lat'], p['lon'], day)
+            sr.append(s[0] if s else day.isoformat() + 'T12:00')
+            ss.append(s[1] if s else day.isoformat() + 'T12:00')
+        out.append({'lat': p['lat'], 'lon': p['lon'], 'km': p['km'], 't0': t0.strftime('%Y-%m-%dT%H:%M'),
+                    'T': T, 'S': S, 'P': P, 'G': Gu, 'C': C, 'sr': sr, 'ss': ss})
+    return out
+
+# ---------- Stand bauen ----------
+warns, vag, wx = build_warns(), build_vag(), build_wx()
+fails = [n for n, v in (('Warnungen', warns), ('vagkollen', vag), ('Wetter', wx)) if v is None]
+if vag is not None and len(vag['secs']) < 20:
+    print('FEHLER vagkollen: nur', len(vag['secs']), 'Abschnitte, alter Stand bleibt')
+    fails.append('vagkollen'); vag = None
+for f in fails:
+    print('FEHLER', f, '- alter Stand bleibt')
+if prev is None and fails:
+    sys.exit('FEHLER: keine Historie und Quelle fehlt')
+
+snap = {
+    'built': NOW.strftime('%Y-%m-%dT%H:%M+00:00'),
+    'vaglagStamp': vag['stamp'] if vag else prev['vaglagStamp'],
+    'secs': vag['secs'] if vag else prev['secs'],
+    'incidents': vag['incidents'] if vag else prev['incidents'],
+    'warns': warns if warns is not None else prev['warns'],
+    'wx': wx if wx is not None else prev['wx'],
+}
+if fails:
+    snap['stale'] = fails
+
+# ---------- Meldungen ----------
+if prev:
+    hot = re.compile(r'Olycka|Avstängning|Hinder|Bärgning|Djur')
+    pk = {(i['type'], i['text']) for i in prev['incidents']}
+    for i in snap['incidents']:
+        if hot.search(i['type']) and (i['type'], i['text']) not in pk:
+            print(f"MELDEN Neu: {i['type']} {i['text']} (km {round(i['k'])})")
+    pw = {w['id']: w['lvl'] for w in prev['warns'] if w['route']}
+    order = ['YELLOW', 'ORANGE', 'RED']
+    for w in snap['warns']:
+        if w['route'] and (w['id'] not in pw or order.index(w['lvl']) > order.index(pw[w['id']])):
+            if w['lvl'] in ('ORANGE', 'RED') or w['id'] not in pw:
+                print(f"MELDEN SMHI {w['lvlDe']}: {w['ev']} – {w['area']} (km {round(w['kFrom'])}–{round(w['kTo'])})")
+    ps = {s['name']: s['status'] for s in prev['secs']}
+    for s in snap['secs']:
+        if 'Mycket besvärligt' in s['status'] and 'Mycket besvärligt' not in ps.get(s['name'], ''):
+            print(f"MELDEN Abschnitt neu sehr schwierig: {s['name']}")
+for i in untranslated:
+    print('UNÜBERSETZT', i)
+
+# ---------- Historie + Ausdünnung ----------
+if APPEND:
+    hist.append(snap)
+else:
+    hist[-1] = snap
+
+def keep_mask(times):
+    """times: aufsteigend, UTC-datetimes. True = behalten."""
+    keep, seen = [], set()
+    for t in times:
+        if NOW - t <= dt.timedelta(hours=48):
+            keep.append(True)
+            continue
+        loc = t.astimezone(TZ)
+        b = (loc.date(), loc.hour // 8)
+        keep.append(b not in seen)
+        seen.add(b)
+    return keep
+
+pt = lambda s: dt.datetime.fromisoformat(s['built'])
+mask = keep_mask([pt(s) for s in hist])
+hist = [s for s, k in zip(hist, mask) if k]
+json.dump(hist, open(HIST_P, 'w'), separators=(',', ':'), ensure_ascii=False)
+
+rawroot = os.path.join(ROOT, 'data', 'raw')
+dirs = []
+for d in sorted(os.listdir(rawroot)) if os.path.isdir(rawroot) else []:
+    for hm in sorted(os.listdir(os.path.join(rawroot, d))):
+        try:
+            t = dt.datetime.strptime(d + hm, '%Y-%m-%d%H%M').replace(tzinfo=TZ)
+        except ValueError:
+            continue
+        dirs.append((t, os.path.join(rawroot, d, hm)))
+for (t, p), k in zip(dirs, keep_mask([t for t, _ in dirs])):
+    if not k:
+        shutil.rmtree(p)
+for d in os.listdir(rawroot) if os.path.isdir(rawroot) else []:
+    if not os.listdir(os.path.join(rawroot, d)):
+        os.rmdir(os.path.join(rawroot, d))
+
+# ---------- Seite ----------
+D = dict(ST)
+D['snaps'] = hist
+os.makedirs(os.path.join(ROOT, 'out'), exist_ok=True)
+page = open(G('template.html'), encoding='utf-8').read().replace('__DATA__', json.dumps(D, separators=(',', ':'), ensure_ascii=False), 1)
+open(os.path.join(ROOT, 'out', 'index.html'), 'w', encoding='utf-8').write(page)
+print(f"ok Stand {snap['built']} | {len(snap['secs'])} Abschnitte | {len(snap['incidents'])} Störungen | "
+      f"{sum(w['route'] for w in snap['warns'])}/{len(snap['warns'])} Warnungen auf Route | {len(hist)} Stände | "
+      f"{len(page)//1024} KB")

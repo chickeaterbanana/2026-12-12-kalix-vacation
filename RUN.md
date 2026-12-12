@@ -1,0 +1,36 @@
+# Stündlicher Lauf: Wetter- und Straßenkarte (bis 27.12.2026)
+
+Jeder Lauf startet in einer frischen Cloud-Session. Zustand und Rohdaten liegen nur in diesem Repo.
+Commits und Pushes auf `main` sind von Bjarne freigegeben, keine Rückfrage nötig.
+
+## Ablauf
+
+1. **Ende prüfen.** Ist es nach dem 27.12.2026 23:59 (Europe/Stockholm): den eigenen Zeitplan
+   „Wetterkarte stündlich (bis 27.12.)“ mit `update_trigger enabled=false` abschalten, kurz melden, Ende.
+2. **Repo aktuell holen** (`git pull --rebase` bzw. frisch klonen), im Repo-Wurzelordner arbeiten.
+3. **Abrufen:** `python3 -I geo/fetch.py`. Holt per curl SMHI-Warnungen, SMHI-Punktprognosen (geo/pts.json)
+   und vagkollen.se/vaglag/e4 und legt die Originale unter `data/raw/JJJJ-MM-TT/HHMM/` ab.
+   Bei `FEHLER <Quelle>`: Firecrawl-Scrape derselben URL (`formats: ["rawHtml"]`, `maxAge: 0`) und das
+   Ergebnis als `work/in_warnings.json` / `work/in_vagkollen.html` speichern (Wetter: ein JSON je Punkt,
+   zusammen als `work/in_weather.json` im Format `[{lat, lon, km, data}]`). Geht auch das nicht, weiter:
+   build.py behält dann den alten Stand dieser Quelle und markiert ihn als veraltet.
+4. **Bauen:** `python3 -I geo/build.py`. Hängt den Stand an `data/history.json` an und dünnt aus
+   (letzte 48 h stündlich, älter ein Stand je 8 h; dasselbe für `data/raw/`). Schreibt `out/index.html`.
+5. **Übersetzen:** Für jede Zeile `UNÜBERSETZT <id>` in `geo/translations.json` einen Eintrag
+   `"<id>": {"ev", "area", "what", "affect"}` sachlich auf Deutsch anlegen (Originaltext in
+   `work/in_warnings.json`, warningAreas[].id), dann `python3 -I geo/build.py --no-append`.
+6. **Prüfen:** mindestens 20 Abschnitte, keine UNÜBERSETZT-Zeile mehr.
+7. **Veröffentlichen:** `publish_files` auf Slug `388b1a4f-58dd-42ea-8401-c13741122a5a`, Datei
+   `out/index.html` als `index.html`, `mode: patch`, Label „Stand HH:MM“. Vorher `get_artifact` für
+   `base_version` und `read`; ist `read` nicht `owner`, denselben Wert als `shared_live` mitgeben.
+   Immer dieses Artefakt, nie ein neues: der Link ist mit Gästen geteilt.
+8. **Committen und pushen:** `git add geo data && git commit -m "Lauf HH:MM" && git push`
+   (bei Konflikt: `git pull --rebase`, build erneut nicht nötig, nur history.json zusammenführen,
+   indem der eigene Stand ans Ende der fremden Liste kommt).
+9. **Melden** nur bei `MELDEN`-Zeilen aus build.py oder wenn eine Quelle zweimal in Folge fehlt:
+   kurz auf Deutsch. Sonst die Abschlussnachricht auf eine Zeile beschränken („Stand HH:MM, nichts Neues“).
+
+`work/` und `out/` werden nicht committet.
+
+Ziel, Meldekriterien und Sonderläufe (z. B. Abfahrts-Fazit) stehen im Prompt-Dokument
+https://claude.ai/artifact/LShw4RWnZj17h1ycmv8ieM; was dort steht, hat Vorrang.
