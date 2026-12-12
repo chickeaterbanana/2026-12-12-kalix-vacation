@@ -8,7 +8,7 @@
    "title": "Hinfahrt Stockholm → Kalix",
    "from": "Stockholm",
    "to": "Kalix",
-   "depart": "2026-12-13T05:00",
+   "depart": "2026-12-13T05:30",
    "until": "2026-12-13T23:59",
    "charge": [
     "Sundsvall",
@@ -35,7 +35,7 @@
    "title": "Rückfahrt Kalix → Stockholm",
    "from": "Kalix",
    "to": "Stockholm",
-   "depart": "2026-12-24T05:00",
+   "depart": "2026-12-24T05:30",
    "until": "2026-12-25T23:59",
    "charge": [
     "Sundsvall",
