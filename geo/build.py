@@ -148,8 +148,12 @@ def build_vag():
     plain = re.sub(r'\s+', ' ', txt(h))
     stamp = re.search(r'\(kl (\d\d:\d\d)\)', plain)
     secs, seen = [], set()
-    for m in re.finditer(r'<span class="vx-txt"><b>(.*?)</b><span>(.*?) · sedan (\d\d:\d\d)</span><span class="vx-status"[^>]*>(.*?)</span>', h):
+    for m in re.finditer(r'<span class="vx-txt"><b>(.*?)</b><span>(.*?) · sedan ((?:\d{1,2} [a-zåäö]+ kl )?\d\d:\d\d)</span><span class="vx-status"[^>]*>(.*?)</span>', h):
         name, cond, since, status = txt(m.group(1)), txt(m.group(2)), m.group(3), txt(m.group(4))
+        dm = re.match(r'(\d{1,2}) ([a-zåäö]+) kl (\d\d:\d\d)', since)  # ab Mitternacht mit Datum: '12 dec kl 21:09'
+        if dm:
+            mon = {'jan': 1, 'feb': 2, 'mar': 3, 'apr': 4, 'maj': 5, 'jun': 6, 'jul': 7, 'aug': 8, 'sep': 9, 'okt': 10, 'nov': 11, 'dec': 12}.get(dm.group(2)[:3])
+            since = f'{int(dm.group(1))}.{mon}. {dm.group(3)}' if mon else dm.group(3)
         if not KEEP.search(name) or DROP.search(name) or name in seen:
             continue
         k = sec_k(name)
