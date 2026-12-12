@@ -50,19 +50,12 @@
    "id": "rueck2",
    "route": "south",
    "dir": 1,
-   "title": "Rückfahrt Stockholm → Hasloh",
+   "title": "Rückfahrt Stockholm → Hasloh (Øresund, Storebælt)",
    "from": "Stockholm",
    "to": "Hasloh",
    "depart": "2026-12-26T09:00",
    "until": "2026-12-27T23:59",
    "charge": 3,
-   "pause": [
-    {
-     "n": "Fähre Rødby–Puttgarden",
-     "at": "Rødby",
-     "min": 60
-    }
-   ],
    "speed": 95
   }
  ],

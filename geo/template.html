@@ -297,6 +297,7 @@ setSnap(SN);
    $('stayRows').innerHTML=rows||'<tr><td colspan="5">Keine Prognose verfügbar.</td></tr>';}}
  const lastB=D.snaps[D.snaps.length-1],ageH=(Date.now()-Date.parse(lastB.built))/36e5,B=$('banner'),stale=lastB.stale||[];
  const msg=[];if(ageH>1.5)msg.push(`Letzter erfolgreicher Lauf vor ${ageH.toFixed(1).replace('.',',')} h – die Daten können veraltet sein.`);
+ if((lastB.alerts||[]).length)msg.push('Neu seit dem vorherigen Lauf: '+lastB.alerts.join(' · ')+'.');
  if(stale.length)msg.push(`Beim letzten Lauf fehlten: ${stale.join(', ')} (älterer Stand wird gezeigt).`);
  if(msg.length){B.hidden=false;B.textContent=msg.join(' ')}}
 }

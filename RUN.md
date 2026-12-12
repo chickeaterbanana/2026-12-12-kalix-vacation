@@ -36,7 +36,7 @@ Ziel, Meldekriterien und Sonderläufe (z. B. Abfahrts-Fazit) stehen im Prompt-Do
 https://claude.ai/artifact/LShw4RWnZj17h1ycmv8ieM; was dort steht, hat Vorrang.
 
 ## Reiseabschnitte (seit 12.12. abends)
-- `geo/config.json` → `legs`: hin (13.12. 05:30 Stockholm→Kalix), kalix (Aufenthalt bis 23.12., Vorschau auf rueck1 ab 72 h vorher), rueck1 (24.12. 05:30 Kalix→Stockholm), rueck2 (26.12. 09:00 Stockholm→Hasloh über Öresund und Fähre Rødby–Puttgarden). `geo/legs.py` wählt den aktiven Abschnitt nach Uhrzeit; fetch.py und build.py nutzen dessen Route.
+- `geo/config.json` → `legs`: hin (13.12. 05:30 Stockholm→Kalix), kalix (Aufenthalt bis 23.12., Vorschau auf rueck1 ab 72 h vorher), rueck1 (24.12. 05:30 Kalix→Stockholm), rueck2 (26.12. 09:00 Stockholm→Hasloh über Øresund- und Storebælt-Brücke, Jütland, A7; Ankunft spätestens 22:00). `geo/legs.py` wählt den aktiven Abschnitt nach Uhrzeit; fetch.py und build.py nutzen dessen Route.
 - Route `north`: static/pts/sections.json (OSRM). Route `south`: *_south.json, **Näherung aus Wegpunkten** (OSRM war nicht erreichbar), km auf die gemessenen 1.054 km skaliert. SMHI-Punkte in DK/DE dürfen fehlen (fetch.py überspringt sie).
-- Ladestopps (`charge`, 3 je Etappe à `chargeMin` 25 min, IONITY), Fähre (`pause`), Ø-Tempo-Vorgabe (`speed`) fließen in die Durchfahrtszeiten.
+- Ladestopps (`charge`, 3 je Etappe à `chargeMin` 25 min, IONITY), optionale feste Pausen (`pause`, z. B. Fähre), Ø-Tempo-Vorgabe (`speed`) fließen in die Durchfahrtszeiten.
 - Testen ohne Netz: Rohdaten nach work/in_* kopieren und `KALIX_NOW=2026-12-21T10:00 python3 -I geo/build.py --no-append` in einer **Kopie** des Repos (build.py dünnt data/raw aus).

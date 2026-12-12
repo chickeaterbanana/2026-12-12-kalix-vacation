@@ -271,6 +271,10 @@ if prev is None and fails:
         sys.exit('FEHLER: keine Historie für diese Route und kein Wetter')
     prev = {'vaglagStamp': None, 'secs': [], 'incidents': [], 'warns': [], 'wx': wx}
 
+def melde(t):
+    print('MELDEN', t)
+    snap.setdefault('alerts', []).append(t)
+
 snap = {
     'built': NOW.strftime('%Y-%m-%dT%H:%M+00:00'),
     'route': ROUTE, 'leg': LEG['id'], 'start': ST['start'],
@@ -289,23 +293,23 @@ if prev:
     pk = {(i['type'], i['text']) for i in prev['incidents']}
     for i in snap['incidents']:
         if hot.search(i['type']) and (i['type'], i['text']) not in pk:
-            print(f"MELDEN Neu: {i['type']} {i['text']} (km {round(i['k'])})")
+            melde(f"Neu: {i['type']} {i['text']} (km {round(i['k'])})")
     pw = {w['id']: w['lvl'] for w in prev['warns'] if w['route']}
     order = ['YELLOW', 'ORANGE', 'RED']
     for w in snap['warns']:
         if w['route'] and (w['id'] not in pw or order.index(w['lvl']) > order.index(pw[w['id']])):
             if w['lvl'] in ('ORANGE', 'RED') or w['id'] not in pw:
-                print(f"MELDEN SMHI {w['lvlDe']}: {w['ev']} – {w['area']} (km {round(w['kFrom'])}–{round(w['kTo'])})")
+                melde(f"SMHI {w['lvlDe']}: {w['ev']} – {w['area']} (km {round(w['kFrom'])}–{round(w['kTo'])})")
     ps = {s['name']: s['status'] for s in prev['secs']}
     for s in snap['secs']:
         if 'Mycket besvärligt' in s['status'] and 'Mycket besvärligt' not in ps.get(s['name'], ''):
-            print(f"MELDEN Abschnitt neu sehr schwierig: {s['name']}")
+            melde(f"Abschnitt neu sehr schwierig: {s['name']}")
 for i in untranslated:
     print('UNÜBERSETZT', i)
 for f in fails:
     last = [s for s in same[-2:]]
     if len(last) == 2 and all(f in s.get('stale', []) for s in last):
-        print(f'MELDEN Quelle {f} fehlt seit mindestens 3 Läufen in Folge – Karte zeigt älteren Stand')
+        melde(f'Quelle {f} fehlt seit mindestens 3 Läufen in Folge – Karte zeigt älteren Stand')
 
 # ---------- Historie + Ausdünnung ----------
 if APPEND or not hist:
