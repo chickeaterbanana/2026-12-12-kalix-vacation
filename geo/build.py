@@ -113,7 +113,8 @@ def build_warns():
             }
             if not t:
                 untranslated.append(a['id'])
-            if geom:
+            sea = '(See)' in w['ev'] or 'hav' in ev['event'].get('sv', '').lower()  # Seewarnungen nie 'auf der Route'
+            if geom and not sea:
                 ks = [LK[i] for i in range(0, len(LINE), 3) if in_geom(LINE[i][0], LINE[i][1], geom)]
                 if ks:
                     w.update(route=True, kFrom=round(min(ks), 2), kTo=round(max(ks), 2))
@@ -125,7 +126,7 @@ def build_warns():
 KEEP_N = re.compile(r'Stockholm|Arlanda|Knivsta|Uppsala|Björklinge|Hyttön|Gävle|Axmartavlan|Söderhamn|Enånger|Hudiksvall|Gnarp|Sundsvall|Härnösand|Gallsäter|Docksta|Örnsköldsvik|Husum|Umeå|Lövånger|Skellefteå|Jävre|Piteå|Rosvik|Luleå|Töre|Kalix')
 DROP_N = re.compile(r'Haparanda|Södertälje|Johanneshov|Hjulsta|flygplats')
 KEEP_S = re.compile(r'Södertälje|Nyköping|Norrköping|Linköping|Mjölby|Gränna|Jönköping|Värnamo|Ljungby|Markaryd|Örkelljunga|Helsingborg|Strängnäs|Järna|Ödeshög|Skillingaryd|Hyltebruk|Åstorp|Stockholm')
-DROP_S = re.compile(r'Haparanda|Umeå|Sundsvall|Gävle|Uppsala|Arlanda|Kalix|Luleå|flygplats|Hjulsta')
+DROP_S = re.compile(r'^E4\.\d|Haparanda|Umeå|Sundsvall|Gävle|Uppsala|Arlanda|Kalix|Luleå|flygplats|Hjulsta')
 KEEP, DROP = (KEEP_S, DROP_S) if ROUTE == 'south' else (KEEP_N, DROP_N)
 SECK = json.load(open(LEGS.route_file(ROUTE, 'sections')))
 PLACEK = {p['n']: p['k'] for p in ST['places']}
@@ -179,7 +180,7 @@ def build_vag():
         seen.add(o['id'])
         lon, lat = o['point']
         k, dist = nearest_k(lat, lon)
-        if dist > 3:
+        if dist > (3 if ROUTE == 'north' else 8):  # Südroute ist eine Näherung
             continue
         typ, _, text = o['title'].partition(': ')
         inc.append({'type': typ, 'detail': typ, 'text': text or o['title'], 'sub': o.get('sub', ''),
@@ -360,6 +361,7 @@ if isinstance(_ch, int):
     D['charge'] = [{'n': None, 'k': round(d if _dir > 0 else _rk - d, 1)} for d in _d]
 else:
     D['charge'] = [{'n': n, 'k': PLACEK[n]} for n in _ch if n in PLACEK]
+D['pause'] = [{'n': x['n'], 'k': PLACEK[x['at']], 'min': x['min']} for x in LEG.get('pause', []) if x['at'] in PLACEK]
 page_snaps = [dict(s) for s in hist if s.get('route', 'north') == ROUTE]
 # Seite schlank halten: Wetter nur für Stände der letzten 24 h mitgeben (Repo behält alles)
 for s in page_snaps[:-1]:

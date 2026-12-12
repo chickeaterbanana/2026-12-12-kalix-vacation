@@ -100,7 +100,7 @@ input[type=range]{accent-color:var(--sky);width:180px;height:44px}
   </div>
   <div class="ctl">
     <label for="st">Start<input id="st" type="range" min="180" max="660" step="15"><output id="stO"></output></label>
-    <label for="sp">Ø-Tempo<input id="sp" type="range" min="45" max="90" step="5" value="80"><output id="spO"></output></label>
+    <label for="sp">Ø-Tempo<input id="sp" type="range" min="45" max="130" step="5" value="80"><output id="spO"></output></label>
     <div class="lay">
       <label><input type="checkbox" id="lV" checked> Straßenzustand</label>
       <label><input type="checkbox" id="lW" checked> Warnungen</label>
@@ -174,10 +174,12 @@ const startDay=parseN(D.start.slice(0,10)+'T00:00');
 const st=$('st'),sp=$('sp');
 {const s0=parseN(D.start)-startDay;st.min=Math.max(0,s0-240);st.max=s0+360;st.value=s0;}
 const LEG=D.leg||{dir:1,from:'Stockholm',to:'Kalix',title:'E4 Stockholm → Kalix'};
+if(LEG.speed)sp.value=LEG.speed;
 const DIR=LEG.dir||1,CH=(D.charge||[]),CHM=D.chargeMin||0;
 const dist=k=>DIR>0?k:D.routeKm-k;
 const chBefore=k=>CH.filter(c=>dist(c.k)<dist(k)-0.5).length;
-const eta=km=>startDay+ +st.value+dist(km)/ +sp.value*60+chBefore(km)*CHM;
+const PZ=(D.pause||[]);const pzBefore=k=>PZ.filter(z=>dist(z.k)<dist(k)-0.5).reduce((a,z)=>a+z.min,0);
+const eta=km=>startDay+ +st.value+dist(km)/ +sp.value*60+chBefore(km)*CHM+pzBefore(km);
 const endK=DIR>0?D.routeKm:0;
 const kmTo=k=>k;
 const wxAt=(w,min)=>{const i=Math.round((min-parseN(w.t0))/60);const j=Math.max(0,Math.min(w.T.length-1,i));return{T:w.T[j],S:w.S[j],P:w.P[j],G:w.G[j],C:w.C[j],clamped:i!==j}};
@@ -202,6 +204,7 @@ const LC={RED:'#ff5c8a',ORANGE:'#ff9f45',YELLOW:'#ffd166'};
 const at=k=>route[idx(k)];
 for(const p of D.places){const m=L.circleMarker(at(p.k),{radius:p.big?3.5:2,color:'#fff',weight:1,fillColor:'#fff',fillOpacity:1,interactive:false}).addTo(gP);if(p.big)m.bindTooltip(esc(p.n),{permanent:true,direction:'left',className:'lbl',offset:[-6,0]})}
 for(const c of CH)L.marker(at(c.k),{zIndexOffset:500,icon:L.divIcon({className:'',html:'<div class="plug">⚡</div>',iconSize:[20,20],iconAnchor:[10,10]})}).bindPopup(()=>`<b>Ladestopp ${esc(c.n||'')}</b><br>${c.n?'IONITY':'IONITY in der Nähe laut App'} · km ${Math.round(dist(c.k))} ab ${esc(LEG.from)}<br>Ankunft ca. ${fmt(eta(c.k))}, weiter ca. ${fmt(eta(c.k)+CHM)}`).addTo(gP);
+for(const z of PZ)L.marker(at(z.k),{zIndexOffset:500,icon:L.divIcon({className:'',html:'<div class="plug" style="background:#8fd3ff">⛴</div>',iconSize:[20,20],iconAnchor:[10,10]})}).bindPopup(()=>`<b>${esc(z.n)}</b><br>${z.min} min eingeplant (Überfahrt und Wartezeit)<br>ca. ${fmt(eta(z.k))} Uhr`).addTo(gP);
 const gI=L.layerGroup().addTo(map);
 let secs=[],secLines=[],wxM=[];
 const isHot=i=>/Olycka|Avstängning|Hinder|Bärgning/.test(i.type+' '+(i.detail||''));
@@ -262,7 +265,7 @@ $('warns').innerHTML=
  `<h3>Trafikverket – Hinweise je Abschnitt (${hint.length})</h3>`+(hint.length?hint.map(s=>`<div class="w ${s.sv>=3?'RED':s.sv==2?'ORANGE':''}"><b>${esc(s.name)}: ${esc(de(s.warn||s.status))}</b><p>${esc(de(s.status))} – ${esc(de(s.cond))} (seit ${esc(s.since)})${s.act?' · '+esc(de(s.act)):''}</p><p>Quelle: ${src(TVURL,'Trafikverket via Vägkollen')}</p></div>`).join(''):'<p class="mute">Keine.</p>')+
  `<h3>SMHI – weitere aktive Warnungen in Schweden (${OW.length})</h3>`+(OW.length?OW.map(wCard).join(''):'<p class="mute">Keine.</p>');
 const built=new Date(sn.built).toLocaleString('de-DE',{timeZone:'Europe/Stockholm',weekday:'short',day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'});
-$('foot').innerHTML=`Stand: ${esc(built)} Uhr (schwedische Zeit). Straßenzustand: Trafikverket über <a href="https://vagkollen.se/vaglag/e4">vagkollen.se</a>${sn.vaglagStamp?' (Meldestand '+esc(sn.vaglagStamp)+')':''}. Warnungen: <a href="https://www.smhi.se/vader/prognoser-och-varningar/varningar-och-meddelanden">SMHI</a>. Wetter: <a href="https://www.smhi.se/vader">SMHI</a>-Punktprognose, stündlich an ${wxOf(sn).length} Punkten${sn.wx?'':' (für ältere Stände wird die neueste Prognose gezeigt)'} (Neuschnee ≈ 1 cm je mm Niederschlag). Route: OSRM, ${D.routeKm} km. Durchfahrtszeiten sind rechnerisch (konstantes Ø-Tempo, ${CH.length} Ladestopps à ${CHM} min an IONITY, sonst ohne Pausen). „Keine Meldung“ heißt nicht frei. Vor Abfahrt <a href="https://www.trafikverket.se/trafikinformation/vag/">Trafikverket</a> prüfen. Gespeicherte Stände: ${D.snaps.length}.`;
+$('foot').innerHTML=`Stand: ${esc(built)} Uhr (schwedische Zeit). Straßenzustand: Trafikverket über <a href="https://vagkollen.se/vaglag/e4">vagkollen.se</a>${sn.vaglagStamp?' (Meldestand '+esc(sn.vaglagStamp)+')':''}. Warnungen: <a href="https://www.smhi.se/vader/prognoser-och-varningar/varningar-och-meddelanden">SMHI</a>. Wetter: <a href="https://www.smhi.se/vader">SMHI</a>-Punktprognose, stündlich an ${wxOf(sn).length} Punkten${sn.wx?'':' (für ältere Stände wird die neueste Prognose gezeigt)'} (Neuschnee ≈ 1 cm je mm Niederschlag). Route: ${D._note?"Näherung":"OSRM"}, ${D.routeKm} km. Durchfahrtszeiten sind rechnerisch (konstantes Ø-Tempo, ${CH.length} Ladestopps à ${CHM} min an IONITY${PZ.length?', '+PZ.map(z=>z.n+' '+z.min+' min').join(', '):''}, sonst ohne Pausen).${D._note?' Hinweis: '+esc(D._note)+'.':''} „Keine Meldung“ heißt nicht frei. Vor Abfahrt <a href="https://www.trafikverket.se/trafikinformation/vag/">Trafikverket</a> prüfen. Gespeicherte Stände: ${D.snaps.length}.`;
 }
 
 const lbl=sn=>new Date(sn.built).toLocaleString('de-DE',{timeZone:'Europe/Stockholm',weekday:'short',hour:'2-digit',minute:'2-digit'})+' Uhr';
