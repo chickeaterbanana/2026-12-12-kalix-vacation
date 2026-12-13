@@ -46,5 +46,11 @@
   "area": "Bottenwiek",
   "what": "Im westlichen Teil Risiko mäßiger Vereisung von Schiffen.",
   "affect": "Gefrierende Gischt kann die Stabilität von Schiffen beeinträchtigen; rutschige Decks, Geländer und Leitern; vereiste Sicherheitsausrüstung."
+ },
+ "10903": {
+  "ev": "Wind im Hochfjell",
+  "area": "Lappländisches Fjell (Västerbotten, Norrbotten)",
+  "what": "Ein Tief über dem Nordmeer bringt ab Montagabend (14.12.) zunehmenden Südostwind, sehr stark mit 18–24 m/s, örtlich Sturm um 25 m/s, dazu Schneeschauer.",
+  "affect": "Fjelltouren absagen, wenn man nicht fjellerfahren ist. Fortbewegung und Zeltaufbau schwierig; bei Schneetreiben schlechte Sicht und Orientierung; Erfrierungsgefahr."
  }
 }
