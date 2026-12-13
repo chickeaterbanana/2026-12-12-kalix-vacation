@@ -44,13 +44,26 @@
    "from": "Kalix",
    "to": "Stockholm",
    "depart": "2026-12-24T05:30",
-   "until": "2026-12-25T23:59",
+   "until": "2026-12-24T23:59",
    "charge": [
     "Sundsvall",
     "Umeå",
     "Skellefteå"
    ],
    "speed": 80
+  },
+  {
+   "id": "sthlm",
+   "route": "south",
+   "dir": 1,
+   "mode": "stay",
+   "title": "Aufenthalt in Stockholm (Nacka)",
+   "place": "Stockholm",
+   "from": "Stockholm",
+   "to": "Hasloh",
+   "next": "rueck2",
+   "until": "2026-12-26T08:59",
+   "speed": 95
   },
   {
    "id": "rueck2",
@@ -60,9 +73,22 @@
    "from": "Stockholm",
    "to": "Hasloh",
    "depart": "2026-12-26T09:00",
-   "until": "2026-12-27T23:59",
+   "until": "2026-12-27T03:59",
    "charge": 3,
    "speed": 95
+  },
+  {
+   "id": "hasloh",
+   "route": "south",
+   "dir": -1,
+   "mode": "stay",
+   "title": "Angekommen in Hasloh",
+   "place": "Hasloh",
+   "from": "Hasloh",
+   "to": "Stockholm",
+   "until": "2026-12-27T23:59",
+   "speed": 95,
+   "note": "Reise fast geschafft: Sixt-Rückgabe Hamburg Flughafen 27.12. um 13:30. Für Deutschland liefert SMHI keine Prognose."
   }
  ],
  "previewH": 72,

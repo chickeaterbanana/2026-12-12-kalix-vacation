@@ -42,9 +42,9 @@ Commits und Pushes auf `main` sind von Bjarne freigegeben, keine Rückfrage nöt
    Immer dieses Artefakt, nie ein neues: der Link ist mit Gästen geteilt.
    Wird der Aufruf wegen „outside guests … send the same call again“ abgelehnt: genau denselben Aufruf
    genau einmal wiederholen.
-8. **Committen und pushen:** `git add geo data && git commit -m "Lauf HH:MM" && git push`
-   (bei Konflikt: `git pull --rebase`, build erneut nicht nötig, nur history.json zusammenführen,
-   indem der eigene Stand ans Ende der fremden Liste kommt).
+8. **Committen und pushen:** `python3 -I geo/push.py "Lauf HH:MM"`. Das Skript committet, pusht auf `main` und
+   löst einen Push-Konflikt selbst (history.json und translations.json werden vereinigt, fremde Code-Änderungen
+   unter geo/ bleiben erhalten, bis zu 4 Versuche). Meldet es `FEHLER`, in der Abschlussnachricht nennen.
 9. **Nicht benachrichtigen.** Bjarne will von den Läufen keine Benachrichtigung (keine Push-Nachricht,
    keine Nachricht an andere Threads oder den Projekt-Chat), auch nicht bei Quellenausfall (build.py meldet
    „fehlt seit mindestens 3 Läufen“, die Karte zeigt das selbst). MELDEN-Zeilen nur in der kurzen
@@ -56,8 +56,18 @@ Commits und Pushes auf `main` sind von Bjarne freigegeben, keine Rückfrage nöt
 Ziel, Meldekriterien und Sonderläufe (z. B. Abfahrts-Fazit) stehen im Prompt-Dokument
 https://claude.ai/artifact/LShw4RWnZj17h1ycmv8ieM; was dort steht, hat Vorrang.
 
+## Robustheit (seit 13.12.)
+- fetch.py: 3 Versuche je Abruf mit wachsender Pause; prüft, dass Warnungen eine Liste und Prognosen eine Zeitreihe sind.
+- build.py: Fällt das Auswerten einer Quelle mit einer Ausnahme aus, gilt sie als fehlend (alter Stand, `stale`), der Lauf geht weiter.
+  Fehlende SMHI-Punkte werden aus dem vorherigen Stand übernommen (`old`).
+- SMHI snow1g: ab ca. 2,5 Tagen 3-h- und 6-h-Schritte; der Niederschlag ist die Summe über den Schritt und wird auf die Stunden verteilt.
+- **Echte Position:** Meldet Bjarne, wo er ist (Ort, Plus Code, Koordinaten), im aktiven Abschnitt `fix` setzen:
+  `{"t": "JJJJ-MM-TTTHH:MM", "k": Routen-km (oder "at": Ortsname), "note": "..."}`. Gilt 18 h; build.py gibt dann
+  `POSITION gemeldet …` mit Ankunft aus. Routen-km = nächster Punkt von `line` in static*.json (`lk`).
+- **Code-Änderungen an geo/** nur nach `python3 -I geo/selftest.py` (baut in einer Kopie für 8 Zeitpunkte 13.–27.12.).
+
 ## Reiseabschnitte (seit 12.12. abends)
-- `geo/config.json` → `legs`: hin (13.12. 06:30 Stockholm→Kalix), kalix (Aufenthalt bis 23.12., Vorschau auf rueck1 ab 72 h vorher), rueck1 (24.12. 05:30 Kalix→Stockholm), rueck2 (26.12. 09:00 Stockholm→Hasloh über Øresund- und Storebælt-Brücke, Jütland, A7; Ankunft spätestens 22:00). `geo/legs.py` wählt den aktiven Abschnitt nach Uhrzeit; fetch.py und build.py nutzen dessen Route.
+- `geo/config.json` → `legs`: hin (13.12. 06:30 Stockholm→Kalix), kalix (Aufenthalt bis 23.12., Vorschau auf rueck1 ab 72 h vorher), rueck1 (24.12. 05:30 Kalix→Stockholm, bis 24.12. 23:59), sthlm (Aufenthalt Nacka, Vorschau auf rueck2), rueck2 (26.12. 09:00 Stockholm→Hasloh über Øresund- und Storebælt-Brücke, Jütland, A7; Ankunft spätestens 22:00; bis 27.12. 03:59), hasloh (angekommen, Hinweis Sixt-Rückgabe 13:30; keine SMHI-Prognose in DE). `geo/legs.py` wählt den aktiven Abschnitt nach Uhrzeit; fetch.py und build.py nutzen dessen Route.
 - Route `north`: static/pts/sections.json (OSRM). Route `south`: *_south.json, **Näherung aus Wegpunkten** (OSRM war nicht erreichbar), km auf die gemessenen 1.054 km skaliert. SMHI-Punkte in DK/DE dürfen fehlen (fetch.py überspringt sie).
 - Ladestopps (`charge`, 3 je Etappe à `chargeMin` 25 min, IONITY), optionale feste Pausen (`pause`, z. B. Fähre), Ø-Tempo-Vorgabe (`speed`) fließen in die Durchfahrtszeiten.
 - Testen ohne Netz: Rohdaten nach work/in_* kopieren und `KALIX_NOW=2026-12-21T10:00 python3 -I geo/build.py --no-append` in einer **Kopie** des Repos (build.py dünnt data/raw aus).

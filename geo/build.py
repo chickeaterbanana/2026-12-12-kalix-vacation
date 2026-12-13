@@ -219,7 +219,13 @@ def sun(lat, lon, day):
     f = lambda m: (dt.datetime.combine(day, dt.time()) + dt.timedelta(minutes=m)).strftime('%Y-%m-%dT%H:%M')
     return f(noon - 4*ha), f(noon + 4*ha)
 
+def _num(v):
+    return None if v is None or v == 9999 or v == -9 else v
+
 def build_wx():
+    """Stündliches Raster aus SMHI snow1g. Ab ~2,5 Tagen liefert SMHI 3-h- und 6-h-Schritte; Niederschlag ist dann
+    die Summe über den Schritt davor (geprüft 13.12. gegen spätere Stundenwerte: Verhältnis ≈ 1). Deshalb wird
+    der Wert auf die Stunden (a, b] verteilt; Temperatur und Böen werden linear interpoliert."""
     try:
         raw = json.load(open(W('in_weather.json')))
     except Exception:
@@ -232,37 +238,78 @@ def build_wx():
     hours = int((end - t0).total_seconds() // 3600) + 1
     out = []
     for p in raw:
-        by = {}
-        for t in p['data']['timeSeries']:
-            loc = dt.datetime.fromisoformat(t['time'].replace('Z', '+00:00')).astimezone(TZ).replace(tzinfo=None)
-            by[loc] = t['data']
-        first = min(by)
+        try:
+            by = {}
+            for t in p['data']['timeSeries']:
+                loc = dt.datetime.fromisoformat(t['time'].replace('Z', '+00:00')).astimezone(TZ).replace(tzinfo=None)
+                by[loc] = t['data']
+            ks = sorted(by)
+            if len(ks) < 2:
+                raise ValueError('zu wenige Zeitschritte')
+        except Exception as e:
+            print('HINWEIS SMHI-Punkt km', p.get('km'), 'unbrauchbar:', e)
+            continue
         T, S, P, Gu, C = [], [], [], [], []
-        last = by[first]
+        j = 0
         for h in range(hours):
             t = t0 + dt.timedelta(hours=h)
-            x = by.get(t) or (last if t > first else by[first])
-            last = x
-            pr = x.get('precipitation_amount_mean') or 0.0
-            fz = (x.get('precipitation_frozen_part') or 0) / 100
-            if fz < 0: fz = 0
-            T.append(x.get('air_temperature'))
+            while j < len(ks) - 1 and ks[j] < t:
+                j += 1
+            b = ks[j]  # erster Zeitschritt >= t (oder letzter)
+            a = ks[j - 1] if j > 0 else None
+            xb = by[b]
+            if t > ks[-1] or t < ks[0] or a is None or t == b:  # außerhalb oder genau auf einem Schritt
+                xa, f = xb, 0.0
+            else:
+                xa = by[a]
+                f = (b - t).total_seconds() / (b - a).total_seconds()  # Gewicht von a
+            def lin(key):
+                va, vb = _num(xa.get(key)), _num(xb.get(key))
+                if va is None or vb is None:
+                    return vb if vb is not None else va
+                return va * f + vb * (1 - f)
+            step = (b - a).total_seconds() / 3600 if a is not None and ks[0] < t <= ks[-1] else 1.0
+            step = max(step, 1.0)
+            inside = ks[0] <= t <= ks[-1]
+            pr = (_num(xb.get('precipitation_amount_mean')) or 0.0) / step if inside else 0.0
+            fz = (_num(xb.get('precipitation_frozen_part')) or 0) / 100
+            fz = min(max(fz, 0), 1)
+            tt = lin('air_temperature')
+            T.append(round(tt, 1) if tt is not None else (T[-1] if T else 0.0))
             P.append(round(pr, 2))
             S.append(round(pr * fz, 2))
-            Gu.append(round((x.get('wind_speed_of_gust') or 0) * 3.6, 1))
-            C.append(wmo(x.get('symbol_code')))
+            Gu.append(round((lin('wind_speed_of_gust') or 0) * 3.6, 1))
+            C.append(wmo(_num(xb.get('symbol_code'))))
         sr, ss = [], []
-        for i in range(-1, 2):
+        for i in range(-1, hours // 24 + 2):  # Sonnenzeiten für den ganzen Prognosezeitraum (auch Vorschau)
             day = (t0 + dt.timedelta(days=i)).date()
             s = sun(p['lat'], p['lon'], day)
             sr.append(s[0] if s else day.isoformat() + 'T12:00')
             ss.append(s[1] if s else day.isoformat() + 'T12:00')
         out.append({'lat': p['lat'], 'lon': p['lon'], 'km': p['km'], 't0': t0.strftime('%Y-%m-%dT%H:%M'),
                     'T': T, 'S': S, 'P': P, 'G': Gu, 'C': C, 'sr': sr, 'ss': ss})
+    if not out:
+        return None
+    # Fehlende Punkte (Abruffehler) aus dem vorherigen Stand übernehmen, damit keine Lücken entstehen
+    want = {round(x[2], 2) for x in json.load(open(LEGS.route_file(ROUTE, 'pts')))}
+    have = {round(w['km'], 2) for w in out}
+    if prev and prev.get('wx'):
+        for w in prev['wx']:
+            if round(w['km'], 2) in want - have:
+                out.append(dict(w, old=True))
+                print('HINWEIS SMHI km', w['km'], 'aus vorherigem Stand übernommen')
+    out.sort(key=lambda w: w['km'])
     return out
 
 # ---------- Stand bauen ----------
-warns, vag, wx = build_warns(), build_vag(), build_wx()
+def _safe(fn, name):
+    try:
+        return fn()
+    except Exception as e:  # Parserfehler einer Quelle darf den Lauf nicht abbrechen
+        print(f'FEHLER {name}: Auswertung fehlgeschlagen ({type(e).__name__}: {e})')
+        return None
+
+warns, vag, wx = _safe(build_warns, 'Warnungen'), _safe(build_vag, 'vagkollen'), _safe(build_wx, 'Wetter')
 fails = [n for n, v in (('Warnungen', warns), ('vagkollen', vag), ('Wetter', wx)) if v is None]
 MINSEC = 20 if ROUTE == 'north' else 5
 if vag is not None and len(vag['secs']) < MINSEC:

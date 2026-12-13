@@ -33,14 +33,14 @@ ROUTE = LEG['route']
 print('Abschnitt:', LEG['id'], '| Route:', ROUTE)
 
 
-def curl(url, tries=2):
+def curl(url, tries=3):
     last = b''
     for i in range(tries):
         r = subprocess.run(['curl', '-sS', '-m', '40', '-A', 'Mozilla/5.0', url], capture_output=True)
         if r.returncode == 0 and r.stdout:
             return r.stdout
         last = r.stderr
-        time.sleep(4)
+        time.sleep(4 * (i + 1))
     raise RuntimeError(last.decode('utf-8', 'replace')[:200])
 
 
@@ -48,7 +48,8 @@ ok = {}
 # SMHI-Warnungen
 try:
     b = curl(WARN_URL)
-    json.loads(b)
+    if not isinstance(json.loads(b), list):
+        raise RuntimeError('unerwartetes JSON (keine Liste)')
     open(os.path.join(RAW, 'warnings.json'), 'wb').write(b)
     open(os.path.join(WORK, 'in_warnings.json'), 'wb').write(b)
     ok['warnings'] = True
@@ -74,6 +75,8 @@ try:
     for lat, lon, km in pts:
         try:
             d = json.loads(curl(WX_URL.format(lat=lat, lon=lon)))
+            if len(d.get('timeSeries') or []) < 2:
+                raise RuntimeError('leere Zeitreihe')
         except Exception as e:  # z. B. Punkt außerhalb des SMHI-Gebiets (DK/DE)
             miss.append(km); continue
         out.append({'lat': lat, 'lon': lon, 'km': km, 'data': d})

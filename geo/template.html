@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>E4-Reisekarte Stockholm–Kalix–Hamburg</title>
 <meta name="claude:search" content="Interaktive Straßenzustandskarte der E4 von Stockholm nach Kalix für eine Winterfahrt. Zeigt Straßenzustand je Abschnitt, Wetterwarnungen, Unfälle und die Wetterprognose zur voraussichtlichen Durchfahrtszeit. Startzeit und Durchschnittstempo lassen sich einstellen; mit „Ich bin hier“ tippt man die eigene Position auf der Karte an, die Zeiten rechnen dann ab dort. Dunkle Karte im Stil eines Seekarten-Atlas.">
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css" onerror="this.onerror=null;this.href='https://unpkg.com/leaflet@1.9.4/dist/leaflet.css'">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;600&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:dark;--bg:#0a2540;--land:#123a63;--line:#1d4c7d;--ink:#fff;--mute:#a9c6e3;--sky:#8fd3ff;--pink:#ff5c8a;--ok:#5fe0a6;--s1:#ffd166;--s2:#ff9f45;--s3:#ff5c8a}
@@ -53,7 +53,7 @@ header p{margin:8px 0 0;color:var(--mute);max-width:70ch}
   <div class="assess" id="assess" hidden></div>
 </header>
 <section class="wrap" id="stay" hidden>
-  <h2 id="stayH">Wetter in Kalix, nächste 72 Stunden</h2>
+  <h2 id="stayH">Wetter, nächste 72 Stunden</h2>
   <p class="mute" id="stayP"></p>
   <table class="stack"><thead><tr><th>Zeit</th><th>Temperatur</th><th>Wetter</th><th>Neuschnee</th><th>Böen</th></tr></thead><tbody id="stayRows"></tbody></table>
 </section>
@@ -89,7 +89,8 @@ input[type=range]{accent-color:var(--sky);width:180px;height:44px}
 .when{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;padding:14px 0 4px;border-bottom:1px solid var(--line)}
 .when select{background:#0f2f52;color:#fff;border:1px solid var(--line);border-radius:8px;padding:8px 10px;font-size:16px;min-height:44px}
 #snapR{width:min(320px,60vw)}
-.trend{display:flex;gap:4px;align-items:flex-end;height:46px}
+.trend{display:flex;gap:4px;align-items:flex-end;height:50px;max-width:100%;overflow-x:auto;padding:2px}
+.trend button{flex:0 0 auto}
 .trend button{all:unset;cursor:pointer;display:flex;flex-direction:column;justify-content:flex-end;width:26px;height:46px;border-radius:3px;outline-offset:2px}
 .trend button:focus-visible{outline:2px solid var(--sky)}
 .trend button.on{outline:2px solid #fff}
@@ -163,6 +164,11 @@ footer a{color:var(--sky)}
 <footer class="wrap" id="foot"></footer>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script>window.L||document.write('<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"><\/script>')</script>
+<script>window.L||document.write('<script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"><\/script>')</script>
+<script>/* Ohne Kartenbibliothek: Platzhalter, damit Zahlen, Tabellen und Warnungen trotzdem erscheinen */
+if(!window.L){const n=new Proxy(function(){},{get:(t,k)=>k==='then'||k===Symbol.toPrimitive?undefined:n,apply:()=>n});window.L=n;window.NO_MAP=true;
+ addEventListener('DOMContentLoaded',()=>{const m=document.getElementById('map');if(m){m.style.minHeight='0';m.style.height='auto';m.innerHTML='<p style="padding:14px 16px;margin:0;color:#a9c6e3">Die Kartenbibliothek konnte nicht geladen werden (Netz oder Sperre). Zahlen, Fahrtverlauf und Warnungen unten sind trotzdem aktuell.</p>'}})}</script>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 <script>
 {
@@ -172,9 +178,10 @@ const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
 const SEV=['var(--ok)','var(--s1)','var(--s2)','var(--s3)'];
 const SEVHEX=['#5fe0a6','#ffd166','#ff9f45','#ff5c8a'];
-const sev=s=>{const t=(s.status+' '+s.cond).toLowerCase();if(t.includes('mycket besvärligt'))return 3;if(/besvärligt väglag(?!.*risk)/.test(s.status.toLowerCase())&&!s.status.toLowerCase().includes('risk'))return 2;if(t.includes('risk')||/is|snö|modd/.test(s.cond.toLowerCase()))return 1;return 0};
+const sev=s=>{const t=(s.status+' '+s.cond).toLowerCase();if(t.includes('mycket besvärligt'))return 3;if(/besvärligt väglag(?!.*risk)/.test(s.status.toLowerCase())&&!s.status.toLowerCase().includes('risk'))return 2;if(t.includes('risk')||/(^|[^a-zåäö])is([^a-zåäö]|$)|snö|modd/.test(s.cond.toLowerCase()))return 1;return 0};
 const DE={'Djur på vägen':'Tiere auf der Fahrbahn',' dec ':' Dez. ','Lössnö':'Lockerer Schnee','lössnö':'lockerer Schnee','Fläckvis':'stellenweise','fläckvis':'stellenweise','moddig vägbana':'Matsch','Moddig vägbana':'Matsch','moddsträngar':'Matschstreifen','Moddsträngar':'Matschstreifen','packad snö':'festgefahrener Schnee','Is med bart i hjulspår':'Eis, Fahrspuren frei','is med bart i hjulspår':'Eis, Fahrspuren frei','Våt':'nass','våt':'nass','torrt':'trocken','Torr vägbana':'trocken','Normalt väglag':'Normal','Risk för halka':'Glätterisiko','Mycket besvärligt väglag':'Sehr schwierig','Besvärligt väglag':'Schwierig','Risk för besvärligt väglag':'Risiko schwierig','Snörök':'Schneefegen','snörök':'Schneefegen','risk för halka':'Glätterisiko','Plogning':'Räumen','plogning':'Räumen','halkbekämpning':'Streuen','Halkbekämpning':'Streuen','förebyggande':'vorbeugendes','Sandning':'Splitt','sandning':'Splitt','dec.':'Dez.','Snörök':'Schneestaub/Schneefegen','till':'bis','mot Stockholm':'Richtung Stockholm','mot Haparanda':'Richtung Haparanda','Is med':'Eis mit','is med':'Eis mit','bart i hjulspår':'freien Fahrspuren','lössnö':'lockerer Schnee','våt':'nass','Okänt':'unbekannt','Körfält blockerade':'Fahrstreifen gesperrt','Vägarbete':'Baustelle','Sprängningsarbete':'Sprengarbeiten','Olycka med tungt fordon':'Unfall mit Lkw','Olycka':'Unfall','Hinder':'Hindernis','Bärgning':'Bergung','Trafikplats':'AS','Börjar':'ab','sedan':'seit','Till':'bis','kl ':'','maj':'Mai','okt':'Okt','sep':'Sep','nov':'Nov','juni':'Juni','aug':'Aug','apr':'Apr','jan':'Jan','Av-/påfart från':'Ab-/Auffahrt von','Nära':'nahe','Vid':'bei','Mellan':'zwischen','Rpl':'Rastplatz','mot Sundsvall':'Richtung Sundsvall','mot Örnsköldsvik':'Richtung Örnsköldsvik','mot Helsingborg':'Richtung Helsingborg'};
-const de=s=>{let o=String(s||'');for(const[k,v]of Object.entries(DE))o=o.split(k).join(v);return o};
+const DEX=Object.entries(DE).sort((a,b)=>b[0].length-a[0].length).map(([k,v])=>[new RegExp('(?<![\\p{L}])'+k.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'(?![\\p{L}])','gu'),v]);
+const de=s=>{let o=String(s||'');for(const[r,v]of DEX)o=o.replace(r,v);return o};
 const pad=n=>String(n).padStart(2,'0');
 const parseN=s=>{const[d,t]=s.split('T');const[y,m,dd]=d.split('-').map(Number);const[h,mi]=t.split(':').map(Number);return Date.UTC(y,m-1,dd,h,mi)/6e4};
 const fmt=min=>{const d=new Date(min*6e4);return pad(d.getUTCHours())+':'+pad(d.getUTCMinutes())};
@@ -194,7 +201,7 @@ const PKEY='kalixPos';let POS=null;
 try{const o=JSON.parse(localStorage.getItem(PKEY)||'null');if(o&&o.leg===(LEG.id||'')&&nowMin()-o.t<18*60)POS=o}catch(e){}
 if(D.fix){const t=parseN(D.fix.t);if((!POS||POS.t<t)&&nowMin()-t<18*60&&nowMin()>=t)POS={leg:LEG.id||'',k:D.fix.k,t,gps:'',note:D.fix.note||'Meldung'}}
 const posOff=()=>POS?POS.t-etaRaw(POS.k):0;
-const eta=km=>etaRaw(km)+posOff();
+const eta=km=>etaRaw(km)+(POS&&dist(km)<dist(POS.k)-0.5?0:posOff()); // zurückliegende Abschnitte: Planzeit
 const endK=DIR>0?D.routeKm:0;
 const kmTo=k=>k;
 const wxAt=(w,min)=>{const i=Math.round((min-parseN(w.t0))/60);const j=Math.max(0,Math.min(w.T.length-1,i));return{T:w.T[j],S:w.S[j],P:w.P[j],G:w.G[j],C:w.C[j],clamped:i!==j}};
@@ -202,7 +209,7 @@ const wxOf=sn=>sn.wx||D.snaps[D.snaps.length-1].wx;
 const nearWx=k=>wxOf(cur()).reduce((a,b)=>Math.abs(b.km-k)<Math.abs(a.km-k)?b:a);
 const light=(w,min)=>{const day=new Date(min*6e4).toISOString().slice(0,10);const i=w.sr.findIndex(s=>s.startsWith(day));if(i<0)return null;return min>=parseN(w.sr[i])&&min<=parseN(w.ss[i])};
 const code=c=>c>=71&&c<=77||c===85||c===86?'Schnee':c>=51&&c<=67?'Niesel/Regen':c>=80?'Schauer':c===45||c===48?'Nebel':c<=1?'klar':'bewölkt';
-const wxTxt=(w,min)=>{const x=wxAt(w,min);return `${x.T.toFixed(0)} °C · ${code(x.C)}${x.S>0?' '+x.S.toFixed(1)+' cm/h':''} · Böen ${Math.round(x.G)} km/h`+(light(w,min)===false?' · dunkel':'')};
+const wxTxt=(w,min)=>{const x=wxAt(w,min);return `${x.T.toFixed(0)} °C · ${code(x.C)}${x.S>0?' '+x.S.toFixed(1).replace('.',',')+' cm/h':''} · Böen ${Math.round(x.G)} km/h`+(light(w,min)===false?' · dunkel':'')};
 
 const map=L.map('map',{zoomSnap:.25,attributionControl:false,preferCanvas:true});
 map.fitBounds(L.latLngBounds(D.line),{padding:[20,20]});
@@ -255,7 +262,8 @@ function draw(){
   const spd=+sp.value;$('fDay').textContent=(dayKm/spd).toFixed(1).replace('.',',')+' h';
   const w0=sn.warns.find(w=>w.route);
   const RT=`${LEG.from}–${LEG.to}`;
-  $('head').textContent=bad?`${RT}: ${bad} von ${secs.length} Abschnitten mit Glätte oder Schnee`:`${RT}: überwiegend normaler Straßenzustand`;
+  const cov=secs.reduce((a,s)=>a+Math.max(0,s.k2-s.k1),0)/D.routeKm;
+  $('head').textContent=(bad?`${RT}: ${bad} von ${secs.length} Abschnitten mit Glätte oder Schnee`:cov<0.6?`${RT}: Straßenzustand nur für ${Math.round(cov*100)} % der Strecke gemeldet`:`${RT}: überwiegend normaler Straßenzustand`)+(bad&&cov<0.6?` (Meldungen nur für ${Math.round(cov*100)} % der Strecke)`:'');
   const chTxt=CH.length?` inkl. ${CH.length} Ladestopps (${CH.map(c=>(c.n||'km '+Math.round(dist(c.k)))+' '+fmt(eta(c.k)-0)).join(', ')})`:'';
   $('sub').textContent=(w0?`SMHI warnt: ${w0.ev} – ${w0.area} bis ${wEnd(w0)}. `:'Keine SMHI-Warnung auf der Route. ')+`Start ${fmtD(startDay+ +st.value)}, Ø ${spd} km/h → ${LEG.to} ca. ${fmt(arr)}${chTxt}. Kältester Punkt ca. ${Math.round(minT)} °C um ${minAt}.`;
   // Streifen
@@ -263,8 +271,8 @@ function draw(){
   for(const s of secs){if(s.k1>pos)html+=`<div style="width:${(s.k1-pos)/tot*100}%;background:#6b86a3"></div>`;html+=`<div title="${esc(s.name)}" style="width:${(s.k2-s.k1)/tot*100}%;background:${SEV[s.sv]}"></div>`;pos=Math.max(pos,s.k2)}
   if(pos<tot)html+=`<div style="width:${(tot-pos)/tot*100}%;background:#6b86a3"></div>`;
   $('strip').innerHTML=html;
-  const TK=D.places.filter(p=>p.big),step=Math.max(1,Math.ceil(TK.length/6));
-  $('ticks').innerHTML=TK.filter((p,i)=>i%step===0||i===TK.length-1).map((p,i)=>`<span style="left:${Math.min(92,Math.max(8,p.k/tot*100))}%;top:${i%2?18:0}px">${esc(p.n)} ${fmt(eta(p.k))}</span>`).join('');
+  const TK=D.places.filter(p=>p.big),step=Math.max(1,Math.ceil(TK.length/(innerWidth<600?4:6)));
+  $('ticks').innerHTML=TK.filter((p,i)=>i%step===0||i===TK.length-1).map((p,i)=>`<span style="left:${p.k/tot*100}%;top:${i%2?18:0}px;transform:translateX(${p.k/tot<.15?'0':p.k/tot>.85?'-100%':'-50%'})">${esc(p.n)} ${fmt(eta(p.k))}</span>`).join('');
   const pv=ref()?Object.fromEntries(prepSecs(ref()).map(s=>[s.name,s.sv])):{};
   $('rows').innerHTML=secs.map(s=>{const w=nearWx(s.k1),t=eta(s.k1),ch=pv[s.name]===undefined?'':s.sv>pv[s.name]?' <span class="up">▲ schlechter</span>':s.sv<pv[s.name]?' <span class="dn">▼ besser</span>':'';return `<tr><td>${esc(s.name)}${ch}</td><td>${fmt(t)}</td><td><span class="dot" style="background:${SEV[s.sv]}"></span>${esc(de(s.status))} – ${esc(de(s.cond))} <small>(seit ${esc(s.since)})</small></td><td>${esc(wxTxt(w,t))}</td><td><small>${esc(de(s.act))}</small></td></tr>`}).join('');
 }
@@ -329,15 +337,16 @@ st.addEventListener('input',draw);sp.addEventListener('input',draw);
  upd();setInterval(upd,60000);}
 setSnap(SN);
 {const ls=D.legs||[];$('legnav').innerHTML=ls.map(l=>l.id===LEG.id?`<b>${esc(l.title)}</b>`:esc(l.title)).join(' · ');
- if(LEG.mode==='stay'){$('stay').hidden=false;if(!LEG.preview)map.setView(at(DIR>0?0:D.routeKm),8);
-  $('stayP').textContent=LEG.preview?`Karte und Tabelle zeigen schon die ${LEG.nextTitle} mit Abfahrt ${fmtD(parseN(LEG.nextDepart))} Uhr.`:`Die Route unten ist die ${LEG.nextTitle||'Rückfahrt'}; Durchfahrtszeiten ab der nächsten vollen Stunde. Ab 72 h vor Abfahrt rechnet die Karte mit der echten Abfahrtszeit.`;
-  const last=D.snaps[D.snaps.length-1],wp=(last.wx||[]).reduce((a,b)=>!a||Math.abs(b.km-(LEG.dir>0?0:D.routeKm))<Math.abs(a.km-(LEG.dir>0?0:D.routeKm))?b:a,null);
+ if(LEG.mode==='stay'){$('stay').hidden=false;$('stayH').textContent=`Wetter in ${LEG.place||LEG.from}, nächste 72 Stunden`;if(!LEG.preview)map.setView(at(DIR>0?0:D.routeKm),8);
+  $('stayP').textContent=LEG.note&&!LEG.nextTitle?LEG.note:LEG.preview?`Karte und Tabelle zeigen schon die ${LEG.nextTitle} mit Abfahrt ${fmtD(parseN(LEG.nextDepart))} Uhr.`:`Die Route unten ist die ${LEG.nextTitle||'Rückfahrt'}; Durchfahrtszeiten ab der nächsten vollen Stunde. Ab 72 h vor Abfahrt rechnet die Karte mit der echten Abfahrtszeit.`;
+  const last=D.snaps[D.snaps.length-1],pk=LEG.dir>0?0:D.routeKm,wp0=(last.wx||[]).reduce((a,b)=>!a||Math.abs(b.km-pk)<Math.abs(a.km-pk)?b:a,null),wp=wp0&&Math.abs(wp0.km-pk)<=30?wp0:null;
+  if(!wp)$('stayRows').innerHTML=`<tr><td colspan="5">Für ${esc(LEG.place||'diesen Ort')} gibt es keine SMHI-Prognose.</td></tr>`;
   if(wp){const nowL=parseN(new Date().toLocaleString('sv-SE',{timeZone:'Europe/Stockholm'}).replace(' ','T').slice(0,16)),h0=Math.ceil(nowL/60)*60;let rows='';for(let h=0;h<72;h+=3){const loc=h0+h*60,x=wxAt(wp,loc);if(x.clamped)break;
-    rows+=`<tr><td>${fmtD(loc)}</td><td>${x.T.toFixed(0)} °C</td><td>${code(x.C)}${light(wp,loc)===false?' · dunkel':''}</td><td>${x.S>0?x.S.toFixed(1)+' cm/h':'–'}</td><td>${Math.round(x.G)} km/h</td></tr>`}
+    rows+=`<tr><td>${fmtD(loc)}</td><td>${x.T.toFixed(0)} °C</td><td>${code(x.C)}${light(wp,loc)===false?' · dunkel':''}</td><td>${x.S>0?x.S.toFixed(1).replace('.',',')+' cm/h':'–'}</td><td>${Math.round(x.G)} km/h</td></tr>`}
    $('stayRows').innerHTML=rows||'<tr><td colspan="5">Keine Prognose verfügbar.</td></tr>';}}
  const lastB=D.snaps[D.snaps.length-1],ageH=(Date.now()-Date.parse(lastB.built))/36e5,B=$('banner'),stale=lastB.stale||[];
  const msg=[];if(ageH>1.5)msg.push(`Letzter erfolgreicher Lauf vor ${ageH.toFixed(1).replace('.',',')} h – die Daten können veraltet sein.`);
- if((lastB.alerts||[]).length)msg.push('Neu seit dem vorherigen Lauf: '+lastB.alerts.join(' · ')+'.');
+ if((lastB.alerts||[]).length)msg.push('Neu seit dem vorherigen Lauf: '+lastB.alerts.map(x=>de(String(x).replace(/^Neu: /,''))).join(' · ')+'.');
  if(stale.length)msg.push(`Beim letzten Lauf fehlten: ${stale.join(', ')} (älterer Stand wird gezeigt).`);
  if(msg.length){B.hidden=false;B.textContent=msg.join(' ')}}
 {const la=D.snaps[D.snaps.length-1],a=la.assessment,E=$('assess');if(a&&a.text){E.hidden=false;E.className='assess '+(a.level||'');E.innerHTML=`<b>Wie realistisch ist der Plan?${a.conf?' – Konfidenz: '+esc(a.conf):''}</b>${esc(a.text)}<br><small>Einschätzung von Claude, Stand ${esc(lbl(la))}</small>`}}
