@@ -192,6 +192,7 @@ const etaRaw=km=>startDay+ +st.value+dist(km)/ +sp.value*60+chBefore(km)*CHM+pzB
 const nowMin=()=>parseN(new Date().toLocaleString('sv-SE',{timeZone:'Europe/Stockholm'}).replace(' ','T').slice(0,16));
 const PKEY='kalixPos';let POS=null;
 try{const o=JSON.parse(localStorage.getItem(PKEY)||'null');if(o&&o.leg===(LEG.id||'')&&nowMin()-o.t<18*60)POS=o}catch(e){}
+if(D.fix){const t=parseN(D.fix.t);if((!POS||POS.t<t)&&nowMin()-t<18*60&&nowMin()>=t)POS={leg:LEG.id||'',k:D.fix.k,t,gps:'',note:D.fix.note||'Meldung'}}
 const posOff=()=>POS?POS.t-etaRaw(POS.k):0;
 const eta=km=>etaRaw(km)+posOff();
 const endK=DIR>0?D.routeKm:0;
@@ -309,7 +310,7 @@ st.addEventListener('input',draw);sp.addEventListener('input',draw);
    youM.unbindTooltip().bindTooltip(POS?'Du (geschätzt)':'Laut Plan jetzt hier',{direction:'right',offset:[10,0]})}
   MX.hidden=!POS;
   if(pick){MO.textContent='Jetzt auf die Karte tippen, wo du gerade bist.';return}
-  if(POS){const rest=Math.abs(dist(endK)-dist(POS.k));MO.textContent=`${POS.gps?'Per '+POS.gps+' g':'G'}emeldet ${fmt(POS.t)} Uhr bei km ${Math.round(dist(POS.k))} ab ${LEG.from}, noch ca. ${Math.round(rest)} km. Ankunft ${LEG.to} ca. ${fmt(eta(endK))} Uhr (bei Ø ${sp.value} km/h${CH.length?', inkl. Ladestopps':''}). Der blaue Punkt rückt mit der Zeit weiter.`}
+  if(POS){const rest=Math.abs(dist(endK)-dist(POS.k));MO.textContent=`${POS.gps?'Per '+POS.gps+' g':'G'}emeldet${POS.note?' ('+POS.note+')':''} ${fmt(POS.t)} Uhr bei km ${Math.round(dist(POS.k))} ab ${LEG.from}, noch ca. ${Math.round(rest)} km. Ankunft ${LEG.to} ca. ${fmt(eta(endK))} Uhr (bei Ø ${sp.value} km/h${CH.length?', inkl. Ladestopps':''}). Der blaue Punkt rückt mit der Zeit weiter.`}
   else MO.textContent=k==null?'Tippe „Ich bin hier“ und dann auf die Karte, wo du gerade bist. Zeiten unten rechnen dann ab dort.':'Blauer Punkt = laut Plan jetzt hier. Stimmt das nicht: „Ich bin hier“ tippen, dann auf die Karte.';};
  const save=()=>{try{POS?localStorage.setItem(PKEY,JSON.stringify(POS)):localStorage.removeItem(PKEY)}catch(e){}};
  const setAt=(la,lo,note)=>{let bi=0,bd=1e18;const c=Math.cos(la*Math.PI/180);

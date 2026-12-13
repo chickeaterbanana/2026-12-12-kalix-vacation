@@ -381,7 +381,26 @@ if isinstance(_ch, int):
     D['charge'] = [{'n': None, 'k': round(d if _dir > 0 else _rk - d, 1)} for d in _d]
 else:
     D['charge'] = [{'n': n, 'k': PLACEK[n]} for n in _ch if n in PLACEK]
+# Gemeldete echte Position (config: leg.fix = {"t": "JJJJ-MM-TTTHH:MM", "at": Ort oder "k": km, "note"}):
+# Karte und Beurteilung rechnen dann ab dort statt ab Fahrplan (gilt 18 h, neuere „Ich bin hier“-Position gewinnt).
+_fx = LEG.get('fix')
+D['fix'] = None
+if _fx and _fx.get('t') and (_fx.get('k') is not None or _fx.get('at') in PLACEK):
+    _ft = dt.datetime.fromisoformat(_fx['t'])
+    if dt.timedelta(0) <= NOW.astimezone(LEGS.TZ).replace(tzinfo=None) - _ft <= dt.timedelta(hours=18):
+        _fk = float(_fx['k']) if _fx.get('k') is not None else PLACEK[_fx['at']]
+        D['fix'] = {'t': _fx['t'], 'k': _fk, 'note': _fx.get('note', '')}
 D['pause'] = [{'n': x['n'], 'k': PLACEK[x['at']], 'min': x['min']} for x in LEG.get('pause', []) if x['at'] in PLACEK]
+if D['fix']:
+    _ds = (lambda k: k) if _dir > 0 else (lambda k: ST['routeKm'] - k)
+    _f0 = _ds(D['fix']['k'])
+    _endk = ST['routeKm'] if _dir > 0 else 0
+    _min = (_ds(_endk) - _f0) / LEG.get('speed', 80) * 60
+    _min += D['chargeMin'] * sum(1 for c in D['charge'] if _f0 + 0.5 < _ds(c['k']) < _ds(_endk))
+    _min += sum(z['min'] for z in D['pause'] if _f0 + 0.5 < _ds(z['k']) < _ds(_endk))
+    _arr = dt.datetime.fromisoformat(D['fix']['t']) + dt.timedelta(minutes=_min)
+    print(f"POSITION gemeldet {D['fix']['t'][11:]} bei km {round(_f0)} ({D['fix']['note']}); Ankunft {LEG.get('to')} "
+          f"ab dort ca. {_arr:%H:%M} (Ø {LEG.get('speed', 80)} km/h, offene Ladestopps/Pausen eingerechnet). Beurteilung danach richten.")
 page_snaps = [dict(s) for s in hist if s.get('route', 'north') == ROUTE]
 # Seite schlank halten: Wetter nur für Stände der letzten 24 h mitgeben (Repo behält alles)
 for s in page_snaps[:-1]:

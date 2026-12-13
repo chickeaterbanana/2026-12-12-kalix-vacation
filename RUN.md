@@ -24,7 +24,8 @@ Commits und Pushes auf `main` sind von Bjarne freigegeben, keine Rückfrage nöt
    `{"text": "...", "conf": "hoch|mittel|niedrig (NN %)", "level": "ok|warn|bad"}`, dann
    `python3 -I geo/build.py --no-append`. Frage: Wie realistisch ist der Plan der aktiven bzw. nächsten Fahrt
    (Abfahrt, Ankunft, Ladestopps, Ankunft vor Check-in/Fristen)? 2–4 Sätze, Deutsch, konkret mit Zahlen,
-   nichts beschönigen. Einbeziehen: Straßenzustand und Warnungen auf der Route, Tiefstwerte, Tageslicht,
+   nichts beschönigen. **Gibt build.py eine Zeile `POSITION gemeldet …` aus (config `fix`), gilt diese echte Position
+   und die Ankunft ab dort, nicht der Fahrplan; die `note` dort (z. B. Bjarnes eigene Erwartung) nennen.** Einbeziehen: Straßenzustand und Warnungen auf der Route, Tiefstwerte, Tageslicht,
    Unfälle/Sperrungen, und vor allem Reichweite und Ladestopps: Fahrzeug ist der NEUE BMW i3 50 xDrive (Neue Klasse),
    ca. 108,7 kWh netto, bis 400 kW Ladeleistung; Bjarnes realer Verbrauch ca. 21 kWh/100 km, bei −15 °C
    24–25 kWh/100 km, also ca. 350 km je Ladeetappe 10–80 % bei Frost (Hamburg–Stockholm: 3 Stopps).
