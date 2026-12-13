@@ -309,14 +309,21 @@ st.addEventListener('input',draw);sp.addEventListener('input',draw);
    youM.unbindTooltip().bindTooltip(POS?'Du (geschätzt)':'Laut Plan jetzt hier',{direction:'right',offset:[10,0]})}
   MX.hidden=!POS;
   if(pick){MO.textContent='Jetzt auf die Karte tippen, wo du gerade bist.';return}
-  if(POS){const rest=Math.abs(dist(endK)-dist(POS.k));MO.textContent=`Gemeldet ${fmt(POS.t)} Uhr bei km ${Math.round(dist(POS.k))} ab ${LEG.from}, noch ca. ${Math.round(rest)} km. Ankunft ${LEG.to} ca. ${fmt(eta(endK))} Uhr (bei Ø ${sp.value} km/h${CH.length?', inkl. Ladestopps':''}). Der blaue Punkt rückt mit der Zeit weiter.`}
+  if(POS){const rest=Math.abs(dist(endK)-dist(POS.k));MO.textContent=`${POS.gps?'Per '+POS.gps+' g':'G'}emeldet ${fmt(POS.t)} Uhr bei km ${Math.round(dist(POS.k))} ab ${LEG.from}, noch ca. ${Math.round(rest)} km. Ankunft ${LEG.to} ca. ${fmt(eta(endK))} Uhr (bei Ø ${sp.value} km/h${CH.length?', inkl. Ladestopps':''}). Der blaue Punkt rückt mit der Zeit weiter.`}
   else MO.textContent=k==null?'Tippe „Ich bin hier“ und dann auf die Karte, wo du gerade bist. Zeiten unten rechnen dann ab dort.':'Blauer Punkt = laut Plan jetzt hier. Stimmt das nicht: „Ich bin hier“ tippen, dann auf die Karte.';};
  const save=()=>{try{POS?localStorage.setItem(PKEY,JSON.stringify(POS)):localStorage.removeItem(PKEY)}catch(e){}};
- MB.addEventListener('click',()=>{pick=!pick;MB.classList.toggle('on',pick);ME.classList.toggle('pick',pick);upd()});
- MX.addEventListener('click',()=>{POS=null;save();draw();upd()});
- map.on('click',e=>{if(!pick)return;let bi=0,bd=1e18;const la=e.latlng.lat,lo=e.latlng.lng,c=Math.cos(la*Math.PI/180);
+ const setAt=(la,lo,note)=>{let bi=0,bd=1e18;const c=Math.cos(la*Math.PI/180);
   route.forEach((p,i)=>{const d=(p[0]-la)**2+((p[1]-lo)*c)**2;if(d<bd){bd=d;bi=i}});
-  POS={leg:LEG.id||'',k:D.lk[bi],t:nowMin()};save();pick=false;MB.classList.remove('on');ME.classList.remove('pick');map.closePopup();draw();upd()});
+  POS={leg:LEG.id||'',k:D.lk[bi],t:nowMin(),gps:note||''};save();pick=false;MB.classList.remove('on');ME.classList.remove('pick');map.closePopup();draw();upd()};
+ const startPick=msg=>{pick=true;MB.classList.add('on');ME.classList.add('pick');upd();if(msg)MO.textContent=msg};
+ MB.addEventListener('click',()=>{if(pick){pick=false;MB.classList.remove('on');ME.classList.remove('pick');upd();return}
+  const g=navigator.geolocation;if(!g){startPick('Kein GPS im Browser. Jetzt auf die Karte tippen, wo du gerade bist.');return}
+  MO.textContent='Frage GPS-Position ab …';
+  try{g.getCurrentPosition(p=>setAt(p.coords.latitude,p.coords.longitude,'GPS ±'+Math.round(p.coords.accuracy)+' m'),
+   e=>startPick(`GPS nicht verfügbar (${e.code===1?'gesperrt':e.code===3?'Zeitüberschreitung':'Fehler'}: ${String(e.message||'').slice(0,80)}). Jetzt auf die Karte tippen, wo du gerade bist.`),
+   {enableHighAccuracy:true,timeout:10000,maximumAge:60000})}catch(e){startPick('GPS nicht verfügbar. Jetzt auf die Karte tippen, wo du gerade bist.')}});
+ MX.addEventListener('click',()=>{POS=null;save();draw();upd()});
+ map.on('click',e=>{if(pick)setAt(e.latlng.lat,e.latlng.lng)});
  st.addEventListener('input',upd);sp.addEventListener('input',upd);
  upd();setInterval(upd,60000);}
 setSnap(SN);
