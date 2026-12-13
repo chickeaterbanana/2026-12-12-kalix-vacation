@@ -13,14 +13,13 @@
    "charge": [
     "Sundsvall",
     "Umeå",
-    "Skellefteå",
-    "Luleå"
+    "Töre"
    ],
-   "speed": 80,
+   "speed": 90,
    "fix": {
-    "t": "2026-12-13T18:51",
-    "k": 766.2,
-    "note": "Bjarne 18:51: Skellefteå, Plus Code PXJG+GH4 (an der E4, km 766). Ob der Ladestopp Skellefteå schon erledigt ist, ist offen; letzter Ladestopp IONITY bei Luleå auf 80 %"
+    "t": "2026-12-13T18:53",
+    "k": 766,
+    "note": "Navi 18:53: noch 203 km bis Hotel Gamla Staden, kein Stopp in Skellefteå; IONITY bei Töre (178 km, an 20:51, Akku 35 %), dort Laden auf 80 % (~15–20 min). Navi-Ankunft 21:12 nur mit 2 min Laden, mit Laden also ca. 21:30"
    }
   },
   {
