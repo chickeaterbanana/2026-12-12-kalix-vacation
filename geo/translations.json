@@ -58,5 +58,29 @@
   "area": "West- und Südgötaland (Blekinge, Skåne, Kronoberg, Halland, Jönköping, Västra Götaland)",
   "what": "Von Westen zieht Niederschlag auf, zunächst Schnee, der in der Nacht zu Dienstag (14./15.12.) zunehmend in Regen übergeht. Dann hohe Gefahr von Regen auf kalten Straßen mit Eisglätte, auch gefrierender Regen möglich. Unsicher, wie schnell der Schnee in Regen übergeht.",
   "affect": "Vorsichtig fahren und Tempo dem Straßenzustand anpassen, mehr Zeit einplanen. Verspätungen oder Ausfälle im ÖPNV möglich. Auch Geh- und Radwege können glatt sein."
+ },
+ "10905": {
+  "ev": "Starkwind (Kuling) 14–17 m/s auf See",
+  "area": "Bottenwiek (Seegebiet)",
+  "what": "Dienstagvormittag (15.12.) Süd 14–17 m/s, Dienstagnachmittag abnehmend.",
+  "affect": "Schiff und Besatzung auf viel Wind und Seegang vorbereiten und prüfen, ob Auslaufen sinnvoll ist. Böen sind oft deutlich stärker als der Mittelwind."
+ },
+ "10906": {
+  "ev": "Starkwind (Kuling) 14–17 m/s auf See",
+  "area": "Norra Kvarken (Seegebiet)",
+  "what": "Dienstagvormittag (15.12.) Süd 14–17 m/s, Dienstagnachmittag abnehmend.",
+  "affect": "Schiff und Besatzung auf viel Wind und Seegang vorbereiten und prüfen, ob Auslaufen sinnvoll ist. Böen sind oft deutlich stärker als der Mittelwind."
+ },
+ "10907": {
+  "ev": "Starkwind (Kuling) 14–17 m/s auf See",
+  "area": "Nördliche Bottensee (Seegebiet)",
+  "what": "Dienstagmorgen (15.12.) Süd bis Südwest 14–17 m/s, Dienstagnachmittag abnehmend.",
+  "affect": "Schiff und Besatzung auf viel Wind und Seegang vorbereiten und prüfen, ob Auslaufen sinnvoll ist. Böen sind oft deutlich stärker als der Mittelwind."
+ },
+ "10908": {
+  "ev": "Starkwind (Kuling) 14–17 m/s auf See",
+  "area": "Südliche Bottensee (Seegebiet)",
+  "what": "Dienstagvormittag (15.12.) Süd bis Südwest 14–17 m/s, Dienstagnachmittag abnehmend.",
+  "affect": "Schiff und Besatzung auf viel Wind und Seegang vorbereiten und prüfen, ob Auslaufen sinnvoll ist. Böen sind oft deutlich stärker als der Mittelwind."
  }
 }
