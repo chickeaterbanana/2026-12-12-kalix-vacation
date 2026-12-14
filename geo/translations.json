@@ -82,5 +82,11 @@
   "area": "Südliche Bottensee (Seegebiet)",
   "what": "Dienstagvormittag (15.12.) Süd bis Südwest 14–17 m/s, Dienstagnachmittag abnehmend.",
   "affect": "Schiff und Besatzung auf viel Wind und Seegang vorbereiten und prüfen, ob Auslaufen sinnvoll ist. Böen sind oft deutlich stärker als der Mittelwind."
+ },
+ "10910": {
+  "ev": "Plötzliches Glatteis",
+  "area": "Teile des nordöstlichen Götaland und südlichen Svealand (u. a. Stockholms län, Södermanland, Östergötland, Örebro, Värmland, Västra Götaland, nördl. Kalmar län)",
+  "what": "Di 15.12. ca. 07:00–13:00: Ein Niederschlagsgebiet zieht ostwärts, zuerst Schnee, dann rasch Regen bei Luft- und Straßentemperatur unter 0 °C – große Gefahr von Glatteis (gefrierender Regen) und Verkehrsproblemen. Wie viel Regen fällt, ist unsicher.",
+  "affect": "Vorsichtig fahren, Tempo an den Straßenzustand anpassen, mehr Zeit einplanen. Verspätungen oder Ausfälle im Nahverkehr möglich; auch Geh- und Radwege können glatt sein."
  }
 }
