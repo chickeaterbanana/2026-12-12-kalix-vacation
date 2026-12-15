@@ -106,5 +106,17 @@
   "area": "Teile des südlichen Svealand und nördlichstes Östergötland (Bezirke Östergötland, Södermanland, Örebro, Västmanland, Stockholm, Uppsala)",
   "what": "Dienstag (15.12.) ca. 10–15 Uhr: Ein Niederschlagsgebiet zieht ostwärts, Schnee geht rasch in Regen über, während Luft- und Straßentemperatur unter null bleiben; auch gefrierender Regen möglich. Große Gefahr von Eisglätte und Verkehrsproblemen; im Tagesverlauf steigt die Straßentemperatur und die Gefahr nimmt ab.",
   "affect": "Vorsichtig fahren und Tempo dem Straßenzustand anpassen, mehr Zeit einplanen. Verspätungen oder Ausfälle im Nahverkehr möglich; auch Geh- und Radwege können glatt sein."
+ },
+ "10917": {
+  "ev": "Plötzliche Eisglätte (Gelb)",
+  "area": "Große Teile von Värmland und Dalarna sowie nördlichstes Örebro- und Västmanlands län (Bezirke Örebro, Västmanland, Uppsala, Dalarna, Gävleborg, Värmland)",
+  "what": "Nacht zu Mittwoch (16.12.) ca. 01–09 Uhr: Ein Regengebiet zieht über Värmland und breitet sich am Morgen aus. Regen fällt auf Straßen mit Minusgraden, Gefahr von Eisbildung und plötzlicher Glätte; auch gefrierender Regen möglich. Im Süden des Gebiets steigt die Straßentemperatur allmählich über null.",
+  "affect": "Vorsichtig fahren und Tempo dem Straßenzustand anpassen, mehr Zeit einplanen. Verspätungen oder Ausfälle im Nahverkehr möglich; auch Geh- und Radwege können glatt sein."
+ },
+ "10918": {
+  "ev": "Plötzliche Eisglätte (Gelb)",
+  "area": "Teile von Jämtland und Västernorrland sowie die Küste von Västerbotten",
+  "what": "Mittwoch (16.12.) ca. 05–15 Uhr: Ein Niederschlagsgebiet zieht am Morgen über Jämtland und breitet sich im Tagesverlauf aus; Schnee und Regen, teils gefrierender Regen, auf Straßen mit Minusgraden. Gefahr von Eisbildung und plötzlicher Glätte. Am Nachmittag betrifft es vor allem die Küste von Västerbotten und Ångermanland, danach zieht es ab.",
+  "affect": "Vorsichtig fahren und Tempo dem Straßenzustand anpassen, mehr Zeit einplanen. Verspätungen oder Ausfälle im Nahverkehr möglich; auch Geh- und Radwege können glatt sein."
  }
 }
