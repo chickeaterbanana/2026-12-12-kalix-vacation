@@ -100,5 +100,11 @@
   "area": "Finnischer Meerbusen (Seegebiet)",
   "what": "Dienstagabend (15.12.), im westlichen Teil, Süd-Kuling 15 m/s.",
   "affect": "Schiff und Besatzung auf viel Wind und Seegang vorbereiten und prüfen, ob Auslaufen sinnvoll ist. Böen sind oft deutlich stärker als der Mittelwind."
+ },
+ "10914": {
+  "ev": "Plötzliche Eisglätte (Gelb)",
+  "area": "Teile des südlichen Svealand und nördlichstes Östergötland (Bezirke Östergötland, Södermanland, Örebro, Västmanland, Stockholm, Uppsala)",
+  "what": "Dienstag (15.12.) ca. 10–15 Uhr: Ein Niederschlagsgebiet zieht ostwärts, Schnee geht rasch in Regen über, während Luft- und Straßentemperatur unter null bleiben; auch gefrierender Regen möglich. Große Gefahr von Eisglätte und Verkehrsproblemen; im Tagesverlauf steigt die Straßentemperatur und die Gefahr nimmt ab.",
+  "affect": "Vorsichtig fahren und Tempo dem Straßenzustand anpassen, mehr Zeit einplanen. Verspätungen oder Ausfälle im Nahverkehr möglich; auch Geh- und Radwege können glatt sein."
  }
 }
