@@ -118,5 +118,11 @@
   "area": "Teile von Jämtland und Västernorrland sowie die Küste von Västerbotten",
   "what": "Mittwoch (16.12.) ca. 05–15 Uhr: Ein Niederschlagsgebiet zieht am Morgen über Jämtland und breitet sich im Tagesverlauf aus; Schnee und Regen, teils gefrierender Regen, auf Straßen mit Minusgraden. Gefahr von Eisbildung und plötzlicher Glätte. Am Nachmittag betrifft es vor allem die Küste von Västerbotten und Ångermanland, danach zieht es ab.",
   "affect": "Vorsichtig fahren und Tempo dem Straßenzustand anpassen, mehr Zeit einplanen. Verspätungen oder Ausfälle im Nahverkehr möglich; auch Geh- und Radwege können glatt sein."
+ },
+ "10920": {
+  "ev": "Starker Wind auf See (Gelb)",
+  "area": "Mittlere Ostsee",
+  "what": "Dienstag (15.12.) ca. 14–20 Uhr: Südwest- bis Südwind 14–17 m/s (steifer Wind), am Dienstagabend abnehmend.",
+  "affect": "Betrifft die Schifffahrt: Besatzung und Schiff auf viel Wind und Seegang vorbereiten; Böen sind oft deutlich stärker als der Mittelwind. Für die Straßenfahrt nicht relevant."
  }
 }
