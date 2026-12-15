@@ -130,5 +130,11 @@
   "area": "Nördlicher Kreis Uppsala, große Teile des Kreises Gävleborg und südlicher Kreis Västernorrland",
   "what": "Mittwoch (16.12.) ca. 06–13 Uhr: Ein Regengebiet zieht über Mittelschweden nach Osten und Norden. Regen, teils gefrierender Regen, fällt auf Straßen mit Minusgraden; plötzliche Glätte möglich. Im Süden steigen die Oberflächentemperaturen allmählich über null.",
   "affect": "Vorsichtig fahren, Tempo dem Straßenzustand anpassen, mehr Zeit einplanen. Verspätungen oder Ausfälle im Nahverkehr möglich; Geh- und Radwege können glatt sein."
+ },
+ "10924": {
+  "ev": "Starker Wind auf See (Gelb)",
+  "area": "Skagerrak",
+  "what": "Ab Mittwochabend (16.12.) Südwest 14–17 m/s, Donnerstagmorgen (17.12.) abnehmend.",
+  "affect": "Für Seeleute: Besatzung und Schiff auf viel Wind und Seegang vorbereiten; Böen oft deutlich stärker als der Mittelwind."
  }
 }
