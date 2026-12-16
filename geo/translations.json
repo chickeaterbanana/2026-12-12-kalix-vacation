@@ -136,5 +136,11 @@
   "area": "Skagerrak",
   "what": "Ab Mittwochabend (16.12.) Südwest 14–17 m/s, Donnerstagmorgen (17.12.) abnehmend.",
   "affect": "Für Seeleute: Besatzung und Schiff auf viel Wind und Seegang vorbereiten; Böen oft deutlich stärker als der Mittelwind."
+ },
+ "10925": {
+  "ev": "Starker Wind auf See (Gelb)",
+  "area": "Mittlere Ostsee",
+  "what": "Ab später Mittwochabend (16.12.) Südwest 15 m/s, Donnerstagvormittag (17.12.) abnehmend.",
+  "affect": "Für Seeleute: Besatzung und Schiff auf viel Wind und Seegang vorbereiten; Böen oft deutlich stärker als der Mittelwind."
  }
 }
