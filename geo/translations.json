@@ -148,5 +148,17 @@
   "area": "Teile des nördlichen Svealand und südlichsten Norrland (Örebro, Västmanland, Uppsala, Dalarna, Gävleborg, Värmland)",
   "what": "Mittwochabend (16.12.) bis Donnerstagfrüh (17.12.), ca. 22–04 Uhr: Regen bei Bodentemperaturen um oder unter 0 °C kann auf den Straßen gefrieren und Eisglätte verursachen; zum Donnerstagmorgen zunehmend Schnee. Risiko für Verkehrsprobleme.",
   "affect": "Vorsichtig fahren, Tempo dem Straßenzustand anpassen, mehr Zeit einplanen. Verspätungen oder Ausfälle im Nahverkehr möglich; Geh- und Radwege können glatt sein."
+ },
+ "10929": {
+  "ev": "Mittelwind auf See – Starkwind 14–17 m/s (Gelb)",
+  "area": "Kattegat",
+  "what": "Freitagnachmittag (18.12.) bis Samstagfrüh (19.12.): Südost 14–17 m/s.",
+  "affect": "Besatzung und Schiff auf viel Wind und Seegang vorbereiten und abwägen, ob ein Auslaufen sinnvoll ist. Böen sind oft deutlich stärker als der Mittelwind."
+ },
+ "10930": {
+  "ev": "Mittelwind auf See – Starkwind 14–17 m/s (Gelb)",
+  "area": "Skagerrak",
+  "what": "Freitagnachmittag (18.12.) bis Samstagfrüh (19.12.): Südost bis Süd 14–17 m/s.",
+  "affect": "Besatzung und Schiff auf viel Wind und Seegang vorbereiten und abwägen, ob ein Auslaufen sinnvoll ist. Böen sind oft deutlich stärker als der Mittelwind."
  }
 }
