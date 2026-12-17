@@ -160,5 +160,11 @@
   "area": "Skagerrak",
   "what": "Freitagnachmittag (18.12.) bis Samstagfrüh (19.12.): Südost bis Süd 14–17 m/s.",
   "affect": "Besatzung und Schiff auf viel Wind und Seegang vorbereiten und abwägen, ob ein Auslaufen sinnvoll ist. Böen sind oft deutlich stärker als der Mittelwind."
+ },
+ "10931": {
+  "ev": "Wind im Kahlfjäll (Gelb)",
+  "area": "Südliche Jämtlandfjälls (von den Oviksfjällen bis zur norwegischen Grenze), Jämtlands län",
+  "what": "Ab Freitagnachmittag (18.12.) sehr starker Südwind 18–22 m/s im Kahlfjäll, Höhepunkt in der Nacht zum Samstag, nachlassend Samstagfrüh (19.12.).",
+  "affect": "Fjälltouren absagen, wenn man nicht fjällerfahren ist. Fortbewegung und Zeltaufbau können schwierig sein; bei Schneetreiben eingeschränkte Sicht und Orientierung; Erfrierungsgefahr bei Frost oder Regen."
  }
 }
