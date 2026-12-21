@@ -46,10 +46,11 @@
    "depart": "2026-12-22T09:30",
    "until": "2026-12-22T23:59",
    "charge": [
+    "Töre",
     "Skellefteå"
    ],
    "speed": 80,
-   "note": "Abfahrt Di 22.12. zwischen 09 und 10 Uhr (Plan 09:30) mit vollem Akku aus Kalix. Glätte zwischen Kalix und Töre beachten. Übernachtung Scandic Örnsköldsvik."
+   "note": "Abfahrt Di 22.12. zwischen 09 und 10 Uhr (Plan 09:30) mit ca. 59 % ab Hotel (App-Stand 19.12. 16:13, seitdem eher etwas weniger). Das reicht bei Frost nicht sicher bis Skellefteå (200 km, ca. 45–50 % Verbrauch), deshalb zuerst IONITY Töre (26 km) auf 80 %. Glätte Kalix–Töre. Übernachtung Scandic Örnsköldsvik."
   },
   {
    "id": "rueck1b",

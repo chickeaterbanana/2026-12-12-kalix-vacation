@@ -29,8 +29,9 @@ Commits und Pushes auf `main` sind von Bjarne freigegeben, keine Rückfrage nöt
    Unfälle/Sperrungen, und vor allem Reichweite und Ladestopps: Fahrzeug ist der NEUE BMW i3 50 xDrive (Neue Klasse),
    ca. 108,7 kWh netto, bis 400 kW Ladeleistung; Bjarnes realer Verbrauch ca. 21 kWh/100 km, bei −15 °C
    24–25 kWh/100 km, also ca. 350 km je Ladeetappe 10–80 % bei Frost (Hamburg–Stockholm: 3 Stopps).
-   **Rückfahrt seit 21.12. in zwei Tagen** (Bjarne, 21.12.): Di 22.12. Kalix ab 09–10 Uhr (Plan 09:30) mit vollem Akku,
-   IONITY Skellefteå, Übernachtung Scandic Örnsköldsvik (~445 km). Mi 23.12. Örnsköldsvik ab ~08:30, IONITY Sundsvall und
+   **Rückfahrt seit 21.12. in zwei Tagen** (Bjarne, 21.12.): Di 22.12. Kalix ab 09–10 Uhr (Plan 09:30) mit nur ca. 59 % ab Hotel
+   (App-Stand 19.12. 16:13, Kälteverlust seitdem möglich; App-Reichweite 326 km ist kein Frostwert), daher zuerst IONITY Töre
+   (26 km) auf 80 %, dann IONITY Skellefteå, Übernachtung Scandic Örnsköldsvik (~445 km). Mi 23.12. Örnsköldsvik ab ~08:30, IONITY Sundsvall und
    Uppsala, Ziel Nacka (~524 km), zusätzliche Nacht 23.→24.12. in Nacka. **Ladestand am Mi prüfen:** Skellefteå→Örnsköldsvik
    ~245 km; mit 80 % ab Skellefteå kommt man bei Frost mit ~25 % an, das reicht nicht sicher für 150 km bis Sundsvall.
    In Örnsköldsvik gibt es keine IONITY (andere Schnelllader dort laut Open Charge Map, unbestätigt) – also in Skellefteå
