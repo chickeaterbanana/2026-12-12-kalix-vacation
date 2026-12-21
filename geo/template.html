@@ -192,7 +192,9 @@ const st=$('st'),sp=$('sp');
 const LEG=D.leg||{dir:1,from:'Stockholm',to:'Kalix',title:'E4 Stockholm → Kalix'};
 if(LEG.speed)sp.value=LEG.speed;
 const DIR=LEG.dir||1,CH=(D.charge||[]),CHM=D.chargeMin||0;
-const dist=k=>DIR>0?k:D.routeKm-k;
+const K0=D.k0??(DIR>0?0:D.routeKm),K1=D.k1??(DIR>0?D.routeKm:0),LEN=Math.abs(K1-K0);
+const dist=k=>DIR>0?k-K0:K0-k;
+const inLeg=(a,b)=>Math.max(a,b)>=Math.min(K0,K1)-1&&Math.min(a,b)<=Math.max(K0,K1)+1;
 const chBefore=k=>CH.filter(c=>dist(c.k)<dist(k)-0.5).length;
 const PZ=(D.pause||[]);const pzBefore=k=>PZ.filter(z=>dist(z.k)<dist(k)-0.5).reduce((a,z)=>a+z.min,0);
 const etaRaw=km=>startDay+ +st.value+dist(km)/ +sp.value*60+chBefore(km)*CHM+pzBefore(km);
@@ -202,7 +204,7 @@ try{const o=JSON.parse(localStorage.getItem(PKEY)||'null');if(o&&o.leg===(LEG.id
 if(D.fix){const t=parseN(D.fix.t);if((!POS||POS.t<t)&&nowMin()-t<18*60&&nowMin()>=t)POS={leg:LEG.id||'',k:D.fix.k,t,gps:'',note:D.fix.note||'Meldung'}}
 const posOff=()=>POS?POS.t-etaRaw(POS.k):0;
 const eta=km=>etaRaw(km)+(POS&&dist(km)<dist(POS.k)-0.5?0:posOff()); // zurückliegende Abschnitte: Planzeit
-const endK=DIR>0?D.routeKm:0;
+const endK=K1;
 const kmTo=k=>k;
 const wxAt=(w,min)=>{const i=Math.round((min-parseN(w.t0))/60);const j=Math.max(0,Math.min(w.T.length-1,i));return{T:w.T[j],S:w.S[j],P:w.P[j],G:w.G[j],C:w.C[j],clamped:i!==j}};
 const wxOf=sn=>sn.wx||D.snaps[D.snaps.length-1].wx;
@@ -232,7 +234,7 @@ let secs=[],secLines=[],wxM=[];
 const isHot=i=>/Olycka|Avstängning|Hinder|Bärgning|Djur/.test(i.type+' '+(i.detail||''));
 const IT={'Djur på vägen':'Tiere auf der Fahrbahn','Olycka':'Unfall','Avstängning':'Sperrung','Vägarbete':'Baustelle','Sprängningsarbete':'Sprengarbeiten (kurze Vollsperrungen möglich)','Hinder':'Hindernis','Bärgning':'Bergung'};
 const incType=i=>(i.detail&&i.detail!==i.type?(IT[i.type]||i.type)+' – '+de(i.detail):IT[i.type]||de(i.type));
-const prepSecs=sn=>sn.secs.map(s=>({...s,sv:sev(s)})).sort((a,b)=>a.k1-b.k1);
+const prepSecs=sn=>sn.secs.filter(s=>inLeg(s.k1,s.k2)).map(s=>({...s,sv:sev(s)})).sort((a,b)=>a.k1-b.k1);
 function drawSnap(){
   const sn=cur();gV.clearLayers();gW.clearLayers();gX.clearLayers();gI.clearLayers();
   secs=prepSecs(sn);
@@ -250,9 +252,9 @@ function draw(){
   let minT=99,minAt='',dayKm=0,dk=0;
   const sn=cur();
   const WX=DIR>0?wxOf(sn):[...wxOf(sn)].reverse();
-  WX.forEach((w,i)=>{const t=eta(w.km),x=wxAt(w,t);if(x.T<minT){minT=x.T;minAt=fmt(t)}
+  WX.forEach((w,i)=>{const t=eta(w.km),x=wxAt(w,t),on=inLeg(w.km,w.km);if(on&&x.T<minT){minT=x.T;minAt=fmt(t)}
     wxM[DIR>0?i:WX.length-1-i].setStyle({fillColor:x.S>0.2?'#ff5c8a':tcol(x.T)}).bindPopup(`<b>km ${Math.round(w.km)} · ${fmt(t)} Uhr</b><br>${esc(wxTxt(w,t))}${x.clamped?'<br><small>außerhalb der Prognose</small>':''}`);
-    const nx=WX[i+1];if(nx){const seg=Math.abs(nx.km-w.km);if(light(w,t))dayKm+=seg;dk+=seg}});
+    const nx=WX[i+1];if(nx&&on&&inLeg(nx.km,nx.km)){const seg=Math.abs(nx.km-w.km);if(light(w,t))dayKm+=seg;dk+=seg}});
   secLines.forEach((l,i)=>{const s=secs[i],w=nearWx(s.k1),t=eta(s.k1);l.bindPopup(`<b>${esc(s.name)}</b><br>${esc(de(s.status))}: ${esc(de(s.cond))} <small>(seit ${esc(s.since)})</small>${s.act?'<br><small>'+esc(de(s.act))+'</small>':''}<br>Durchfahrt ca. ${fmt(t)} · ${esc(wxTxt(w,t))}`)});
   const bad=secs.filter(s=>s.sv>0).length;
   $('fSec').textContent=bad+' / '+secs.length;
@@ -262,7 +264,7 @@ function draw(){
   const spd=+sp.value;$('fDay').textContent=(dayKm/spd).toFixed(1).replace('.',',')+' h';
   const w0=sn.warns.find(w=>w.route);
   const RT=`${LEG.from}–${LEG.to}`;
-  const cov=secs.reduce((a,s)=>a+Math.max(0,s.k2-s.k1),0)/D.routeKm;
+  const cov=secs.reduce((a,s)=>a+Math.max(0,Math.min(s.k2,Math.max(K0,K1))-Math.max(s.k1,Math.min(K0,K1))),0)/LEN;
   $('head').textContent=(bad?`${RT}: ${bad} von ${secs.length} Abschnitten mit Glätte oder Schnee`:cov<0.6?`${RT}: Straßenzustand nur für ${Math.round(cov*100)} % der Strecke gemeldet`:`${RT}: überwiegend normaler Straßenzustand`)+(bad&&cov<0.6?` (Meldungen nur für ${Math.round(cov*100)} % der Strecke)`:'');
   const chTxt=CH.length?` inkl. ${CH.length} Ladestopps (${CH.map(c=>(c.n||'km '+Math.round(dist(c.k)))+' '+fmt(eta(c.k)-0)).join(', ')})`:'';
   $('sub').textContent=(w0?`SMHI warnt: ${w0.ev} – ${w0.area} bis ${wEnd(w0)}. `:'Keine SMHI-Warnung auf der Route. ')+`Start ${fmtD(startDay+ +st.value)}, Ø ${spd} km/h → ${LEG.to} ca. ${fmt(arr)}${chTxt}. Kältester Punkt ca. ${Math.round(minT)} °C um ${minAt}.`;
@@ -311,7 +313,7 @@ S.addEventListener('change',e=>setSnap(e.target.value));R.addEventListener('inpu
 $('trend').addEventListener('click',e=>{const b=e.target.closest('button');if(b)setSnap(b.dataset.i)});
 st.addEventListener('input',draw);sp.addEventListener('input',draw);
 {let pick=false,youM=null;const MB=$('meB'),MX=$('meX'),MO=$('meO'),ME=$('map');
- const kAtNow=()=>{const n=nowMin();if(n<eta(DIR>0?0:D.routeKm)||n>eta(endK))return null;let lo=0,hi=D.routeKm;for(let i=0;i<40;i++){const m=(lo+hi)/2;eta(DIR>0?m:D.routeKm-m)<n?lo=m:hi=m}return DIR>0?lo:D.routeKm-lo};
+ const kAtNow=()=>{const n=nowMin();if(n<eta(K0)||n>eta(endK))return null;let lo=0,hi=LEN;for(let i=0;i<40;i++){const m=(lo+hi)/2;eta(DIR>0?K0+m:K0-m)<n?lo=m:hi=m}return DIR>0?K0+lo:K0-lo};
  const upd=()=>{const k=kAtNow();
   if(k==null){if(youM){map.removeLayer(youM);youM=null}}
   else{const ll=at(k);if(!youM)youM=L.marker(ll,{zIndexOffset:2000,interactive:true,icon:L.divIcon({className:'',html:'<div class="youx"></div>',iconSize:[24,24],iconAnchor:[12,12]})}).addTo(map);else youM.setLatLng(ll);

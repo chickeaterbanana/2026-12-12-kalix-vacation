@@ -34,6 +34,9 @@ def active(now=None, cfg=None):
         leg['nextTitle'] = nx['title'] if nx else ''
         if nx and 'charge' in nx:
             leg['charge'] = nx['charge']
+        for key in ('startAt', 'endAt', 'from', 'to'):  # Teilstrecke der nächsten Fahrt übernehmen
+            if nx and nx.get(key):
+                leg[key] = nx[key]
         leg['nextDepart'] = nx.get('depart') if nx else None
     else:
         start = dt.datetime.fromisoformat(leg['depart'])

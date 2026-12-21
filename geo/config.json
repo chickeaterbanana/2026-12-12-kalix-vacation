@@ -32,24 +32,41 @@
    "from": "Kalix",
    "to": "Stockholm",
    "next": "rueck1",
-   "until": "2026-12-23T23:59",
+   "until": "2026-12-22T09:29",
    "speed": 80
   },
   {
    "id": "rueck1",
    "route": "north",
    "dir": -1,
-   "title": "Rückfahrt Kalix → Stockholm",
+   "title": "Rückfahrt 1: Kalix → Örnsköldsvik (Scandic)",
    "from": "Kalix",
-   "to": "Stockholm",
-   "depart": "2026-12-24T05:30",
-   "until": "2026-12-24T23:59",
+   "to": "Örnsköldsvik",
+   "endAt": "Örnsköldsvik",
+   "depart": "2026-12-22T09:30",
+   "until": "2026-12-22T23:59",
    "charge": [
-    "Sundsvall",
-    "Umeå",
     "Skellefteå"
    ],
-   "speed": 80
+   "speed": 80,
+   "note": "Abfahrt Di 22.12. zwischen 09 und 10 Uhr (Plan 09:30) mit vollem Akku aus Kalix. Glätte zwischen Kalix und Töre beachten. Übernachtung Scandic Örnsköldsvik."
+  },
+  {
+   "id": "rueck1b",
+   "route": "north",
+   "dir": -1,
+   "title": "Rückfahrt 2: Örnsköldsvik → Stockholm (Nacka)",
+   "from": "Örnsköldsvik",
+   "to": "Stockholm",
+   "startAt": "Örnsköldsvik",
+   "depart": "2026-12-23T08:30",
+   "until": "2026-12-23T23:59",
+   "charge": [
+    "Sundsvall",
+    "Uppsala"
+   ],
+   "speed": 80,
+   "note": "Abfahrt Mi 23.12. ca. 08–09 Uhr (Plan 08:30) in Örnsköldsvik. Ladestand bei Abfahrt hängt davon ab, ob in Örnsköldsvik geladen wird (keine IONITY dort). Zusätzliche Nacht 23.→24.12. in Nacka."
   },
   {
    "id": "sthlm",
@@ -97,5 +114,6 @@
  "_charge": "charge: Liste von Ortsnamen aus static*.json (IONITY-Standorte) oder Zahl n = n Stopps gleichmäßig verteilt (Ort laut IONITY-App wählen). Nutzerwunsch 12.12.: mit 3 Stopps je Etappe planen.",
  "_pause": "pause: feste Unterbrechungen (z. B. Fähre inkl. Wartezeit) mit Ort aus static*.json und Minuten",
  "_speed": "speed: Vorgabe Ø-Tempo in km/h (Schieber in der Karte). Nord-E4 im Winter 80, Süd (Autobahn SE/DK/DE) 95 nach gemessenen 94 km/h am 11.12.",
- "_fix": "fix (optional je Fahrt): echte Position {t: Ortszeit, k: Routen-km oder at: Ort, note}. Karte (blauer Punkt, Zeiten) und Beurteilung rechnen 18 h lang ab dort statt ab Fahrplan; eine neuere 'Ich bin hier'-Position im Browser gewinnt. Bei neuer Meldung einfach t/k ersetzen."
+ "_fix": "fix (optional je Fahrt): echte Position {t: Ortszeit, k: Routen-km oder at: Ort, note}. Karte (blauer Punkt, Zeiten) und Beurteilung rechnen 18 h lang ab dort statt ab Fahrplan; eine neuere 'Ich bin hier'-Position im Browser gewinnt. Bei neuer Meldung einfach t/k ersetzen.",
+ "_startAt": "startAt/endAt (optional je Fahrt): Ortsname aus static*.json, an dem die Fahrt beginnt bzw. endet, wenn sie nur einen Teil der Route fährt (Standard: ganze Route in Richtung dir)."
 }

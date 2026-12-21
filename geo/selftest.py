@@ -7,10 +7,11 @@ Aufruf (Repo-Wurzel): python3 -I geo/selftest.py [JJJJ-MM-TTTHH:MM ...]
 import glob, gzip, json, os, re, shutil, subprocess, sys, tempfile
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-TIMES = sys.argv[1:] or ['2026-12-13T19:30', '2026-12-15T12:00', '2026-12-21T10:00', '2026-12-23T22:00',
-                         '2026-12-24T09:00', '2026-12-25T12:00', '2026-12-26T12:00', '2026-12-27T10:00']
-EXPECT = {'2026-12-13T19:30': 'hin', '2026-12-15T12:00': 'kalix', '2026-12-21T10:00': 'kalix', '2026-12-23T22:00': 'kalix',
-          '2026-12-24T09:00': 'rueck1', '2026-12-25T12:00': 'sthlm', '2026-12-26T12:00': 'rueck2', '2026-12-27T10:00': 'hasloh'}
+TIMES = sys.argv[1:] or ['2026-12-13T19:30', '2026-12-15T12:00', '2026-12-21T20:00', '2026-12-22T12:00',
+                         '2026-12-23T02:00', '2026-12-23T12:00', '2026-12-25T12:00', '2026-12-26T12:00', '2026-12-27T10:00']
+EXPECT = {'2026-12-13T19:30': 'hin', '2026-12-15T12:00': 'kalix', '2026-12-21T20:00': 'kalix', '2026-12-22T12:00': 'rueck1',
+          '2026-12-23T02:00': 'rueck1b', '2026-12-23T12:00': 'rueck1b', '2026-12-25T12:00': 'sthlm',
+          '2026-12-26T12:00': 'rueck2', '2026-12-27T10:00': 'hasloh'}
 bad = 0
 with tempfile.TemporaryDirectory() as tmp:
     rep = os.path.join(tmp, 'r')

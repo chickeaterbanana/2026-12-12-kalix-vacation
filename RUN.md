@@ -29,8 +29,13 @@ Commits und Pushes auf `main` sind von Bjarne freigegeben, keine Rückfrage nöt
    Unfälle/Sperrungen, und vor allem Reichweite und Ladestopps: Fahrzeug ist der NEUE BMW i3 50 xDrive (Neue Klasse),
    ca. 108,7 kWh netto, bis 400 kW Ladeleistung; Bjarnes realer Verbrauch ca. 21 kWh/100 km, bei −15 °C
    24–25 kWh/100 km, also ca. 350 km je Ladeetappe 10–80 % bei Frost (Hamburg–Stockholm: 3 Stopps).
-   Start 13.12. mit 100 % (App 12.12. 18:10: 96 %, Anzeige 574 km Reichweite, 100 % um 18:55), die erste
-   Etappe darf also länger sein als 350 km.
+   **Rückfahrt seit 21.12. in zwei Tagen** (Bjarne, 21.12.): Di 22.12. Kalix ab 09–10 Uhr (Plan 09:30) mit vollem Akku,
+   IONITY Skellefteå, Übernachtung Scandic Örnsköldsvik (~445 km). Mi 23.12. Örnsköldsvik ab ~08:30, IONITY Sundsvall und
+   Uppsala, Ziel Nacka (~524 km), zusätzliche Nacht 23.→24.12. in Nacka. **Ladestand am Mi prüfen:** Skellefteå→Örnsköldsvik
+   ~245 km; mit 80 % ab Skellefteå kommt man bei Frost mit ~25 % an, das reicht nicht sicher für 150 km bis Sundsvall.
+   In Örnsköldsvik gibt es keine IONITY (andere Schnelllader dort laut Open Charge Map, unbestätigt) – also in Skellefteå
+   höher laden oder in Örnsköldsvik laden; das in der Beurteilung offen ansprechen, solange nichts anderes bekannt ist.
+   Kalix–Töre war am 21.12. glatt.
    Prüfen, ob Zahl und Abstand der eingeplanten IONITY-Stopps (25 min) dazu passen und ob die Säulen auf
    der Route liegen. Passt der Plan nicht (z. B. zu wenige Ladestopps), das klar sagen und
    „bad“ setzen. Konfidenz = wie sicher du dir bei dieser Einschätzung bist. Im Aufenthalt: Beurteilung der
@@ -67,7 +72,7 @@ https://claude.ai/artifact/LShw4RWnZj17h1ycmv8ieM; was dort steht, hat Vorrang.
 - **Code-Änderungen an geo/** nur nach `python3 -I geo/selftest.py` (baut in einer Kopie für 8 Zeitpunkte 13.–27.12.).
 
 ## Reiseabschnitte (seit 12.12. abends)
-- `geo/config.json` → `legs`: hin (13.12. 06:30 Stockholm→Kalix), kalix (Aufenthalt bis 23.12., Vorschau auf rueck1 ab 72 h vorher), rueck1 (24.12. 05:30 Kalix→Stockholm, bis 24.12. 23:59), sthlm (Aufenthalt Nacka, Vorschau auf rueck2), rueck2 (26.12. 09:00 Stockholm→Hasloh über Øresund- und Storebælt-Brücke, Jütland, A7; Ankunft spätestens 22:00; bis 27.12. 03:59), hasloh (angekommen, Hinweis Sixt-Rückgabe 13:30; keine SMHI-Prognose in DE). `geo/legs.py` wählt den aktiven Abschnitt nach Uhrzeit; fetch.py und build.py nutzen dessen Route.
+- `geo/config.json` → `legs`: hin (13.12. 06:30 Stockholm→Kalix), kalix (Aufenthalt bis 22.12. 09:29, Vorschau auf rueck1 ab 72 h vorher), rueck1 (Di 22.12. 09:30 Kalix→Örnsköldsvik, Laden Skellefteå, bis 22.12. 23:59), rueck1b (Mi 23.12. 08:30 Örnsköldsvik→Stockholm/Nacka, Laden Sundsvall und Uppsala, bis 23.12. 23:59; nachts davor zeigt die Karte schon diese Fahrt), sthlm (Aufenthalt Nacka, Vorschau auf rueck2), rueck2 (26.12. 09:00 Stockholm→Hasloh über Øresund- und Storebælt-Brücke, Jütland, A7; Ankunft spätestens 22:00; bis 27.12. 03:59), hasloh (angekommen, Hinweis Sixt-Rückgabe 13:30; keine SMHI-Prognose in DE). Teilstrecken über `startAt`/`endAt` (Ortsname aus static*.json); die Karte rechnet Zeiten, Abschnitte, Tiefstwert und Tageslicht nur für diese Teilstrecke. `geo/legs.py` wählt den aktiven Abschnitt nach Uhrzeit; fetch.py und build.py nutzen dessen Route.
 - Route `north`: static/pts/sections.json (OSRM). Route `south`: *_south.json, **Näherung aus Wegpunkten** (OSRM war nicht erreichbar), km auf die gemessenen 1.054 km skaliert. SMHI-Punkte in DK/DE dürfen fehlen (fetch.py überspringt sie).
 - Ladestopps (`charge`, 3 je Etappe à `chargeMin` 25 min, IONITY), optionale feste Pausen (`pause`, z. B. Fähre), Ø-Tempo-Vorgabe (`speed`) fließen in die Durchfahrtszeiten.
 - Testen ohne Netz: Rohdaten nach work/in_* kopieren und `KALIX_NOW=2026-12-21T10:00 python3 -I geo/build.py --no-append` in einer **Kopie** des Repos (build.py dünnt data/raw aus).
