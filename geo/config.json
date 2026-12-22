@@ -51,7 +51,12 @@
     "Umeå"
    ],
    "speed": 80,
-   "note": "Abfahrt Di 22.12. zwischen 09 und 10 Uhr (Plan 09:30) mit ca. 59 % ab Hotel (App-Stand 19.12. 16:13, seitdem eher etwas weniger). Das reicht bei Frost nicht sicher bis Skellefteå (200 km, ca. 45–50 % Verbrauch), deshalb zuerst IONITY Töre (26 km) auf 80 %. Glätte Kalix–Töre. Zusätzlich IONITY Umeå auf ca. 80 % (Bjarne 21.12.), damit am Mi genug Akku bis Sundsvall bleibt (Ankunft Örnsköldsvik ca. 55 %). Übernachtung Scandic Örnsköldsvik."
+   "note": "Abfahrt Di 22.12. zwischen 09 und 10 Uhr (Plan 09:30) mit ca. 59 % ab Hotel (App-Stand 19.12. 16:13, seitdem eher etwas weniger). Das reicht bei Frost nicht sicher bis Skellefteå (200 km, ca. 45–50 % Verbrauch), deshalb zuerst IONITY Töre (26 km) auf 80 %. Glätte Kalix–Töre. Zusätzlich IONITY Umeå auf ca. 80 % (Bjarne 21.12.), damit am Mi genug Akku bis Sundsvall bleibt (Ankunft Örnsköldsvik ca. 55 %). Übernachtung Scandic Örnsköldsvik.",
+   "fix": {
+    "t": "2026-12-22T10:25",
+    "k": 943.4,
+    "note": "Fotos 10:14–10:25: an IONITY Töre (60 m), Akku 66 %, −7 °C, bisher 24,9 km mit 25,2 kWh/100 km (Start am Hotel also eher ~72 %, nicht 59 %). Navi ohne Umeå: Skellefteå 172 km an 12:18 mit 31 %, dort auf 65 % (11 min), Örnsköldsvik 15:27 mit nur 15 %. Plan bleibt Skellefteå + Umeå (Bjarne 21.12.), damit am Mi genug Akku bis Sundsvall bleibt; mit Umeå-Stopp Ankunft entsprechend später"
+   }
   },
   {
    "id": "rueck1b",
