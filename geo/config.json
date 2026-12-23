@@ -66,13 +66,13 @@
    "from": "Örnsköldsvik",
    "to": "Stockholm",
    "startAt": "Örnsköldsvik",
-   "depart": "2026-12-23T08:30",
+   "depart": "2026-12-23T10:05",
    "until": "2026-12-23T23:59",
    "charge": [
     "Sundsvall"
    ],
    "speed": 80,
-   "note": "Abfahrt Mi 23.12. ca. 08–09 Uhr (Plan 08:30) in Örnsköldsvik. ANNAHME: Start mit ~100 % (seit 22.12. 17:44 AC-Laden mit ~21 kW am Hotel; Akkustand nicht gemeldet). Gemessen 22.12.: 20,3–21,5 kWh/100 km bei −7 °C. 524 km brauchen ~110 kWh, also ein Stopp: IONITY Sundsvall (150 km, Ankunft ~70 %), dort kurz auf ~85–90 % (ca. 10 min), Ankunft Nacka mit ~15–20 %. Uppsala nur als Reserve. Zusätzliche Nacht 23.→24.12. in Nacka."
+   "note": "Abfahrt Mi 23.12. ca. 10:05 (Bjarne 09:52: „starten in 10–20 min“) in Örnsköldsvik. ANNAHME: Start mit ~100 % (seit 22.12. 17:44 AC-Laden mit ~21 kW am Hotel; Akkustand nicht gemeldet). Gemessen 22.12.: 20,3–21,5 kWh/100 km bei −7 °C. 524 km brauchen ~110 kWh, also ein Stopp: IONITY Sundsvall (150 km, Ankunft ~70 %), dort kurz auf ~85–90 % (ca. 10 min), Ankunft Nacka mit ~15–20 %. Uppsala nur als Reserve. Zusätzliche Nacht 23.→24.12. in Nacka."
   },
   {
    "id": "sthlm",
