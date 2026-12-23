@@ -62,17 +62,30 @@
    "id": "rueck1b",
    "route": "north",
    "dir": -1,
-   "title": "Rückfahrt 2: Örnsköldsvik → Stockholm (Nacka)",
+   "title": "Rückfahrt 2: Örnsköldsvik → Gävle (Best Western City)",
    "from": "Örnsköldsvik",
-   "to": "Stockholm",
+   "to": "Gävle",
    "startAt": "Örnsköldsvik",
-   "depart": "2026-12-23T10:05",
+   "depart": "2026-12-23T10:40",
    "until": "2026-12-23T23:59",
-   "charge": [
-    "Sundsvall"
-   ],
+   "charge": [],
    "speed": 80,
-   "note": "Abfahrt Mi 23.12. ca. 10:05 (Bjarne 09:52: „starten in 10–20 min“) in Örnsköldsvik. ANNAHME: Start mit ~100 % (seit 22.12. 17:44 AC-Laden mit ~21 kW am Hotel; Akkustand nicht gemeldet). Gemessen 22.12.: 20,3–21,5 kWh/100 km bei −7 °C. 524 km brauchen ~110 kWh, also ein Stopp: IONITY Sundsvall (150 km, Ankunft ~70 %), dort kurz auf ~85–90 % (ca. 10 min), Ankunft Nacka mit ~15–20 %. Uppsala nur als Reserve. Zusätzliche Nacht 23.→24.12. in Nacka."
+   "note": "Abfahrt Mi 23.12. ca. 10:40 in Örnsköldsvik mit 100 % (Bjarne), Navi 10:35: Best Western Hotel City Gävle, 363 km, an 14:41 mit 26 %, ohne Ladestopp. Übernachtung Gävle statt Nacka (aus Navi-Ziel geschlossen). In Gävle laden: IONITY Gävle Hagaström (Circle K, Johanneslötsvägen 25, E4/E16, 6×350 kW) oder Hotel (Tesla Destination 11 kW, nur mit Reservierung, +46 26 612600).",
+   "endAt": "Gävle"
+  },
+  {
+   "id": "rueck1c",
+   "route": "north",
+   "dir": -1,
+   "title": "Rückfahrt 3: Gävle → Stockholm (Nacka)",
+   "from": "Gävle",
+   "to": "Stockholm",
+   "startAt": "Gävle",
+   "depart": "2026-12-24T10:00",
+   "until": "2026-12-24T23:59",
+   "charge": [],
+   "speed": 85,
+   "note": "Do 24.12., Abfahrt vorgeschlagen 10:00 (noch nicht bestätigt). ~170 km. Mit 26 % Ankunftsakku reicht es nicht bis Nacka (~36 kWh ≈ 33 %): vorher in Gävle laden, am besten abends oder morgens IONITY Gävle Hagaström auf ~70–80 %. ProfilHotels Nacka Check-in ab 15 Uhr."
   },
   {
    "id": "sthlm",
