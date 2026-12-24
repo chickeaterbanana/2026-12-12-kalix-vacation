@@ -190,5 +190,11 @@
   "area": "Norra Kvarken",
   "what": "Freitagnachmittag (25.12.): Süd 14–17 m/s, am Freitagabend nachlassend.",
   "affect": "Besatzung und Schiff auf viel Wind und Seegang vorbereiten und abwägen, ob ein Auslaufen sinnvoll ist. Böen sind oft deutlich stärker als der Mittelwind."
+ },
+ "10939": {
+  "ev": "Mittelwind auf See – Starkwind 14–17 m/s (Gelb)",
+  "area": "Südliche Bottensee (Södra Bottenhavet)",
+  "what": "Später Freitagnachmittag (25.12.): Süd 14–17 m/s.",
+  "affect": "Besatzung und Schiff auf viel Wind und Seegang vorbereiten und abwägen, ob ein Auslaufen sinnvoll ist. Böen sind oft deutlich stärker als der Mittelwind."
  }
 }
