@@ -82,48 +82,42 @@
    "to": "Stockholm",
    "startAt": "Gävle",
    "depart": "2026-12-24T10:00",
-   "until": "2026-12-24T23:59",
+   "until": "2026-12-24T12:29",
    "charge": [],
    "speed": 85,
-   "note": "Do 24.12., Abfahrt vorgeschlagen 10:00 (noch nicht bestätigt). ~170 km. Mit 26 % Ankunftsakku reicht es nicht bis Nacka (~36 kWh ≈ 33 %): vorher in Gävle laden, am besten abends oder morgens IONITY Gävle Hagaström auf ~70–80 %. ProfilHotels Nacka Check-in ab 15 Uhr."
-  },
-  {
-   "id": "sthlm",
-   "route": "south",
-   "dir": 1,
-   "mode": "stay",
-   "title": "Aufenthalt in Stockholm (Nacka)",
-   "place": "Stockholm",
-   "from": "Stockholm",
-   "to": "Hasloh",
-   "next": "rueck2",
-   "until": "2026-12-26T08:59",
-   "speed": 95
+   "note": "Do 24.12. ab Gävle; Nacka ausgelassen, direkt weiter nach Süden (siehe rueck2)."
   },
   {
    "id": "rueck2",
    "route": "south",
    "dir": 1,
-   "title": "Rückfahrt Stockholm → Hasloh (Øresund, Storebælt)",
+   "title": "Rückfahrt 4: südlich Stockholm → Flensburg (Øresund, Storebælt)",
    "from": "Stockholm",
-   "to": "Hasloh",
-   "depart": "2026-12-26T09:00",
-   "until": "2026-12-27T03:59",
+   "to": "Flensburg",
+   "endAt": "Flensburg",
+   "depart": "2026-12-24T12:40",
+   "until": "2026-12-25T05:59",
    "charge": 3,
-   "speed": 95
+   "speed": 95,
+   "fix": {
+    "t": "2026-12-24T12:38",
+    "k": 39,
+    "note": "Foto 12:38: Tankstelle an E4/E20 (vermutlich bei Södertälje), heute 207,2 km ab Gävle, 21,4 kWh/100 km, 4 °C; Navi noch 971 km, an 23:33 (Ziel nicht sichtbar, 971 km passt eher zu Hasloh als zu Flensburg ~885 km). Akkustand unbekannt. Bjarne 12:39: „Vermutlich fahren wir bis Flensburg durch“ (noch nicht fest)"
+   },
+   "note": "Do 24.12. ohne Halt in Nacka weiter Richtung Flensburg über Øresund- und Storebæltbrücke. Ladestopps IONITY laut App (3 gleichmäßig verteilt). Übernachtung unterwegs offen (Vorschlag Helsingborg/Malmö)."
   },
   {
    "id": "hasloh",
    "route": "south",
    "dir": -1,
    "mode": "stay",
-   "title": "Angekommen in Hasloh",
+   "title": "Nach der Ankunft (Flensburg / Hasloh)",
    "place": "Hasloh",
    "from": "Hasloh",
    "to": "Stockholm",
    "until": "2026-12-27T23:59",
    "speed": 95,
-   "note": "Reise fast geschafft: Sixt-Rückgabe Hamburg Flughafen 27.12. um 13:30. Für Deutschland liefert SMHI keine Prognose."
+   "note": "Ankunft Flensburg geplant in der Nacht 24./25.12.; weiterer Plan bis zur Sixt-Rückgabe Hamburg Flughafen 27.12. 13:30 offen. Für Deutschland liefert SMHI keine Prognose."
   }
  ],
  "previewH": 72,
