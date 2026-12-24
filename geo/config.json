@@ -97,14 +97,18 @@
    "endAt": "Flensburg",
    "depart": "2026-12-24T12:40",
    "until": "2026-12-25T05:59",
-   "charge": 3,
+   "charge": [
+    "Norrköping",
+    "Ljungby",
+    "Korsør"
+   ],
    "speed": 95,
    "fix": {
     "t": "2026-12-24T12:38",
     "k": 39,
     "note": "Foto 12:38: Tankstelle an E4/E20 (vermutlich bei Södertälje), heute 207,2 km ab Gävle, 21,4 kWh/100 km, 4 °C; Navi noch 971 km, an 23:33 (Ziel nicht sichtbar, 971 km passt eher zu Hasloh als zu Flensburg ~885 km). Akkustand unbekannt. Bjarne 12:39: „Vermutlich fahren wir bis Flensburg durch“ (noch nicht fest)"
    },
-   "note": "Do 24.12. ohne Halt in Nacka weiter Richtung Flensburg über Øresund- und Storebæltbrücke. Ladestopps IONITY laut App (3 gleichmäßig verteilt). Übernachtung unterwegs offen (Vorschlag Helsingborg/Malmö)."
+   "note": "Do 24.12. ohne Halt in Nacka weiter Richtung Flensburg über Øresund- und Storebæltbrücke. Ladestopps IONITY laut App (3 gleichmäßig verteilt). Übernachtung unterwegs offen (Vorschlag Helsingborg/Malmö). IONITY (Adressen laut Verzeichnissen, nicht live geprüft): 1) Norrköping, Gröndalsgatan (Alt.: IONITY Södertälje sofort); 2) Ljungby Syd, Ringvägen 1 (Alt.: Jönköping Elmiavägen, Värnamo, Helsingborg Rusthållsgatan 51); 3) Korsør, Energivej 4 (Alt.: Nyborg Storebæltsvej 1, Aabenraa Egevej 6)."
   },
   {
    "id": "hasloh",
