@@ -196,5 +196,11 @@
   "area": "Südliche Bottensee (Södra Bottenhavet)",
   "what": "Später Freitagnachmittag (25.12.): Süd 14–17 m/s.",
   "affect": "Besatzung und Schiff auf viel Wind und Seegang vorbereiten und abwägen, ob ein Auslaufen sinnvoll ist. Böen sind oft deutlich stärker als der Mittelwind."
+ },
+ "10938": {
+  "ev": "Plötzliche Straßenglätte (Gelb)",
+  "area": "Großer Teil der Küste im mittleren und nördlichen Norrland",
+  "what": "Freitagabend (25.12.): Glättegefahr, weil nasse Straßen beim Aufklaren schnell gefrieren, kurz nachdem nasser Niederschlag gefallen oder auf der Straße geschmolzen ist. Der genaue Zeitpunkt ist unsicher; zuerst gefrieren die Straßen voraussichtlich im Westen des Gebiets.",
+  "affect": "Vorsichtig und angepasst fahren, mehr Fahrzeit einplanen. Verspätungen oder Ausfälle im öffentlichen Verkehr möglich. Auch Geh- und Radwege können glatt sein."
  }
 }
