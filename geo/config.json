@@ -114,9 +114,9 @@
    "id": "rueck3",
    "route": "south",
    "dir": 1,
-   "title": "Rückfahrt 5: Aabenraa → Hamburg/Hasloh (25.12.)",
+   "title": "Rückfahrt 5: Aabenraa → Scandinavian Park → Rantrum → Tante Henni Hasloh (25.12.)",
    "from": "Aabenraa",
-   "to": "Hasloh",
+   "to": "Hasloh (Camping Tante Henni)",
    "depart": "2026-12-25T13:45",
    "until": "2026-12-25T21:59",
    "charge": [],
@@ -126,7 +126,7 @@
     "at": "Aabenraa",
     "note": "Foto 13:43: am Laden bei Circle K, Egevej, Aabenraa (E45 Ausfahrt 70b Aabenraa N); Navi-Ankunft 16:29, Ziel nicht sichtbar (passt zu Hasloh/Hamburg inkl. Laden)"
    },
-   "note": "Fr 25.12. Weiterfahrt Richtung Hamburg; Ort, Ziel und Akkustand nicht gemeldet. Sixt-Rückgabe Hamburg Flughafen 27.12. 13:30."
+   "note": "Route Bjarne 25.12. 13:44: Aabenraa → Scandinavian Park (Handewitt bei Flensburg) → Rantrum bei Husum → Camping Tante Henni, Hasloh, also ab Flensburg über Husum, Heide, A23 statt A7 (keine Rader Hochbrücke). ACHTUNG: Kartenlinie und Durchfahrtszeiten folgen weiter der A7-Näherung; echte Strecke ca. 205 km, reine Fahrzeit ca. 2,5 h, Aufenthalte kommen dazu. SMHI-Punkte Husum/Heide/Itzehoe/Pinneberg 25.12. 14–19 Uhr: 9–11 °C, trocken, Sicht 3–5,5 km, kein Nebel. Akkustand unbekannt."
   },
   {
    "id": "hasloh",
