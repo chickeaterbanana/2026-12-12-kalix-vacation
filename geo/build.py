@@ -437,7 +437,7 @@ if _fx and _fx.get('t') and (_fx.get('k') is not None or _fx.get('at') in PLACEK
     if dt.timedelta(0) <= NOW.astimezone(LEGS.TZ).replace(tzinfo=None) - _ft <= dt.timedelta(hours=18):
         _fk = float(_fx['k']) if _fx.get('k') is not None else PLACEK[_fx['at']]
         D['fix'] = {'t': _fx['t'], 'k': _fk, 'note': _fx.get('note', '')}
-D['pause'] = [{'n': x['n'], 'k': PLACEK[x['at']], 'min': x['min']} for x in LEG.get('pause', []) if x['at'] in PLACEK]
+D['pause'] = [{'n': x['n'], 'k': PLACEK[x['at']], 'min': x['min'], 'why': x.get('why')} for x in LEG.get('pause', []) if x['at'] in PLACEK]
 # Teilstrecke (startAt/endAt = Ortsname): Fahrt beginnt/endet nicht am Routenende (z. B. Kalix → Örnsköldsvik)
 D['k0'] = PLACEK.get(LEG.get('startAt'), 0 if _dir > 0 else ST['routeKm'])
 D['k1'] = PLACEK.get(LEG.get('endAt'), ST['routeKm'] if _dir > 0 else 0)

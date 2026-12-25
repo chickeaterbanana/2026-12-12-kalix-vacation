@@ -228,7 +228,7 @@ const LC={RED:'#ff5c8a',ORANGE:'#ff9f45',YELLOW:'#ffd166'};
 const at=k=>route[idx(k)];
 for(const p of D.places){const m=L.circleMarker(at(p.k),{radius:p.big?3.5:2,color:'#fff',weight:1,fillColor:'#fff',fillOpacity:1,interactive:false}).addTo(gP);if(p.big)m.bindTooltip(esc(p.n),{permanent:true,direction:'left',className:'lbl',offset:[-6,0]})}
 for(const c of CH)L.marker(at(c.k),{zIndexOffset:500,icon:L.divIcon({className:'',html:'<div class="plug">⚡</div>',iconSize:[20,20],iconAnchor:[10,10]})}).bindPopup(()=>`<b>Ladestopp ${esc(c.n||'')}</b><br>${c.n?'IONITY':'IONITY in der Nähe laut App'} · km ${Math.round(dist(c.k))} ab ${esc(LEG.from)}<br>Ankunft ca. ${fmt(eta(c.k))}, weiter ca. ${fmt(eta(c.k)+CHM)}`).addTo(gP);
-for(const z of PZ)L.marker(at(z.k),{zIndexOffset:500,icon:L.divIcon({className:'',html:'<div class="plug" style="background:#8fd3ff">⛴</div>',iconSize:[20,20],iconAnchor:[10,10]})}).bindPopup(()=>`<b>${esc(z.n)}</b><br>${z.min} min eingeplant (Überfahrt und Wartezeit)<br>ca. ${fmt(eta(z.k))} Uhr`).addTo(gP);
+for(const z of PZ)L.marker(at(z.k),{zIndexOffset:500,icon:L.divIcon({className:'',html:'<div class="plug" style="background:#8fd3ff">'+(z.why?'↪':'⛴')+'</div>',iconSize:[20,20],iconAnchor:[10,10]})}).bindPopup(()=>`<b>${esc(z.n)}</b><br>${z.min} min eingeplant (${esc(z.why||'Überfahrt und Wartezeit')})<br>ca. ${fmt(eta(z.k))} Uhr`).addTo(gP);
 const gI=L.layerGroup().addTo(map);
 let secs=[],secLines=[],wxM=[];
 const isHot=i=>/Olycka|Avstängning|Hinder|Bärgning|Djur/.test(i.type+' '+(i.detail||''));

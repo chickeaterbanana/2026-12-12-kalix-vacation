@@ -126,7 +126,15 @@
     "at": "Aabenraa",
     "note": "Foto 13:43: am Laden bei Circle K, Egevej, Aabenraa (E45 Ausfahrt 70b Aabenraa N); Navi-Ankunft 16:29, Ziel nicht sichtbar (passt zu Hasloh/Hamburg inkl. Laden)"
    },
-   "note": "Navi-Route 13:44 ab Aabenraa (Laden, Display ca. 41 %): Scandinavian Park nach 37 km an 14:18 (48 %), Rantrum Nicolaus-Bachmann-Straße nach 84 km an 14:59 (40 %), Camping Tante Henni, Garstedter Weg 36a, Hasloh nach 217 km an 16:29 (15 %). Ab Rantrum ostwärts zur A7, dann A7 südwärts über die Rader Hochbrücke (ca. 15:35). Navi-Zeiten ohne Aufenthalt an den Zwischenzielen. Kartenlinie folgt der A7-Näherung ohne den Abstecher nach Rantrum."
+   "note": "Navi-Route 13:44 ab Aabenraa (Laden, Display ca. 41 %): Scandinavian Park nach 37 km an 14:18 (48 %), Rantrum Nicolaus-Bachmann-Straße nach 84 km an 14:59 (40 %), Camping Tante Henni, Garstedter Weg 36a, Hasloh nach 217 km an 16:29 (15 %). Ab Rantrum ostwärts zur A7, dann A7 südwärts über die Rader Hochbrücke (ca. 15:35). Navi-Zeiten ohne Aufenthalt an den Zwischenzielen. Kartenlinie folgt der A7-Näherung; der Abstecher nach Rantrum ist als 64-min-Zuschlag (pause bei Schleswig) eingerechnet, damit die Ankunft 16:29 wie im Navi stimmt. Beurteilung: 16:29 gilt NUR ohne Aufenthalt an den Zwischenzielen.",
+   "pause": [
+    {
+     "n": "Abstecher Scandinavian Park und Rantrum",
+     "at": "Schleswig",
+     "min": 64,
+     "why": "Mehrzeit des Umwegs laut Navi 13:44 (Ankunft Tante Henni 16:29 statt 15:25 über die direkte A7), ohne Aufenthalt"
+    }
+   ]
   },
   {
    "id": "hasloh",
