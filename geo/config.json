@@ -120,13 +120,13 @@
    "depart": "2026-12-25T13:45",
    "until": "2026-12-25T21:59",
    "charge": [],
-   "speed": 100,
+   "speed": 95,
    "fix": {
     "t": "2026-12-25T13:43",
     "at": "Aabenraa",
     "note": "Foto 13:43: am Laden bei Circle K, Egevej, Aabenraa (E45 Ausfahrt 70b Aabenraa N); Navi-Ankunft 16:29, Ziel nicht sichtbar (passt zu Hasloh/Hamburg inkl. Laden)"
    },
-   "note": "Route Bjarne 25.12. 13:44: Aabenraa → Scandinavian Park (Handewitt bei Flensburg) → Rantrum bei Husum → Camping Tante Henni, Hasloh, also ab Flensburg über Husum, Heide, A23 statt A7 (keine Rader Hochbrücke). ACHTUNG: Kartenlinie und Durchfahrtszeiten folgen weiter der A7-Näherung; echte Strecke ca. 205 km, reine Fahrzeit ca. 2,5 h, Aufenthalte kommen dazu. SMHI-Punkte Husum/Heide/Itzehoe/Pinneberg 25.12. 14–19 Uhr: 9–11 °C, trocken, Sicht 3–5,5 km, kein Nebel. Akkustand unbekannt."
+   "note": "Navi-Route 13:44 ab Aabenraa (Laden, Display ca. 41 %): Scandinavian Park nach 37 km an 14:18 (48 %), Rantrum Nicolaus-Bachmann-Straße nach 84 km an 14:59 (40 %), Camping Tante Henni, Garstedter Weg 36a, Hasloh nach 217 km an 16:29 (15 %). Ab Rantrum ostwärts zur A7, dann A7 südwärts über die Rader Hochbrücke (ca. 15:35). Navi-Zeiten ohne Aufenthalt an den Zwischenzielen. Kartenlinie folgt der A7-Näherung ohne den Abstecher nach Rantrum."
   },
   {
    "id": "hasloh",
