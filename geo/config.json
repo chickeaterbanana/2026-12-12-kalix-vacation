@@ -114,17 +114,17 @@
    "id": "rueck3",
    "route": "south",
    "dir": 1,
-   "title": "Rückfahrt 5: Raum Flensburg → Hamburg/Hasloh (25.12.)",
-   "from": "Flensburg (geschätzt)",
+   "title": "Rückfahrt 5: Aabenraa → Hamburg/Hasloh (25.12.)",
+   "from": "Aabenraa",
    "to": "Hasloh",
-   "depart": "2026-12-25T13:40",
+   "depart": "2026-12-25T13:45",
    "until": "2026-12-25T21:59",
    "charge": [],
    "speed": 100,
    "fix": {
-    "t": "2026-12-25T13:40",
-    "k": 940,
-    "note": "GESCHÄTZTE Position (nur aus Kilometerstand 7564 gegenüber 6663 bei Södertälje 24.12. 12:38, also +901 km; Umwege möglich): an einer Ladesäule, heute 316,6 km, 20,6 kWh/100 km, 9 °C, Navi-Ankunft 16:29 (Ziel nicht sichtbar)"
+    "t": "2026-12-25T13:43",
+    "at": "Aabenraa",
+    "note": "Foto 13:43: am Laden bei Circle K, Egevej, Aabenraa (E45 Ausfahrt 70b Aabenraa N); Navi-Ankunft 16:29, Ziel nicht sichtbar (passt zu Hasloh/Hamburg inkl. Laden)"
    },
    "note": "Fr 25.12. Weiterfahrt Richtung Hamburg; Ort, Ziel und Akkustand nicht gemeldet. Sixt-Rückgabe Hamburg Flughafen 27.12. 13:30."
   },
