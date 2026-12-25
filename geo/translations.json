@@ -208,5 +208,23 @@
   "area": "Küste Nord-Norrland: Norrbotten und Västerbotten ab Skellefteå nordwärts",
   "what": "Freitag (25.12.) tagsüber: Regen oder Schneeregen fällt auf Straßen unter 0 °C, dadurch Glatteisgefahr. Ab dem Abend können nasse Straßen zusätzlich überfrieren. Laut SMHI ist noch unsicher, welche der beiden Ursachen überwiegt.",
   "affect": "Vorsichtig und angepasst fahren, mehr Fahrzeit einplanen. Verspätungen oder Ausfälle im öffentlichen Verkehr möglich. Auch Geh- und Radwege können glatt sein."
+ },
+ "10941": {
+  "ev": "Mittelwind auf See – Starkwind 14–17 m/s (Gelb)",
+  "area": "Skagerrak",
+  "what": "Samstagvormittag (26.12.): Südwest 14–17 m/s.",
+  "affect": "Besatzung und Schiff auf viel Wind und Seegang vorbereiten und abwägen, ob ein Auslaufen sinnvoll ist. Böen sind oft deutlich stärker als der Mittelwind."
+ },
+ "10943": {
+  "ev": "Plötzliches Glatteis (Gelb)",
+  "area": "Nördlichstes Gävleborgs län, Teile von Jämtlands län sowie Västernorrlands län ohne die Küste",
+  "what": "Samstag (26.12.): Regen, der gefrierend sein kann, breitet sich von Süden aus und fällt auf gefrorene Straßen; verbreitet Glatteis möglich. Am Sonntagmorgen zieht der Regen nach Osten ab.",
+  "affect": "Vorsichtig fahren, Tempo an den Straßenzustand anpassen und mehr Fahrzeit einplanen. Verspätungen oder Ausfälle im öffentlichen Verkehr möglich. Auch Geh- und Radwege können glatt sein."
+ },
+ "10944": {
+  "ev": "Plötzliches Glatteis (Gelb)",
+  "area": "Östliches Västerbottens län (ohne Teile der Küste) und Küstenland von Norrbottens län",
+  "what": "Samstagabend (26.12.): Regen, der gefrierend oder mit Schnee vermischt sein kann, breitet sich von Süden aus und fällt auf gefrorene Straßen; verbreitet Glatteis möglich. Am Sonntagnachmittag zieht der Niederschlag nach Osten ab, danach klart es auf.",
+  "affect": "Vorsichtig fahren, Tempo an den Straßenzustand anpassen und mehr Fahrzeit einplanen. Verspätungen oder Ausfälle im öffentlichen Verkehr möglich. Auch Geh- und Radwege können glatt sein."
  }
 }
