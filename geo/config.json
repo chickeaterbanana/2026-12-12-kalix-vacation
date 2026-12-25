@@ -111,6 +111,24 @@
    "note": "Do 24.12. ohne Halt in Nacka weiter Richtung Flensburg über Øresund- und Storebæltbrücke. Ladestopps IONITY laut App (3 gleichmäßig verteilt). Übernachtung unterwegs offen (Vorschlag Helsingborg/Malmö). IONITY (Adressen laut Verzeichnissen, nicht live geprüft): 1) Norrköping, Gröndalsgatan (Alt.: IONITY Södertälje sofort); 2) Ljungby Syd, Ringvägen 1 (Alt.: Jönköping Elmiavägen, Värnamo, Helsingborg Rusthållsgatan 51); 3) Korsør, Energivej 4 (Alt.: Nyborg Storebæltsvej 1, Aabenraa Egevej 6)."
   },
   {
+   "id": "rueck3",
+   "route": "south",
+   "dir": 1,
+   "title": "Rückfahrt 5: Raum Flensburg → Hamburg/Hasloh (25.12.)",
+   "from": "Flensburg (geschätzt)",
+   "to": "Hasloh",
+   "depart": "2026-12-25T13:40",
+   "until": "2026-12-25T21:59",
+   "charge": [],
+   "speed": 100,
+   "fix": {
+    "t": "2026-12-25T13:40",
+    "k": 940,
+    "note": "GESCHÄTZTE Position (nur aus Kilometerstand 7564 gegenüber 6663 bei Södertälje 24.12. 12:38, also +901 km; Umwege möglich): an einer Ladesäule, heute 316,6 km, 20,6 kWh/100 km, 9 °C, Navi-Ankunft 16:29 (Ziel nicht sichtbar)"
+   },
+   "note": "Fr 25.12. Weiterfahrt Richtung Hamburg; Ort, Ziel und Akkustand nicht gemeldet. Sixt-Rückgabe Hamburg Flughafen 27.12. 13:30."
+  },
+  {
    "id": "hasloh",
    "route": "south",
    "dir": -1,
