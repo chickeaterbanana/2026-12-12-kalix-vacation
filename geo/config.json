@@ -141,13 +141,13 @@
    "route": "south",
    "dir": -1,
    "mode": "stay",
-   "title": "Nach der Ankunft (Flensburg / Hasloh)",
+   "title": "Nach der Ankunft in Hasloh",
    "place": "Hasloh",
    "from": "Hasloh",
    "to": "Stockholm",
    "until": "2026-12-27T23:59",
    "speed": 95,
-   "note": "Ankunft Flensburg geplant in der Nacht 24./25.12.; weiterer Plan bis zur Sixt-Rückgabe Hamburg Flughafen 27.12. 13:30 offen. Für Deutschland liefert SMHI keine Prognose."
+   "note": "Ziel am 25.12. war Camping Tante Henni, Hasloh (Navi-Ankunft 16:29 ohne Aufenthalt unterwegs); eine Ankunft ist nicht gemeldet. Nächster Termin: Sixt-Rückgabe Hamburg Flughafen So 27.12. 13:30 (ca. 20 km)."
   }
  ],
  "previewH": 72,
