@@ -230,55 +230,55 @@
  "10945": {
   "ev": "Mittelwind auf See – Starkwind 14–17 m/s (Gelb)",
   "area": "Mittlere Ostsee (Mellersta Östersjön)",
-  "what": "Samstagabend (26.12.): Süd 14–17 m/s. Später Sonntagnachmittag (27.12.) abnehmend.",
+  "what": "Süd 14–17 m/s. Sonntagabend (27.12.) abnehmend.",
   "affect": "Besatzung und Schiff auf viel Wind und Seegang vorbereiten und abwägen, ob ein Auslaufen sinnvoll ist. Böen sind oft deutlich stärker als der Mittelwind."
  },
  "10946": {
   "ev": "Mittelwind auf See – Starkwind 14–17 m/s (Gelb)",
   "area": "Schärenmeer (Skärgårdshavet)",
-  "what": "In der Nacht zu Sonntag (27.12.): Süd 14–17 m/s. Sonntagabend abnehmend.",
+  "what": "Süd oder Südwest 14–17 m/s. Sonntagabend (27.12.) abnehmend.",
   "affect": "Besatzung und Schiff auf viel Wind und Seegang vorbereiten und abwägen, ob ein Auslaufen sinnvoll ist. Böen sind oft deutlich stärker als der Mittelwind."
  },
  "10947": {
   "ev": "Mittelwind auf See – Starkwind 14–17 m/s (Gelb)",
   "area": "Finnischer Meerbusen (Finska viken)",
-  "what": "Später Samstagabend (26.12.): Süd 14–17 m/s.",
+  "what": "Süd 14–17 m/s. In der späten Nacht zu Montag (28.12.) abnehmend.",
   "affect": "Besatzung und Schiff auf viel Wind und Seegang vorbereiten und abwägen, ob ein Auslaufen sinnvoll ist. Böen sind oft deutlich stärker als der Mittelwind."
  },
  "10948": {
   "ev": "Mittelwind auf See – Starkwind 14–17 m/s (Gelb)",
   "area": "Nördliche Ostsee (Norra Östersjön)",
-  "what": "Samstagabend (26.12.): Süd 14–17 m/s. Sonntagabend (27.12.) abnehmend.",
+  "what": "Süd 14–17 m/s. Später Sonntagnachmittag (27.12.) Südwest 14–17 m/s. Später Sonntagabend abnehmend.",
   "affect": "Besatzung und Schiff auf viel Wind und Seegang vorbereiten und abwägen, ob ein Auslaufen sinnvoll ist. Böen sind oft deutlich stärker als der Mittelwind."
  },
  "10949": {
   "ev": "Mittelwind auf See – Starkwind 14–17 m/s (Gelb)",
   "area": "Rigaer Bucht (Rigabukten)",
-  "what": "Späte Nacht zu Sonntag (27.12.): Süd 14–17 m/s.",
+  "what": "Späte Nacht zu Sonntag (27.12.): Süd oder Südost 14–17 m/s. Sonntagabend abnehmend.",
   "affect": "Besatzung und Schiff auf viel Wind und Seegang vorbereiten und abwägen, ob ein Auslaufen sinnvoll ist. Böen sind oft deutlich stärker als der Mittelwind."
  },
  "10950": {
   "ev": "Mittelwind auf See – Starkwind 14–17 m/s (Gelb)",
   "area": "Südöstliche Ostsee (Sydöstra Östersjön)",
-  "what": "Späte Nacht zu Sonntag (27.12.): Süd 14–17 m/s. Sonntagnachmittag abnehmend.",
+  "what": "Späte Nacht zu Sonntag (27.12.): Süd oder Südwest 14–17 m/s. Sonntagnachmittag abnehmend. Montagmorgen (28.12.) Südwest oder Süd 14–17 m/s.",
   "affect": "Besatzung und Schiff auf viel Wind und Seegang vorbereiten und abwägen, ob ein Auslaufen sinnvoll ist. Böen sind oft deutlich stärker als der Mittelwind."
  },
  "10951": {
   "ev": "Mittelwind auf See – Starkwind 14–17 m/s (Gelb)",
   "area": "Ålandsee (Ålands hav)",
-  "what": "Samstagabend (26.12.): Süd 14–17 m/s.",
+  "what": "Süd 14–17 m/s. Sonntagnachmittag (27.12.) abnehmend.",
   "affect": "Besatzung und Schiff auf viel Wind und Seegang vorbereiten und abwägen, ob ein Auslaufen sinnvoll ist. Böen sind oft deutlich stärker als der Mittelwind."
  },
  "10952": {
   "ev": "Mittelwind auf See – Starkwind 14–17 m/s (Gelb)",
   "area": "Südliche Bottensee (Södra Bottenhavet)",
-  "what": "Samstagabend (26.12.): Süd 14–17 m/s. Sonntagabend (27.12.) abnehmend.",
+  "what": "Süd 14–17 m/s. Sonntagabend (27.12.) abnehmend.",
   "affect": "Besatzung und Schiff auf viel Wind und Seegang vorbereiten und abwägen, ob ein Auslaufen sinnvoll ist. Böen sind oft deutlich stärker als der Mittelwind."
  },
  "10953": {
   "ev": "Mittelwind auf See – Starkwind 14–17 m/s (Gelb)",
   "area": "Nördliche Bottensee (Norra Bottenhavet)",
-  "what": "Samstagabend (26.12.): Süd 14–17 m/s. Später Sonntagnachmittag (27.12.) abnehmend.",
+  "what": "Süd 14–17 m/s. Später Sonntagnachmittag (27.12.) abnehmend.",
   "affect": "Besatzung und Schiff auf viel Wind und Seegang vorbereiten und abwägen, ob ein Auslaufen sinnvoll ist. Böen sind oft deutlich stärker als der Mittelwind."
  },
  "10954": {
@@ -296,13 +296,13 @@
  "10957": {
   "ev": "Mittelwind auf See – Starkwind 14–17 m/s (Gelb)",
   "area": "Südliche Ostsee (Södra Östersjön)",
-  "what": "Sonntagmorgen (27.12.): West oder Südwest 14–17 m/s.",
+  "what": "Sonntagmorgen (27.12.): Südwest oder West 14–17 m/s.",
   "affect": "Besatzung und Schiff auf viel Wind und Seegang vorbereiten und abwägen, ob ein Auslaufen sinnvoll ist. Böen sind oft deutlich stärker als der Mittelwind."
  },
  "10958": {
   "ev": "Mittelwind auf See – Starkwind 14–17 m/s (Gelb)",
   "area": "Kattegat (Kattegatt)",
-  "what": "Süd oder Südwest 14–17 m/s. Sonntagmorgen (27.12.) abnehmend.",
+  "what": "Süd 14–17 m/s. Sonntagmorgen (27.12.) West. Sonntagvormittag abnehmend. In der Nacht zu Montag (28.12.) West oder Südwest 14–17 m/s.",
   "affect": "Besatzung und Schiff auf viel Wind und Seegang vorbereiten und abwägen, ob ein Auslaufen sinnvoll ist. Böen sind oft deutlich stärker als der Mittelwind."
  },
  "10956": {
@@ -314,7 +314,7 @@
  "10959": {
   "ev": "Mittelwind auf See – Starkwind 14–17 m/s (Gelb)",
   "area": "Südwestliche Ostsee (Sydvästra Östersjön)",
-  "what": "Späte Nacht zu Sonntag (27.12.): West oder Südwest 14–17 m/s. Sonntagvormittag abnehmend.",
+  "what": "Nacht zu Sonntag (27.12.): Südwest oder West 14–17 m/s.",
   "affect": "Besatzung und Schiff auf viel Wind und Seegang vorbereiten und abwägen, ob ein Auslaufen sinnvoll ist. Böen sind oft deutlich stärker als der Mittelwind."
  }
 }
