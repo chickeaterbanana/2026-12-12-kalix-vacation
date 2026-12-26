@@ -316,5 +316,23 @@
   "area": "Südwestliche Ostsee (Sydvästra Östersjön)",
   "what": "Nacht zu Sonntag (27.12.): Südwest oder West 14–17 m/s.",
   "affect": "Besatzung und Schiff auf viel Wind und Seegang vorbereiten und abwägen, ob ein Auslaufen sinnvoll ist. Böen sind oft deutlich stärker als der Mittelwind."
+ },
+ "10966": {
+  "ev": "Wind im Kahlgebirge mit Schneefall (Gelb)",
+  "area": "Nördliches Gebirge von Norrbotten (Norra Norrbottensfjällen)",
+  "what": "In der Nacht zu Montag (28.12.) nimmt der West- oder Südwestwind im Kahlgebirge auf 15–20 m/s zu, örtlich bis etwa 25 m/s. Dazu Schneetreiben und Schneefall mit schlechter Sicht. Wind und größter Teil des Schneefalls lassen am Montagmorgen nach.",
+  "affect": "Bergtour absagen, wenn man nicht sehr bergerfahren ist. Orientierung wegen schlechter Sicht schwierig, Zelte lassen sich schwer aufbauen und verankern. Gefahr von Erfrierungen."
+ },
+ "10967": {
+  "ev": "Wind im Kahlgebirge mit Schneefall (Gelb)",
+  "area": "Nördlichstes Gebirge von Norrbotten (Nordligaste Norrbottensfjällen)",
+  "what": "Am Montagmorgen (28.12.) nimmt der West- oder Südwestwind im Kahlgebirge auf 15–20 m/s zu. Dazu Schneetreiben und Schneefall mit schlechter Sicht. Wind und größter Teil des Schneefalls lassen im Laufe des Vormittags nach.",
+  "affect": "Bergtour absagen, wenn man nicht sehr bergerfahren ist. Orientierung wegen schlechter Sicht schwierig, Zelte lassen sich schwer aufbauen und verankern. Gefahr von Erfrierungen."
+ },
+ "10975": {
+  "ev": "Wind im Kahlgebirge mit Schneefall (Gelb)",
+  "area": "Südliches Gebirge von Norrbotten (Södra Norrbottensfjällen)",
+  "what": "Am Sonntagabend (27.12.) nimmt der West- oder Südwestwind im Kahlgebirge auf 15–20 m/s zu. Dazu Schneetreiben und Schneefall mit schlechter Sicht. Wind und größter Teil des Schneefalls lassen zur Nacht auf Montag nach.",
+  "affect": "Bergtour absagen, wenn man nicht sehr bergerfahren ist. Orientierung wegen schlechter Sicht schwierig, Zelte lassen sich schwer aufbauen und verankern. Gefahr von Erfrierungen."
  }
 }
