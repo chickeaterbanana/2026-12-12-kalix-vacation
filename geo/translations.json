@@ -230,7 +230,7 @@
  "10945": {
   "ev": "Mittelwind auf See – Starkwind 14–17 m/s (Gelb)",
   "area": "Mittlere Ostsee (Mellersta Östersjön)",
-  "what": "Südwest 14–17 m/s. Sonntagabend (27.12.) abnehmend.",
+  "what": "In der Nacht zu Dienstag (29.12.) West 14–17 m/s.",
   "affect": "Besatzung und Schiff auf viel Wind und Seegang vorbereiten und abwägen, ob ein Auslaufen sinnvoll ist. Böen sind oft deutlich stärker als der Mittelwind."
  },
  "10946": {
@@ -242,13 +242,13 @@
  "10947": {
   "ev": "Mittelwind auf See – Starkwind 14–17 m/s (Gelb)",
   "area": "Finnischer Meerbusen (Finska viken)",
-  "what": "Süd 14–17 m/s. In der späten Nacht zu Montag (28.12.) abnehmend.",
+  "what": "Süd oder Südwest 14–17 m/s. In der Nacht zu Montag (28.12.) abnehmend.",
   "affect": "Besatzung und Schiff auf viel Wind und Seegang vorbereiten und abwägen, ob ein Auslaufen sinnvoll ist. Böen sind oft deutlich stärker als der Mittelwind."
  },
  "10948": {
   "ev": "Mittelwind auf See – Starkwind 14–17 m/s (Gelb)",
   "area": "Nördliche Ostsee (Norra Östersjön)",
-  "what": "Südwest 14–17 m/s. Später Sonntagabend (27.12.) abnehmend.",
+  "what": "In der Nacht zu Dienstag (29.12.) West 14–17 m/s.",
   "affect": "Besatzung und Schiff auf viel Wind und Seegang vorbereiten und abwägen, ob ein Auslaufen sinnvoll ist. Böen sind oft deutlich stärker als der Mittelwind."
  },
  "10949": {
@@ -260,7 +260,7 @@
  "10950": {
   "ev": "Mittelwind auf See – Starkwind 14–17 m/s (Gelb)",
   "area": "Südöstliche Ostsee (Sydöstra Östersjön)",
-  "what": "Südwest 14–17 m/s. Später Montagnachmittag (28.12.) West.",
+  "what": "Montagabend (28.12.) West 14–17 m/s.",
   "affect": "Besatzung und Schiff auf viel Wind und Seegang vorbereiten und abwägen, ob ein Auslaufen sinnvoll ist. Böen sind oft deutlich stärker als der Mittelwind."
  },
  "10951": {
@@ -302,7 +302,7 @@
  "10958": {
   "ev": "Mittelwind auf See – Starkwind 14–17 m/s (Gelb)",
   "area": "Kattegat (Kattegatt)",
-  "what": "Montagvormittag (28.12.) West 14–17 m/s.",
+  "what": "Montagmorgen (28.12.) West 14–17 m/s.",
   "affect": "Besatzung und Schiff auf viel Wind und Seegang vorbereiten und abwägen, ob ein Auslaufen sinnvoll ist. Böen sind oft deutlich stärker als der Mittelwind."
  },
  "10956": {
@@ -314,7 +314,7 @@
  "10959": {
   "ev": "Mittelwind auf See – Starkwind 14–17 m/s (Gelb)",
   "area": "Südwestliche Ostsee (Sydvästra Östersjön)",
-  "what": "Südwest oder West, zeitweise 15 m/s.",
+  "what": "West oder Südwest, zeitweise 15 m/s.",
   "affect": "Besatzung und Schiff auf viel Wind und Seegang vorbereiten und abwägen, ob ein Auslaufen sinnvoll ist. Böen sind oft deutlich stärker als der Mittelwind."
  },
  "10966": {
