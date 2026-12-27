@@ -210,9 +210,9 @@
   "affect": "Vorsichtig und angepasst fahren, mehr Fahrzeit einplanen. Verspätungen oder Ausfälle im öffentlichen Verkehr möglich. Auch Geh- und Radwege können glatt sein."
  },
  "10941": {
-  "ev": "Mittelwind auf See – Starkwind 14–17 m/s (Gelb)",
+  "ev": "Mittelwind auf See – stürmischer Wind 18–24 m/s (Gelb)",
   "area": "Skagerrak",
-  "what": "Südwest oder West 14–17 m/s. Sonntagvormittag (27.12.) abnehmend. Sonntagabend West oder Südwest 14–17 m/s.",
+  "what": "West 14–17 m/s. Sonntagnachmittag (27.12.) abnehmend. Sonntagabend West oder Nordwest 14–17 m/s. Montagvormittag (28.12.) 15–20 m/s.",
   "affect": "Besatzung und Schiff auf viel Wind und Seegang vorbereiten und abwägen, ob ein Auslaufen sinnvoll ist. Böen sind oft deutlich stärker als der Mittelwind."
  },
  "10943": {
@@ -230,13 +230,13 @@
  "10945": {
   "ev": "Mittelwind auf See – Starkwind 14–17 m/s (Gelb)",
   "area": "Mittlere Ostsee (Mellersta Östersjön)",
-  "what": "Süd 14–17 m/s. Sonntagabend (27.12.) abnehmend.",
+  "what": "Süd oder Südwest 14–17 m/s. Sonntagabend (27.12.) abnehmend.",
   "affect": "Besatzung und Schiff auf viel Wind und Seegang vorbereiten und abwägen, ob ein Auslaufen sinnvoll ist. Böen sind oft deutlich stärker als der Mittelwind."
  },
  "10946": {
   "ev": "Mittelwind auf See – Starkwind 14–17 m/s (Gelb)",
   "area": "Schärenmeer (Skärgårdshavet)",
-  "what": "Süd oder Südwest 14–17 m/s. Sonntagabend (27.12.) abnehmend.",
+  "what": "Süd oder Südwest 14–17 m/s. Später Sonntagabend (27.12.) abnehmend.",
   "affect": "Besatzung und Schiff auf viel Wind und Seegang vorbereiten und abwägen, ob ein Auslaufen sinnvoll ist. Böen sind oft deutlich stärker als der Mittelwind."
  },
  "10947": {
@@ -254,13 +254,13 @@
  "10949": {
   "ev": "Mittelwind auf See – Starkwind 14–17 m/s (Gelb)",
   "area": "Rigaer Bucht (Rigabukten)",
-  "what": "Süd oder Südost 14–17 m/s. Sonntagabend (27.12.) abnehmend.",
+  "what": "Süd oder Südost 14–17 m/s. Später Sonntagabend (27.12.) abnehmend.",
   "affect": "Besatzung und Schiff auf viel Wind und Seegang vorbereiten und abwägen, ob ein Auslaufen sinnvoll ist. Böen sind oft deutlich stärker als der Mittelwind."
  },
  "10950": {
   "ev": "Mittelwind auf See – Starkwind 14–17 m/s (Gelb)",
   "area": "Südöstliche Ostsee (Sydöstra Östersjön)",
-  "what": "Sonntagmorgen (27.12.): Süd oder Südwest 14–17 m/s. Sonntagnachmittag abnehmend. Montagmorgen (28.12.) Südwest oder Süd 14–17 m/s.",
+  "what": "Süd oder Südwest 14–17 m/s. Sonntagnachmittag (27.12.) abnehmend. Montagvormittag (28.12.) West 14–17 m/s.",
   "affect": "Besatzung und Schiff auf viel Wind und Seegang vorbereiten und abwägen, ob ein Auslaufen sinnvoll ist. Böen sind oft deutlich stärker als der Mittelwind."
  },
  "10951": {
@@ -272,7 +272,7 @@
  "10952": {
   "ev": "Mittelwind auf See – Starkwind 14–17 m/s (Gelb)",
   "area": "Südliche Bottensee (Södra Bottenhavet)",
-  "what": "Süd 14–17 m/s. Sonntagabend (27.12.) abnehmend.",
+  "what": "Süd 14–17 m/s. Sonntagabend (27.12.) West. Später Sonntagabend abnehmend.",
   "affect": "Besatzung und Schiff auf viel Wind und Seegang vorbereiten und abwägen, ob ein Auslaufen sinnvoll ist. Böen sind oft deutlich stärker als der Mittelwind."
  },
  "10953": {
@@ -284,25 +284,25 @@
  "10954": {
   "ev": "Mittelwind auf See – Starkwind 14–17 m/s (Gelb)",
   "area": "Nördlicher Kvarken (Norra Kvarken)",
-  "what": "Süd 14–17 m/s. Sonntagnachmittag (27.12.) abnehmend.",
+  "what": "Süd 14–17 m/s. Später Sonntagnachmittag (27.12.) abnehmend.",
   "affect": "Besatzung und Schiff auf viel Wind und Seegang vorbereiten und abwägen, ob ein Auslaufen sinnvoll ist. Böen sind oft deutlich stärker als der Mittelwind."
  },
  "10955": {
   "ev": "Mittelwind auf See – Starkwind 14–17 m/s (Gelb)",
   "area": "Bottenwiek (Bottenviken)",
-  "what": "Sonntagmorgen (27.12.): Süd 14–17 m/s. Später Sonntagnachmittag abnehmend.",
+  "what": "Süd 14–17 m/s. Später Sonntagnachmittag (27.12.) abnehmend.",
   "affect": "Besatzung und Schiff auf viel Wind und Seegang vorbereiten und abwägen, ob ein Auslaufen sinnvoll ist. Böen sind oft deutlich stärker als der Mittelwind."
  },
  "10957": {
   "ev": "Mittelwind auf See – Starkwind 14–17 m/s (Gelb)",
   "area": "Südliche Ostsee (Södra Östersjön)",
-  "what": "Sonntagmorgen (27.12.): Südwest oder West 14–17 m/s.",
+  "what": "West oder Südwest 14–17 m/s. Sonntagnachmittag (27.12.) abnehmend. In der späten Nacht zu Montag (28.12.) West oder Südwest 14–17 m/s.",
   "affect": "Besatzung und Schiff auf viel Wind und Seegang vorbereiten und abwägen, ob ein Auslaufen sinnvoll ist. Böen sind oft deutlich stärker als der Mittelwind."
  },
  "10958": {
   "ev": "Mittelwind auf See – Starkwind 14–17 m/s (Gelb)",
   "area": "Kattegat (Kattegatt)",
-  "what": "Süd 14–17 m/s. Sonntagmorgen (27.12.) West. Sonntagvormittag abnehmend. In der Nacht zu Montag (28.12.) West oder Südwest 14–17 m/s.",
+  "what": "West 14–17 m/s. Sonntagvormittag (27.12.) abnehmend. In der späten Nacht zu Montag (28.12.) West 14–17 m/s.",
   "affect": "Besatzung und Schiff auf viel Wind und Seegang vorbereiten und abwägen, ob ein Auslaufen sinnvoll ist. Böen sind oft deutlich stärker als der Mittelwind."
  },
  "10956": {
@@ -314,7 +314,7 @@
  "10959": {
   "ev": "Mittelwind auf See – Starkwind 14–17 m/s (Gelb)",
   "area": "Südwestliche Ostsee (Sydvästra Östersjön)",
-  "what": "Südwest oder West 14–17 m/s.",
+  "what": "In der Nacht zu Montag (28.12.) Südwest 14–17 m/s. Montagmorgen abnehmend.",
   "affect": "Besatzung und Schiff auf viel Wind und Seegang vorbereiten und abwägen, ob ein Auslaufen sinnvoll ist. Böen sind oft deutlich stärker als der Mittelwind."
  },
  "10966": {
@@ -332,7 +332,7 @@
  "10975": {
   "ev": "Wind im Kahlgebirge mit Schneefall (Gelb)",
   "area": "Südliches Gebirge von Norrbotten (Södra Norrbottensfjällen)",
-  "what": "Am Sonntagabend (27.12.) nimmt der West- oder Südwestwind im Kahlgebirge auf 15–20 m/s zu. Dazu Schneetreiben und Schneefall mit schlechter Sicht. Wind und größter Teil des Schneefalls lassen zur Nacht auf Montag nach.",
+  "what": "Am Sonntagnachmittag und -abend (27.12.) nimmt der West- oder Südwestwind im Kahlgebirge auf 15–20 m/s zu. Dazu Schneetreiben und Schneefall mit schlechter Sicht. Wind und größter Teil des Schneefalls lassen zur Nacht auf Montag nach.",
   "affect": "Bergtour absagen, wenn man nicht sehr bergerfahren ist. Orientierung wegen schlechter Sicht schwierig, Zelte lassen sich schwer aufbauen und verankern. Gefahr von Erfrierungen."
  },
  "10964": {
